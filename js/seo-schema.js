@@ -2,6 +2,7 @@
   const SITE_URL = "https://medova-paseka.top";
   const CURRENCY = "UAH";
   const VALID_FROM = "2026-11-01";
+  const BRAND_NAME = "Медова Пасіка";
 
   const shippingDetails = {
     "@type": "OfferShippingDetails",
@@ -46,34 +47,53 @@
   };
 
   const PRODUCTS_BY_FILE = {
-    "candles.html": {
-      name: "Beeswax Candles — Medova Pasika",
-      description: "100% natural beeswax candles from our apiary.",
-      price: "40",
-      availability: "https://schema.org/InStock"
-    },
-    "may.html": {
-      name: "May Honey — Medova Pasika",
-      description: "Natural spring May honey from our apiary.",
-      price: "350",
-      availability: "https://schema.org/OutOfStock"
-    },
     "sunflower.html": {
-      name: "Sunflower Honey — Medova Pasika",
-      description: "Natural sunflower honey from our apiary.",
+      sku: "MR01",
+      name: "Мед соняшниковий — Медова Пасіка",
+      description: "Натуральний соняшниковий мед власного збору з пасіки в с. Захарівка.",
       price: "250",
       availability: "https://schema.org/InStock"
     },
-    "pollen.html": {
-      name: "Bee Pollen — Medova Pasika",
-      description: "Natural flower pollen from our apiary.",
-      price: "200",
+    "may.html": {
+      sku: "MR02",
+      name: "Мед Травневий — Медова Пасіка",
+      description: "Натуральний весняний травневий мед з власної пасіки.",
+      price: "350",
       availability: "https://schema.org/OutOfStock"
     },
+    "walnut.html": {
+      sku: "MR03",
+      name: "Мед з волоським горіхом — Медова Пасіка",
+      description: "Натуральний мед з додаванням добірного волоського горіха.",
+      price: "150",
+      availability: "https://schema.org/InStock"
+    },
+    "candles.html": {
+      sku: "MR05",
+      name: "Свічки з вощини — Медова Пасіка",
+      description: "Свічки ручної роботи з 100% натурального бджолиного воску та вощини.",
+      price: "40",
+      availability: "https://schema.org/InStock"
+    },
     "propolis.html": {
-      name: "Propolis — Medova Pasika",
-      description: "Natural propolis from our apiary.",
-      price: "200",
+      sku: "MR06",
+      name: "Прополіс — Медова Пасіка",
+      description: "Натуральний бджолиний прополіс з власної пасіки.",
+      price: "300",
+      availability: "https://schema.org/InStock"
+    },
+    "pollen.html": {
+      sku: "MR07",
+      name: "Бджолиний пилок — Медова Пасіка",
+      description: "Натуральний квітковий пилок (обніжжя) з сімейної пасіки.",
+      price: "70",
+      availability: "https://schema.org/OutOfStock"
+    },
+    "perga.html": {
+      sku: "MR11",
+      name: "Перга — Медова Пасіка",
+      description: "Натуральна бджолина перга з власної пасіки в с. Захарівка.",
+      price: "150",
       availability: "https://schema.org/InStock"
     }
   };
@@ -179,11 +199,12 @@
       const productSchema = {
         "@context": "https://schema.org",
         "@type": "Product",
+        "sku": matchedProduct.sku,
         "name": matchedProduct.name,
         "description": matchedProduct.description,
         "brand": {
           "@type": "Brand",
-          "name": "Medova Pasika"
+          "name": BRAND_NAME
         },
         "offers": buildOffer(matchedProduct.price, matchedProduct.availability)
       };
@@ -196,11 +217,12 @@
       const orgSchema = {
         "@context": "https://schema.org",
         "@type": "Store",
-        "name": "Medova Pasika",
+        "name": BRAND_NAME,
         "url": SITE_URL,
         "address": {
           "@type": "PostalAddress",
-          "addressRegion": "Odesa Oblast",
+          "addressLocality": "Захарівка",
+          "addressRegion": "Одеська область",
           "addressCountry": "UA"
         }
       };
