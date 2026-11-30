@@ -63,6 +63,11 @@
             background: #fffde7; font-size: 0.9rem; outline: none;
         }
         .input:focus { border-color: var(--amber); background: #fff; }
+        .input-sm {
+            padding: 6px 8px; border: 1.5px solid #ffe0b2; border-radius: 8px;
+            background: #fffde7; font-size: 0.82rem; font-weight: 600; color: var(--text); outline: none;
+        }
+        .input-sm:focus { border-color: var(--amber); background: #fff; }
 
         .btn {
             width: 100%; padding: 12px; border: none; border-radius: 10px; cursor: pointer;
@@ -72,9 +77,10 @@
         .btn-out { background: #6d4c41; margin-top: 14px; }
 
         /* Вкладки */
-        .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
-        @media (max-width: 820px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
-        @media (max-width: 520px) { .tabs { grid-template-columns: 1fr; } }
+        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+        @media (max-width: 980px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 620px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 440px) { .tabs { grid-template-columns: 1fr; } }
         .tab-btn {
             background: var(--light); border: 2px solid #ffe0b2; color: var(--dark);
             padding: 11px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
@@ -120,14 +126,25 @@
         .b-del { background: #d32f2f; }
         .b-del.confirm { background: #880e4f; }
         .b-pass { background: #6d4c41; }
+        .b-save { background: #e65100; }
 
         .badge-new { background: #ffe0b2; color: var(--dark); padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
         .badge-done { background: #c8e6c9; color: #1b5e20; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
+        .badge-out { background: #ffcdd2; color: #b71c1c; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
 
         .chk-pub { width: 18px; height: 18px; accent-color: #2e7d32; cursor: pointer; vertical-align: middle; }
 
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
         @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
+
+        /* Варианты цен в 5 вкладке */
+        .prices-editor { display: flex; flex-direction: column; gap: 5px; min-width: 220px; }
+        .price-var-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
+        .price-var-lbl { min-width: 96px; font-weight: 600; color: var(--text); }
+        .price-var-inp { width: 78px; text-align: right; }
+        .price-add-row { display: flex; gap: 4px; margin-top: 4px; }
+        .price-add-key { width: 96px; }
+        .price-add-val { width: 72px; text-align: right; }
     </style>
 </head>
 <body>
@@ -165,6 +182,7 @@
             <button class="tab-btn" onclick="setTab(1)">2. Новий співробітник</button>
             <button class="tab-btn" onclick="setTab(2)">3. Замовлення та персонал</button>
             <button class="tab-btn" onclick="setTab(3)">4. Відгуки / Коментарі</button>
+            <button class="tab-btn" onclick="setTab(4)">5. Наявність і ціни MR01–MR11</button>
         </div>
 
         <!-- Вкладка 1 -->
@@ -243,6 +261,20 @@
             <div id="reviewsBox">Завантаження...</div>
         </div>
 
+        <!-- Вкладка 5: Наявність і ціни товарів (таблиця product_stock) -->
+        <div class="pane card" id="pane4">
+            <h2>📦 Наявність і ціни товарів (<code>product_stock</code>)</h2>
+            <div id="stockStatsBox" class="stats"></div>
+            <div class="toolbar">
+                <input type="text" id="stockSearch" class="input" placeholder="Пошук за артикулом (MR01..MR11) або назвою..." oninput="drawStock()">
+                <button type="button" class="chip s-chip active" data-sf="all" onclick="setStockFilter('all', this)">Усі</button>
+                <button type="button" class="chip s-chip" data-sf="in" onclick="setStockFilter('in', this)">✅ В наявності</button>
+                <button type="button" class="chip s-chip" data-sf="out" onclick="setStockFilter('out', this)">❌ Немає</button>
+                <button type="button" class="chip" onclick="loadStock()">🔄 Оновити</button>
+            </div>
+            <div id="stockBox">Завантаження...</div>
+        </div>
+
         <button type="button" class="btn btn-out" onclick="staffLogout()">Вийти з акаунта</button>
     </div>
 </div>
@@ -254,6 +286,23 @@ const SB_KEY = "sb_publishable__wWNK3PiFLCj29ofrP_jbw_jWGIv3-1";
 // Таблиця та колонка схвалення відгуків згідно з index.html
 const REVIEWS_TABLE = "reviews";
 const REVIEW_APPROVED_COL = "is_approved";
+
+// Таблиця наявності та цін товарів MR01..MR11
+const STOCK_TABLE = "product_stock";
+
+const DEFAULT_VARIANT_KEYS = {
+    MR01: ['1 л', '2 л', '3 л'],
+    MR02: ['1 л', '2 л', '3 л'],
+    MR03: ['0.25 л', '0.5 л', '1 л'],
+    MR04: ['1 кг'],
+    MR05: ['3×10 см', '3×20 см', '4×10 см', '4×20 см', 'color_add'],
+    MR06: ['100 г', '200 г', '300 г'],
+    MR07: ['100 г', '200 г'],
+    MR08: ['Набір'],
+    MR09: ['Набір'],
+    MR10: ['Набір'],
+    MR11: ['50 г', '100 г', '200 г']
+};
 
 // Новий пароль адміністратора: paseka2026!
 let staffDb = JSON.parse(localStorage.getItem('medova_staff_db')) || {
@@ -267,8 +316,10 @@ let currentStaff = JSON.parse(localStorage.getItem('medova_current_staff')) || n
 let allUsersCache = [];
 let allOrdersCache = [];
 let allReviewsCache = [];
+let allStockCache = [];
 let ordFilter = 'all';
 let revFilter = 'all';
+let stockFilter = 'all';
 const armedDeletes = {};
 
 function toast(msg, type = '') {
@@ -463,9 +514,142 @@ async function delReview(id, btn) {
     });
 }
 
+function isStockIn(item) {
+    const val = item?.in_stock;
+    return val === true || val === 'true' || val === 1;
+}
+
+function parseStockPrices(item) {
+    if (!item || !item.prices) return {};
+    if (typeof item.prices === 'object' && !Array.isArray(item.prices)) return { ...item.prices };
+    if (typeof item.prices === 'string' && item.prices.trim()) {
+        try {
+            const p = JSON.parse(item.prices);
+            if (p && typeof p === 'object') return { ...p };
+        } catch (_) {}
+    }
+    return {};
+}
+
+async function setStockStatus(sku, inStock) {
+    const nowIso = new Date().toISOString();
+    try {
+        const res = await fetch(`${SB_URL}/rest/v1/${STOCK_TABLE}?sku=eq.${encodeURIComponent(sku)}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: SB_KEY,
+                Authorization: `Bearer ${SB_KEY}`,
+                Prefer: 'return=minimal'
+            },
+            body: JSON.stringify({ in_stock: !!inStock, updated_at: nowIso })
+        });
+        if (!res.ok) throw new Error();
+        const target = allStockCache.find(x => String(x.sku) === String(sku));
+        if (target) {
+            target.in_stock = !!inStock;
+            target.updated_at = nowIso;
+        }
+        drawStock();
+        toast(`${sku}: ${inStock ? '✅ В наявності' : '❌ Немає в наявності'}`, 'ok');
+    } catch (e) {
+        toast(`Помилка оновлення ${sku} у product_stock`, 'err');
+        drawStock();
+    }
+}
+
+function addVariantRow(sku) {
+    const keyInp = document.getElementById(`add_vkey_${sku}`);
+    const valInp = document.getElementById(`add_vval_${sku}`);
+    const k = (keyInp?.value || '').trim();
+    const vRaw = (valInp?.value || '').trim();
+    if (!k) return toast('Вкажіть назву варіанта (напр. 500 г)', 'err');
+    const num = Number(vRaw);
+    if (vRaw === '' || isNaN(num) || num < 0) return toast('Вкажіть коректну ціну', 'err');
+
+    const target = allStockCache.find(x => String(x.sku) === String(sku));
+    if (target) {
+        const cur = parseStockPrices(target);
+        cur[k] = num;
+        target.prices = cur;
+    }
+    if (keyInp) keyInp.value = '';
+    if (valInp) valInp.value = '';
+    drawStock();
+    toast(`Додано варіант "${k}" = ${num} грн (натисніть "Зберегти")`, 'ok');
+}
+
+async function saveStockRow(sku) {
+    const nowIso = new Date().toISOString();
+    const priceInp = document.getElementById(`price_${sku}`);
+    const rawBasePrice = (priceInp?.value ?? '').trim();
+    const basePrice = rawBasePrice === '' ? null : Number(rawBasePrice);
+
+    if (rawBasePrice !== '' && (isNaN(basePrice) || basePrice < 0)) {
+        return toast(`Некоректна базова ціна для ${sku}`, 'err');
+    }
+
+    const pricesObj = {};
+    document.querySelectorAll(`input[data-price-sku="${sku}"][data-price-key]`).forEach(inp => {
+        const vk = inp.getAttribute('data-price-key');
+        const vStr = (inp.value ?? '').trim();
+        if (vk && vStr !== '') {
+            const n = Number(vStr);
+            if (!isNaN(n) && n >= 0) {
+                pricesObj[vk] = n;
+            }
+        }
+    });
+
+    const payload = {
+        price: basePrice,
+        prices: pricesObj,
+        updated_at: nowIso
+    };
+
+    try {
+        const res = await fetch(`${SB_URL}/rest/v1/${STOCK_TABLE}?sku=eq.${encodeURIComponent(sku)}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json',
+                apikey: SB_KEY,
+                Authorization: `Bearer ${SB_KEY}`,
+                Prefer: 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error();
+        const target = allStockCache.find(x => String(x.sku) === String(sku));
+        if (target) {
+            target.price = basePrice;
+            target.prices = pricesObj;
+            target.updated_at = nowIso;
+        }
+        drawStock();
+        toast(`Ціни для ${sku} збережено у product_stock`, 'ok');
+    } catch (e) {
+        toast(`Помилка збереження цін для ${sku}`, 'err');
+    }
+}
+
+async function loadStock() {
+    const box = document.getElementById('stockBox');
+    if (box) box.innerHTML = 'Завантаження...';
+    try {
+        const res = await fetch(`${SB_URL}/rest/v1/${STOCK_TABLE}?select=*&order=sku.asc`, {
+            headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
+        });
+        if (!res.ok) throw new Error();
+        allStockCache = await res.json() || [];
+        drawStock();
+    } catch (e) {
+        if (box) box.innerHTML = '<p style="color:#c62828;">Не вдалося завантажити наявність з таблиці <code>product_stock</code></p>';
+    }
+}
+
 function setOrdFilter(f, btn) {
     ordFilter = f;
-    document.querySelectorAll('.chip:not(.r-chip)').forEach(c => c.classList.toggle('active', c === btn));
+    document.querySelectorAll('.chip:not(.r-chip):not(.s-chip)').forEach(c => c.classList.toggle('active', c === btn));
     drawOrders();
 }
 
@@ -473,6 +657,12 @@ function setRevFilter(f, btn) {
     revFilter = f;
     document.querySelectorAll('.r-chip').forEach(c => c.classList.toggle('active', c === btn));
     drawReviews();
+}
+
+function setStockFilter(f, btn) {
+    stockFilter = f;
+    document.querySelectorAll('.s-chip').forEach(c => c.classList.toggle('active', c === btn));
+    drawStock();
 }
 
 function drawUsers() {
@@ -619,6 +809,89 @@ function drawReviews() {
     </table></div>`;
 }
 
+function drawStock() {
+    const box = document.getElementById('stockBox');
+    const stats = document.getElementById('stockStatsBox');
+    if (!box || !stats) return;
+
+    const inCount = allStockCache.filter(isStockIn).length;
+    const outCount = allStockCache.length - inCount;
+
+    stats.innerHTML = `
+        <div class="stat"><span>Усього позицій</span><b>${allStockCache.length}</b></div>
+        <div class="stat"><span>В наявності</span><b>${inCount}</b></div>
+        <div class="stat"><span>Немає в наявності</span><b>${outCount}</b></div>
+    `;
+
+    const q = (document.getElementById('stockSearch')?.value || '').trim().toLowerCase();
+    const list = allStockCache.filter(item => {
+        const inStock = isStockIn(item);
+        if (stockFilter === 'in' && !inStock) return false;
+        if (stockFilter === 'out' && inStock) return false;
+        return [item.sku, item.title].some(v => String(v || '').toLowerCase().includes(q));
+    });
+
+    if (!list.length) {
+        box.innerHTML = '<p style="color:#6d4c41;">Позицій за фільтром немає</p>';
+        return;
+    }
+
+    const rows = list.map(item => {
+        const sku = String(item.sku || '').trim().toUpperCase();
+        const inStock = isStockIn(item);
+        const dt = item.updated_at ? new Date(item.updated_at).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+        const basePriceVal = (item.price !== null && item.price !== undefined && item.price !== '') ? item.price : '';
+        const pricesMap = parseStockPrices(item);
+        const presetKeys = DEFAULT_VARIANT_KEYS[sku] || [];
+        const variantKeys = Array.from(new Set([...presetKeys, ...Object.keys(pricesMap)]));
+
+        const variantRowsHtml = variantKeys.map(k => {
+            const vVal = (pricesMap[k] !== undefined && pricesMap[k] !== null) ? pricesMap[k] : '';
+            const lbl = k === 'color_add' ? 'Колір (+грн)' : k;
+            return `<div class="price-var-row">
+                <span class="price-var-lbl" title="${esc(k)}">${esc(lbl)}</span>
+                <input type="number" min="0" step="1" class="input-sm price-var-inp" data-price-sku="${esc(sku)}" data-price-key="${esc(k)}" value="${esc(vVal)}" placeholder="грн">
+            </div>`;
+        }).join('');
+
+        return `<tr style="${inStock ? 'background:#f1f8e9;' : ''}">
+            <td>
+                <span class="ord-num">${esc(sku || '—')}</span>
+                ${item.title ? `<div style="font-size:0.76rem;color:#5d4037;margin-top:4px;font-weight:600;">${esc(item.title)}</div>` : ''}
+            </td>
+            <td style="text-align:center;">
+                <label title="Галочка = в наявності (true), без галочки = немає (false)">
+                    <input type="checkbox" class="chk-pub" ${inStock ? 'checked' : ''} onchange="setStockStatus('${esc(sku)}', this.checked)">
+                </label>
+            </td>
+            <td>${inStock ? '<span class="badge-done">✅ В наявності</span>' : '<span class="badge-out">❌ Немає</span>'}</td>
+            <td>
+                <input type="number" min="0" step="1" id="price_${esc(sku)}" class="input-sm" style="width:82px;text-align:right;" value="${esc(basePriceVal)}" placeholder="грн">
+            </td>
+            <td>
+                <div class="prices-editor">
+                    ${variantRowsHtml}
+                    <div class="price-add-row">
+                        <input type="text" id="add_vkey_${esc(sku)}" class="input-sm price-add-key" placeholder="Варіант">
+                        <input type="number" min="0" step="1" id="add_vval_${esc(sku)}" class="input-sm price-add-val" placeholder="Ціна">
+                        <button type="button" class="act-btn b-pass" onclick="addVariantRow('${esc(sku)}')" title="Додати варіант">+</button>
+                    </div>
+                </div>
+            </td>
+            <td>${esc(dt)}</td>
+            <td style="white-space:nowrap;">
+                <button type="button" class="act-btn b-save" onclick="saveStockRow('${esc(sku)}')">💾 Зберегти</button><br>
+                <button type="button" class="act-btn b-ok" onclick="setStockStatus('${esc(sku)}', true)">✅ Є</button>
+                <button type="button" class="act-btn b-del" onclick="setStockStatus('${esc(sku)}', false)">❌ Немає</button>
+            </td>
+        </tr>`;
+    }).join('');
+
+    box.innerHTML = `<div class="table-wrap"><table class="table">
+        <tr><th>Артикул</th><th>Наявність</th><th>Статус</th><th>Базова ціна</th><th>Ціни варіантів (prices)</th><th>Оновлено</th><th>Дії</th></tr>${rows}
+    </table></div>`;
+}
+
 function drawEmployees() {
     const staffOnly = staffDb.employees.filter(e => !e.isAdmin);
     document.getElementById('empBox').innerHTML = staffOnly.length
@@ -630,6 +903,7 @@ async function loadAllData() {
     document.getElementById('usersBox').innerHTML = 'Завантаження...';
     document.getElementById('ordersBox').innerHTML = 'Завантаження...';
     document.getElementById('reviewsBox').innerHTML = 'Завантаження...';
+    document.getElementById('stockBox').innerHTML = 'Завантаження...';
     drawEmployees();
 
     try {
@@ -664,6 +938,8 @@ async function loadAllData() {
     } catch (e) {
         document.getElementById('reviewsBox').innerHTML = '<p style="color:#c62828;">Не вдалося завантажити відгуки з таблиці <code>reviews</code></p>';
     }
+
+    await loadStock();
 }
 
 document.addEventListener('DOMContentLoaded', initAdmin);
