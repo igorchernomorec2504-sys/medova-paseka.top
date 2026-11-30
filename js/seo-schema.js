@@ -2,15 +2,9 @@
   const SITE_URL = "https://medova-paseka.top";
   const CURRENCY = "UAH";
   const VALID_FROM = "2026-11-01";
-  const BRAND_NAME = "Медова Пасіка";
 
   const shippingDetails = {
     "@type": "OfferShippingDetails",
-    "shippingRate": {
-      "@type": "MonetaryAmount",
-      "value": "0",
-      "currency": CURRENCY
-    },
     "shippingDestination": {
       "@type": "DefinedRegion",
       "addressCountry": "UA"
@@ -38,7 +32,6 @@
     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
     "merchantReturnDays": 14,
     "returnMethod": "https://schema.org/ReturnByMail",
-    "returnFees": "https://schema.org/ReturnShippingFees",
     "returnShippingFeesAmount": {
       "@type": "MonetaryAmount",
       "value": 0,
@@ -46,67 +39,39 @@
     }
   };
 
-  const PRODUCTS_BY_FILE = {
-    "sunflower.html": {
-      sku: "MR01",
-      name: "Мед соняшниковий — Медова Пасіка",
-      description: "Натуральний соняшниковий мед власного збору з пасіки в с. Захарівка.",
-      price: "250",
-      availability: "https://schema.org/InStock"
-    },
-    "may.html": {
-      sku: "MR02",
-      name: "Мед Травневий — Медова Пасіка",
-      description: "Натуральний весняний травневий мед з власної пасіки.",
-      price: "350",
-      availability: "https://schema.org/OutOfStock"
-    },
-    "walnut.html": {
-      sku: "MR03",
-      name: "Мед з волоським горіхом — Медова Пасіка",
-      description: "Натуральний мед з додаванням добірного волоського горіха.",
+  // Настрой под свои файлы и товары (поменяй price, availability и URL при необходимости)
+  const PRODUCTS_BY_PAGE = {
+    "svechi.html": {
+      name: "Восковые свечи — Медовая Пасека",
+      description: "Натуральные свечи из пчелиного воска от пасеки в Одесской области.",
       price: "150",
-      availability: "https://schema.org/InStock"
-    },
-    "candles.html": {
-      sku: "MR05",
-      name: "Свічки з вощини — Медова Пасіка",
-      description: "Свічки ручної роботи з 100% натурального бджолиного воску та вощини.",
-      price: "40",
       availability: "https://schema.org/InStock"
     },
     "propolis.html": {
-      sku: "MR06",
-      name: "Прополіс — Медова Пасіка",
-      description: "Натуральний бджолиний прополіс з власної пасіки.",
-      price: "300",
+      name: "Прополис — Медовая Пасека",
+      description: "Натуральный прополис с пасеки.",
+      price: "200",
       availability: "https://schema.org/InStock"
     },
-    "pollen.html": {
-      sku: "MR07",
-      name: "Бджолиний пилок — Медова Пасіка",
-      description: "Натуральний квітковий пилок (обніжжя) з сімейної пасіки.",
-      price: "70",
+    "pylca.html": {
+      name: "Цветочная пыльца — Медовая Пасека",
+      description: "Натуральная пчелиная пыльца (обножка).",
+      price: "200",
       availability: "https://schema.org/OutOfStock"
     },
-    "perga.html": {
-      sku: "MR11",
-      name: "Перга — Медова Пасіка",
-      description: "Натуральна бджолина перга з власної пасіки в с. Захарівка.",
-      price: "150",
+    "majskij-med.html": {
+      name: "Майский мёд — Медовая Пасека",
+      description: "Натуральный майский мёд с пасеки.",
+      price: "350",
+      availability: "https://schema.org/OutOfStock"
+    },
+    "podsolnechnyj-med.html": {
+      name: "Подсолнечниковый мёд — Медовая Пасека",
+      description: "Натуральный подсолнечниковый мёд с пасеки.",
+      price: "250",
       availability: "https://schema.org/InStock"
     }
   };
-
-  function getFileName(pathname) {
-    const clean = (pathname || "/").split("?")[0].split("#")[0];
-    let decoded = clean;
-    try {
-      decoded = decodeURIComponent(clean);
-    } catch (e) {}
-    const last = decoded.split("/").pop() || "index.html";
-    return last.trim().toLowerCase();
-  }
 
   function buildOffer(price, availability) {
     return {
@@ -137,8 +102,6 @@
         offers.forEach((offer) => {
           if (!offer || typeof offer !== "object") return;
           if (!offer.validFrom) offer.validFrom = VALID_FROM;
-          if (!offer.url) offer.url = window.location.href;
-
           if (!offer.shippingDetails) {
             offer.shippingDetails = shippingDetails;
           } else {
@@ -146,25 +109,16 @@
               ? offer.shippingDetails
               : [offer.shippingDetails];
             sds.forEach((sd) => {
-              if (!sd || typeof sd !== "object") return;
-              if (!sd.shippingRate) sd.shippingRate = shippingDetails.shippingRate;
-              if (!sd.shippingDestination) sd.shippingDestination = shippingDetails.shippingDestination;
-              if (!sd.deliveryTime) sd.deliveryTime = shippingDetails.deliveryTime;
-            });
-          }
-
-          if (!offer.hasMerchantReturnPolicy) {
-            offer.hasMerchantReturnPolicy = hasMerchantReturnPolicy;
-          } else {
-            const policies = Array.isArray(offer.hasMerchantReturnPolicy)
-              ? offer.hasMerchantReturnPolicy
-              : [offer.hasMerchantReturnPolicy];
-            policies.forEach((pol) => {
-              if (!pol || typeof pol !== "object") return;
-              if (!pol.returnShippingFeesAmount) {
-                pol.returnShippingFeesAmount = hasMerchantReturnPolicy.returnShippingFeesAmount;
+              if (sd && typeof sd === "object" && !sd.deliveryTime) {
+                sd.deliveryTime = shippingDetails.deliveryTime;
               }
             });
+          }
+          if (!offer.hasMerchantReturnPolicy) {
+            offer.hasMerchantReturnPolicy = hasMerchantReturnPolicy;
+          } else if (!offer.hasMerchantReturnPolicy.returnShippingFeesAmount) {
+            offer.hasMerchantReturnPolicy.returnShippingFeesAmount =
+              hasMerchantReturnPolicy.returnShippingFeesAmount;
           }
         });
       }
@@ -173,69 +127,63 @@
     Object.values(node).forEach((val) => enrichExistingProduct(val, fallbackProduct));
   }
 
-  function run() {
-    const fileName = getFileName(window.location.pathname);
-    const matchedProduct = PRODUCTS_BY_FILE[fileName] || null;
-    const existingScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
+  const path = window.location.pathname.split("/").pop() || "index.html";
+  const existingScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
 
-    let foundProductSchema = false;
+  let foundProductSchema = false;
 
-    existingScripts.forEach((scriptEl) => {
-      try {
-        const data = JSON.parse(scriptEl.textContent);
-        const beforeStr = JSON.stringify(data);
-        enrichExistingProduct(data, matchedProduct);
-        const afterStr = JSON.stringify(data);
-        if (beforeStr !== afterStr) {
-          scriptEl.textContent = afterStr;
-        }
-        if (afterStr.includes('"Product"')) {
-          foundProductSchema = true;
-        }
-      } catch (e) {}
-    });
-
-    if (!foundProductSchema && matchedProduct) {
-      const productSchema = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "sku": matchedProduct.sku,
-        "name": matchedProduct.name,
-        "description": matchedProduct.description,
-        "brand": {
-          "@type": "Brand",
-          "name": BRAND_NAME
-        },
-        "offers": buildOffer(matchedProduct.price, matchedProduct.availability)
-      };
-
-      const newScript = document.createElement("script");
-      newScript.type = "application/ld+json";
-      newScript.textContent = JSON.stringify(productSchema);
-      document.head.appendChild(newScript);
-    } else if (!foundProductSchema && (fileName === "index.html" || fileName === "")) {
-      const orgSchema = {
-        "@context": "https://schema.org",
-        "@type": "Store",
-        "name": BRAND_NAME,
-        "url": SITE_URL,
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Захарівка",
-          "addressRegion": "Одеська область",
-          "addressCountry": "UA"
-        }
-      };
-      const orgScript = document.createElement("script");
-      orgScript.type = "application/ld+json";
-      orgScript.textContent = JSON.stringify(orgSchema);
-      document.head.appendChild(orgScript);
+  existingScripts.forEach((scriptEl) => {
+    try {
+      const data = JSON.parse(scriptEl.textContent);
+      const beforeStr = JSON.stringify(data);
+      enrichExistingProduct(data, PRODUCTS_BY_PAGE[path] || null);
+      const afterStr = JSON.stringify(data);
+      if (beforeStr !== afterStr) {
+        scriptEl.textContent = afterStr;
+      }
+      if (afterStr.includes('"Product"')) {
+        foundProductSchema = true;
+      }
+    } catch (e) {
+      // Пропускаем некорректный JSON, если такой есть
     }
-  }
+  });
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", run);
-  } else {
-    run();
+  // Если на странице товара ещё не было JSON-LD Product — создаём его из PRODUCTS_BY_PAGE
+  if (!foundProductSchema && PRODUCTS_BY_PAGE[path]) {
+    const prod = PRODUCTS_BY_PAGE[path];
+    const productSchema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": prod.name,
+      "description": prod.description,
+      "brand": {
+        "@type": "Brand",
+        "name": "Медовая Пасека"
+      },
+      "offers": buildOffer(prod.price, prod.availability)
+    };
+
+    const newScript = document.createElement("script");
+    newScript.type = "application/ld+json";
+    newScript.textContent = JSON.stringify(productSchema);
+    document.head.appendChild(newScript);
+  } else if (!foundProductSchema && path === "index.html") {
+    // На главной (index.html) задаём базовую схему организации / магазина без фейкового товара
+    const orgSchema = {
+      "@context": "https://schema.org",
+      "@type": "Store",
+      "name": "Медовая Пасека",
+      "url": SITE_URL,
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Одесская область",
+        "addressCountry": "UA"
+      }
+    };
+    const orgScript = document.createElement("script");
+    orgScript.type = "application/ld+json";
+    orgScript.textContent = JSON.stringify(orgSchema);
+    document.head.appendChild(orgScript);
   }
 })();
