@@ -6,7 +6,8 @@ const MEDOVA_CONFIG = {
     numberPadLength: 8,
     minStartSeq: 26, // если нужно начинать с 00000026, когда в базе меньше — ставим 25 (следующий будет 26)
     cartStorageKey: 'medova_cart',
-    seqStorageKey: 'medova_mp_last_seq'
+    seqStorageKey: 'medova_mp_last_seq',
+    defaultInStock: false
 };
 
 const MEDOVA_SKU_MAP = {
@@ -30,6 +31,7 @@ const MEDOVA_SKU_MAP = {
     'MR08': 'MR08',
     'MR09': 'MR09',
     'MR10': 'MR10',
+    'MR11': 'MR11',
     'мед соняшниковий': 'MP01',
     'мед соняшника': 'MP01',
     'мед подсолнечный': 'MP01',
@@ -46,14 +48,31 @@ const MEDOVA_SKU_MAP = {
     'прополіс': 'MP06',
     'натуральний бджолиний прополіс': 'MP06',
     'прополис': 'MP06',
-    'бджолиний пилок': 'MP07',
-    'пчелиная пыльца': 'MP07',
+    'бджолиний пилок': 'MR07',
+    'пчелиная пыльца': 'MR07',
     'патріотичний набір свічок': 'MP08',
     'патриотический набор свечей': 'MP08',
     'набір «медовий затишок»': 'MP09',
     'набор «медовый уют»': 'MP09',
     'набір з натуральної вощини': 'MP10',
-    'набор из натуральной вощины': 'MP10'
+    'набор из натуральной вощины': 'MP10',
+    'перга': 'MR11',
+    'бджолина перга': 'MR11',
+    'перга пчелиная': 'MR11'
+};
+
+const MEDOVA_PAGE_FILE_SKU = {
+    'sunflower': 'MR01',
+    'may': 'MR02',
+    'walnut': 'MR03',
+    'comb': 'MR04',
+    'candles': 'MR05',
+    'propolis': 'MR06',
+    'pollen': 'MR07',
+    'patriot': 'MP08',
+    'zatyshok': 'MP09',
+    'waxset': 'MP10',
+    'perga': 'MR11'
 };
 
 function medovaExtractBracketCode(text) {
@@ -170,6 +189,299 @@ function medovaEscapeHtml(str) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
 }
+
+/* =========================================================
+ * ЄДИНИЙ МОДУЛЬ НАЯВНОСТІ ТА ЦІН З ТАБЛИЦІ product_stock (SUPABASE)
+ * ========================================================= */
+const medovaStock = {
+    _map: null,
+    _rows: null,
+    _promise: null,
+
+    async fetchAll(force = false) {
+        if (!force && this._map && this._rows) {
+            return { stockMap: this._map, rowsMap: this._rows };
+        }
+        if (!force && this._promise) return this._promise;
+
+        this._promise = (async () => {
+            const stockMap = {};
+            const rowsMap = {};
+            try {
+                const url = `${MEDOVA_CONFIG.supabaseUrl}/rest/v1/product_stock?select=sku,in_stock,price,title,prices,updated_at`;
+                const res = await fetch(url, {
+                    headers: {
+                        apikey: MEDOVA_CONFIG.supabaseKey,
+                        Authorization: `Bearer ${MEDOVA_CONFIG.supabaseKey}`
+                    }
+                });
+                if (res.ok) {
+                    const rows = await res.json();
+                    if (Array.isArray(rows)) {
+                        rows.forEach(row => {
+                            const sku = String(row.sku || '').trim().toUpperCase();
+                            if (!sku) return;
+                            stockMap[sku] = Boolean(row.in_stock);
+
+                            let parsedPrices = {};
+                            if (row.prices && typeof row.prices === 'object' && !Array.isArray(row.prices)) {
+                                parsedPrices = row.prices;
+                            } else if (typeof row.prices === 'string' && row.prices.trim()) {
+                                try {
+                                    const p = JSON.parse(row.prices);
+                                    if (p && typeof p === 'object') parsedPrices = p;
+                                } catch (_) {}
+                            }
+
+                            rowsMap[sku] = {
+                                sku,
+                                in_stock: Boolean(row.in_stock),
+                                price: row.price !== null && row.price !== undefined && row.price !== '' ? Number(row.price) : null,
+                                title: row.title ? String(row.title) : '',
+                                prices: parsedPrices,
+                                updated_at: row.updated_at || null
+                            };
+                        });
+                    }
+                }
+            } catch (e) {
+                console.warn('medovaStock.fetchAll warning:', e);
+            } finally {
+                this._map = stockMap;
+                this._rows = rowsMap;
+                this._promise = null;
+            }
+            return { stockMap, rowsMap };
+        })();
+
+        return this._promise;
+    },
+
+    getRow(sku) {
+        const key = String(sku || '').trim().toUpperCase();
+        return (this._rows && this._rows[key]) ? this._rows[key] : null;
+    },
+
+    isInStock(sku) {
+        const key = String(sku || '').trim().toUpperCase();
+        if (this._map && Object.prototype.hasOwnProperty.call(this._map, key)) {
+            return Boolean(this._map[key]);
+        }
+        return Boolean(MEDOVA_CONFIG.defaultInStock);
+    },
+
+    detectSinglePageSku() {
+        if (typeof window.PAGE_SKU === 'string' && window.PAGE_SKU.trim()) {
+            return window.PAGE_SKU.trim().toUpperCase();
+        }
+        const chip = document.getElementById('stockChip');
+        if (chip && chip.dataset && chip.dataset.sku) {
+            return chip.dataset.sku.trim().toUpperCase();
+        }
+        const schemaEl = document.getElementById('productSchema');
+        if (schemaEl) {
+            try {
+                const parsed = JSON.parse(schemaEl.textContent);
+                if (parsed && parsed.sku) return String(parsed.sku).trim().toUpperCase();
+            } catch (_) {}
+        }
+        const pathPart = (window.location.pathname.split('/').pop() || '')
+            .replace(/\.html?$/i, '')
+            .toLowerCase();
+        if (pathPart && MEDOVA_PAGE_FILE_SKU[pathPart]) {
+            return MEDOVA_PAGE_FILE_SKU[pathPart];
+        }
+        return '';
+    },
+
+    setChipState(el, available) {
+        if (!el) return;
+        if (available) {
+            el.textContent = '✓ В наявності';
+            el.style.background = '#ECFDF5';
+            el.style.borderColor = '#A7F3D0';
+            el.style.color = '#047857';
+        } else {
+            el.textContent = '✕ Немає в наявності';
+            el.style.background = '#FEF2F2';
+            el.style.borderColor = '#FECACA';
+            el.style.color = '#B91C1C';
+        }
+    },
+
+    setSchemaAvailability(schemaEl, available) {
+        if (!schemaEl) return;
+        try {
+            const schema = JSON.parse(schemaEl.textContent);
+            const availUrl = available
+                ? 'https://schema.org/InStock'
+                : 'https://schema.org/OutOfStock';
+
+            if (schema && schema.offers) {
+                schema.offers.availability = availUrl;
+            }
+            if (schema && Array.isArray(schema.hasOfferCatalog)) {
+                schema.hasOfferCatalog.forEach(item => {
+                    if (item && item.itemOffered && item.itemOffered.sku && item.itemOffered.offers) {
+                        const itemSku = String(item.itemOffered.sku).trim().toUpperCase();
+                        item.itemOffered.offers.availability = this.isInStock(itemSku)
+                            ? 'https://schema.org/InStock'
+                            : 'https://schema.org/OutOfStock';
+                    }
+                });
+            }
+            schemaEl.textContent = JSON.stringify(schema, null, 2);
+        } catch (_) {}
+    },
+
+    applyPricesToCatalogCards() {
+        document.querySelectorAll('.product-card[data-prod-id]').forEach(card => {
+            const sku = String(card.getAttribute('data-prod-id') || '').trim().toUpperCase();
+            const row = this.getRow(sku);
+            if (!row) return;
+
+            const sizesContainer = card.querySelector('.sizes');
+            const sizeBtns = sizesContainer ? Array.from(sizesContainer.querySelectorAll('.size-btn')) : [];
+            const dictPrices = (row.prices && typeof row.prices === 'object') ? row.prices : {};
+
+            let updatedAnyBtn = false;
+            sizeBtns.forEach(btn => {
+                const sz = String(btn.getAttribute('data-size') || '').trim();
+                if (sz && Object.prototype.hasOwnProperty.call(dictPrices, sz)) {
+                    const pNum = Number(dictPrices[sz]);
+                    if (!isNaN(pNum) && pNum > 0) {
+                        btn.setAttribute('data-price', String(pNum));
+                        btn.textContent = `${sz} — ${pNum} ₴`;
+                        updatedAnyBtn = true;
+                    }
+                }
+            });
+
+            const activeBtn = card.querySelector('.size-btn.active') || sizeBtns[0];
+            let targetPrice = null;
+            if (activeBtn && activeBtn.getAttribute('data-price')) {
+                const activeP = Number(activeBtn.getAttribute('data-price'));
+                if (!isNaN(activeP) && activeP > 0) targetPrice = activeP;
+            }
+            if (!updatedAnyBtn && row.price !== null && !isNaN(row.price) && row.price > 0) {
+                targetPrice = row.price;
+                if (sizeBtns.length === 1) {
+                    const sz = String(sizeBtns[0].getAttribute('data-size') || '').trim();
+                    sizeBtns[0].setAttribute('data-price', String(row.price));
+                    if (sz) sizeBtns[0].textContent = `${sz} — ${row.price} ₴`;
+                }
+            }
+
+            if (targetPrice !== null) {
+                const priceEl = card.querySelector('.price');
+                if (priceEl) {
+                    const strikeEl = priceEl.querySelector('span[style*="line-through"]');
+                    if (strikeEl) {
+                        priceEl.innerHTML = `${strikeEl.outerHTML} ${targetPrice} <small>₴</small>`;
+                    } else {
+                        priceEl.innerHTML = `${targetPrice} <small>₴</small>`;
+                    }
+                }
+            }
+        });
+    },
+
+    applyPricesToSingleProductPage() {
+        const sku = this.detectSinglePageSku();
+        if (!sku) return;
+        const row = this.getRow(sku);
+        if (!row) return;
+
+        const dictPrices = (row.prices && typeof row.prices === 'object') ? row.prices : {};
+        let changed = false;
+
+        if (typeof window.product === 'object' && window.product && Array.isArray(window.product.volumes)) {
+            window.product.volumes = window.product.volumes.map(v => {
+                if (v && v.name && Object.prototype.hasOwnProperty.call(dictPrices, v.name)) {
+                    const pNum = Number(dictPrices[v.name]);
+                    if (!isNaN(pNum) && pNum > 0) {
+                        changed = true;
+                        return { ...v, price: pNum };
+                    }
+                }
+                return v;
+            });
+
+            if (!changed && row.price !== null && !isNaN(row.price) && row.price > 0 && window.product.volumes.length > 0) {
+                if (window.product.volumes.length === 1) {
+                    window.product.volumes[0] = { ...window.product.volumes[0], price: row.price };
+                    changed = true;
+                }
+            }
+
+            // Синхронізуємо ціни у словник мов сторінки, щоб при зміні мови ціни не скидалися
+            if (changed && typeof window.dict === 'object' && window.dict) {
+                ['uk', 'ru'].forEach(langKey => {
+                    if (window.dict[langKey] && Array.isArray(window.dict[langKey].volumes)) {
+                        window.dict[langKey].volumes = window.dict[langKey].volumes.map((dv, i) => {
+                            const updatedVol = window.product.volumes[i];
+                            return updatedVol ? { ...dv, price: updatedVol.price } : dv;
+                        });
+                    }
+                });
+            }
+
+            const colorAdd = dictPrices.color_add !== undefined ? Number(dictPrices.color_add) : null;
+            if (colorAdd !== null && !isNaN(colorAdd) && colorAdd >= 0 && typeof window.colorOptionName === 'string') {
+                if (typeof window.colorPriceExtra === 'number' && window.colorPriceExtra > 0) {
+                    window.colorPriceExtra = colorAdd;
+                }
+            }
+
+            if (changed && typeof window.renderProductPage === 'function') {
+                window.renderProductPage();
+                if (colorAdd !== null && !isNaN(colorAdd) && colorAdd >= 0) {
+                    const colorBox = document.getElementById('colorbox');
+                    if (colorBox) {
+                        colorBox.innerHTML =
+                            `<div class="size on" onclick="selectColor('Натуральна',0,this)">Натуральна</div>` +
+                            `<div class="size" onclick="selectColor('Кольорова (+${colorAdd} грн)',${colorAdd},this)">Кольорова<span>+${colorAdd} грн</span></div>`;
+                    }
+                }
+            }
+        }
+    },
+
+    async apply(force = false) {
+        await this.fetchAll(force);
+
+        // 1. Застосування цін з product_stock
+        this.applyPricesToCatalogCards();
+        this.applyPricesToSingleProductPage();
+
+        // 2. Усі чіпи з data-stock-chip="MR01".."MR11" (на головній або будь-де)
+        const chips = document.querySelectorAll('[data-stock-chip]');
+        chips.forEach(chip => {
+            const sku = String(chip.getAttribute('data-stock-chip') || '').trim().toUpperCase();
+            if (!sku) return;
+            this.setChipState(chip, this.isInStock(sku));
+        });
+
+        // 3. Окрема сторінка товару (#stockChip)
+        const pageSku = this.detectSinglePageSku();
+        const singleChip = document.getElementById('stockChip');
+        if (pageSku && singleChip) {
+            const available = this.isInStock(pageSku);
+            this.setChipState(singleChip, available);
+            this.setSchemaAvailability(document.getElementById('productSchema'), available);
+        }
+
+        // 4. Схема каталогу на головній (якщо є)
+        const catalogSchema = document.getElementById('mainCatalogSchema');
+        if (catalogSchema) {
+            this.setSchemaAvailability(catalogSchema, false);
+        }
+    }
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+    medovaStock.apply(false);
+});
 
 function medovaEnsureReceiptModal() {
     if (!document.getElementById('medovaReceiptStyle')) {
@@ -535,6 +847,7 @@ async function medovaSubmitOrder(orderData) {
 
 window.MEDOVA_CONFIG = MEDOVA_CONFIG;
 window.MEDOVA_SKU_MAP = MEDOVA_SKU_MAP;
+window.medovaStock = medovaStock;
 window.medovaExtractBracketCode = medovaExtractBracketCode;
 window.medovaResolveSku = medovaResolveSku;
 window.medovaFormatItemName = medovaFormatItemName;
