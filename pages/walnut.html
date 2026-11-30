@@ -18,7 +18,7 @@
     {
       "@context": "https://schema.org",
       "@type": "Product",
-      "sku": "MP03",
+      "sku": "MR03",
       "name": "Мед з волоським горіхом",
       "image": ["https://medova-paseka.top/images/med-voloskyi.jpg"],
       "description": "Натуральний мед у поєднанні з добірним волоським горіхом з власної пасіки та саду в с. Захарівка.",
@@ -32,7 +32,7 @@
         "priceCurrency": "UAH",
         "price": "150",
         "priceValidUntil": "2027-12-31",
-        "availability": "https://schema.org/InStock",
+        "availability": "https://schema.org/OutOfStock",
         "itemCondition": "https://schema.org/NewCondition",
         "hasMerchantReturnPolicy": {
           "@type": "MerchantReturnPolicy",
@@ -185,6 +185,19 @@
         .product-badge {
             position: absolute; top: 16px; left: 16px; background: var(--primary); color: #fff;
             padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase;
+        }
+        .top-meta-row {
+            display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;
+        }
+        .sku-title-chip {
+            display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+            font-size: 12px; font-weight: 700;
+            background: #FFFBEB; border: 1px solid #FDE68A; color: var(--primary-dark);
+        }
+        .stock-chip {
+            display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px;
+            font-size: 12px; font-weight: 700;
+            background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
         }
         .product-info h1 { font-size: 42px; font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
         .product-lead { font-size: 16px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.65; }
@@ -360,9 +373,13 @@
         </div>
 
         <div class="product-info">
+            <div class="top-meta-row">
+                <span class="sku-title-chip" id="skuTitleChip">MR03 • Мед з волоським горіхом</span>
+                <span class="stock-chip" id="stockChip" data-sku="MR03">✕ Немає в наявності</span>
+            </div>
             <h1 id="p-title">Мед з волоським горіхом</h1>
             <p class="product-lead" id="p-lead">
-                Натуральний мед у поєднанні з добірним волоським горіхом з власної пасіки та саду в с. Захарівка. Смачний та поживний десерт для щоденної енергії та підтримки організму.
+                Натуральний мед у поєднанні з добірним волоським горіхом з власної пасіки та саду в с. Захарівка.
             </p>
 
             <span class="size-label" id="size-label">Оберіть об'єм:</span>
@@ -500,7 +517,10 @@
 </footer>
 
 <script>
-    const PRODUCT_CODE = 'MP03';
+    const PRODUCT_CODE = 'MR03';
+    const PAGE_SKU = PRODUCT_CODE;
+    window.PAGE_SKU = PAGE_SKU;
+
     const SUPABASE_URL = window.MEDOVA_CONFIG ? window.MEDOVA_CONFIG.supabaseUrl : "https://qqfnbzfmjemknxivfktb.supabase.co";
     const SUPABASE_KEY = window.MEDOVA_CONFIG ? window.MEDOVA_CONFIG.supabaseKey : "sb_publishable__wWNK3PiFLCj29ofrP_jbw_jWGIv3-1";
     const NP_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/nova-poshta`;
@@ -510,6 +530,7 @@
         : null;
 
     let currentLang = 'uk';
+    let currentInStock = false;
     let cart = typeof window.medovaGetCart === 'function' ? window.medovaGetCart() : [];
     let npSearchTimer = null;
 
@@ -520,10 +541,12 @@
             drCand: "🕯️ Свічки з вощини", drProp: "🛡️ Прополіс", drPoll: "⚡ Бджолиний пилок",
             bcHome: "Головна", bcCat: "Каталог", bcCur: "Мед з волоським горіхом",
             pBadge: "Вітаміни",
+            skuTitleChip: "MR03 • Мед з волоським горіхом",
             pTitle: "Мед з волоським горіхом",
-            pLead: "Натуральний мед у поєднанні з добірним волоським горіхом з власної пасіки та саду в с. Захарівка. Смачний та поживний десерт для щоденної енергії та підтримки організму.",
+            pLead: "Натуральний мед у поєднанні з добірним волоським горіхом з власної пасіки та саду в с. Захарівка.",
             sizeLabel: "Оберіть об'єм:",
             btnAdd: "🛒 Додати в кошик",
+            inStock: "✓ В наявності", outOfStock: "✕ Немає в наявності",
             b1t: "🥜 Добірний горіх", b1d: "Використовуємо відбірні ядра волоського горіха без гіркоти та зайвої вологи.",
             b2t: "🍯 Натуральний мед", b2d: "Без цукру, ароматизаторів та термічної обробки — зберігає корисні властивості.",
             b3t: "⚡ Користь щодня", b3d: "Чудово підходить до чаю, каші, сирників або як корисний перекус для всієї родини.",
@@ -540,7 +563,12 @@
             mLComm: "Коментар", mBtnClose: "Продовжити покупки", mBtnNext: "Далі до оформлення →",
             mBtnBack: "← Назад", mBtnSend: "📤 Надіслати замовлення",
             cartName: "Мед з волоським горіхом",
-            step1Label: "1. Товари", step2Label: "2. Оформлення"
+            step1Label: "1. Товари", step2Label: "2. Оформлення",
+            volumes: [
+                { name: "0.25 л", price: 150 },
+                { name: "0.5 л", price: 280 },
+                { name: "1 л", price: 500 }
+            ]
         },
         ru: {
             lLogo: "Медовая Пасека", mCat: "Каталог", mAbout: "О нас", mDel: "Доставка", mCont: "Контакты",
@@ -548,17 +576,19 @@
             drCand: "🕯️ Свечи из вощины", drProp: "🛡️ Прополис", drPoll: "⚡ Пчелиная пыльца",
             bcHome: "Главная", bcCat: "Каталог", bcCur: "Мед с грецким орехом",
             pBadge: "Витамины",
+            skuTitleChip: "MR03 • Мед с грецким орехом",
             pTitle: "Мед с грецким орехом",
-            pLead: "Натуральный мед в сочетании с отборным грецким орехом с собственной пасеки и сада в с. Захаровка. Вкусный и питательный десерт для энергии и поддержки организма.",
+            pLead: "Натуральный мед в сочетании с отборным грецким орехом с собственной пасеки и сада в с. Захаровка.",
             sizeLabel: "Выберите объем:",
             btnAdd: "🛒 Добавить в корзину",
+            inStock: "✓ В наличии", outOfStock: "✕ Нет в наличии",
             b1t: "🥜 Отборный орех", b1d: "Используем отборные ядра грецкого ореха без горечи и лишней влаги.",
             b2t: "🍯 Натуральный мед", b2d: "Без сахара, ароматизаторов и термической обработки — сохраняет природную пользу.",
             b3t: "⚡ Польза каждый день", b3d: "Отлично подходит к чаю, каше, сырникам или как полезный перекус для всей семьи.",
             artTitle: "🥜 Почему грецкий орех в меде — такой вкусный и полезный?",
             artP1: "Грецкий орех в сочетании с натуральным медом — это приятный, мягкий и при этом сытный вкус без приторной сладости. Хрустящие ядра ореха гармонично дополняют густую медовую текстуру, поэтому ложка такого десерта легко заменяет сладости к чаю или кофе.",
             artP2: "Помимо отличного вкуса, грецкий орех ценят за природный набор витаминов и питательных веществ: в нем содержатся витамины группы B, витамин E, полезные ненасыщенные жирные кислоты, антиоксиданты и минералы. Вместе с натуральным медом он помогает поддерживать бодрость, работоспособность и тонус в течение дня.",
-            ftRights: "Медовая пасека / все права защищены",
+            ftRights: "Медовая пасека / все права защищені",
             mTitle: "Ваш Кошик", mTot: "Общая сумма:", mTotStep2: "К оплате за товары:",
             mLName: "ФИО *", mLPhone: "Номер телефона *",
             mLDelivery: "Способ доставки *", mDelOptDefault: "Выберите способ доставки",
@@ -568,9 +598,146 @@
             mLComm: "Комментарий", mBtnClose: "Продолжить покупки", mBtnNext: "Далее к оформлению →",
             mBtnBack: "← Назад", mBtnSend: "📤 Отправить заказ",
             cartName: "Мед с грецким орехом",
-            step1Label: "1. Товары", step2Label: "2. Оформление"
+            step1Label: "1. Товары", step2Label: "2. Оформление",
+            volumes: [
+                { name: "0.25 л", price: 150 },
+                { name: "0.5 л", price: 280 },
+                { name: "1 л", price: 500 }
+            ]
         }
     };
+    window.dict = dict;
+
+    const product = {
+        code: PRODUCT_CODE,
+        title: dict.uk.pTitle,
+        volumes: dict.uk.volumes.map(v => ({ ...v }))
+    };
+    window.product = product;
+
+    function applyStockStatus(isInStock) {
+        const available = Boolean(isInStock);
+        currentInStock = available;
+        const chip = document.getElementById('stockChip');
+        const t = dict[currentLang] || dict.uk;
+
+        if (chip) {
+            if (available) {
+                chip.textContent = t.inStock;
+                chip.style.background = '#ECFDF5';
+                chip.style.borderColor = '#A7F3D0';
+                chip.style.color = '#047857';
+            } else {
+                chip.textContent = t.outOfStock;
+                chip.style.background = '#FEF2F2';
+                chip.style.borderColor = '#FECACA';
+                chip.style.color = '#B91C1C';
+            }
+        }
+
+        // Кнопку покупки никогда не блокируем
+        const btnAdd = document.getElementById('btnAddMain');
+        if (btnAdd) {
+            btnAdd.disabled = false;
+            btnAdd.style.opacity = '';
+            btnAdd.style.cursor = 'pointer';
+            btnAdd.style.pointerEvents = 'auto';
+        }
+
+        const schemaEl = document.getElementById('productSchema');
+        if (schemaEl) {
+            try {
+                const schema = JSON.parse(schemaEl.textContent);
+                if (schema && schema.offers) {
+                    schema.offers.availability = available
+                        ? 'https://schema.org/InStock'
+                        : 'https://schema.org/OutOfStock';
+                    schemaEl.textContent = JSON.stringify(schema, null, 2);
+                }
+            } catch (err) {
+                console.warn('Schema update notice:', err);
+            }
+        }
+    }
+
+    function syncPricesFromMedovaStock() {
+        if (!window.medovaStock || typeof window.medovaStock.getRow !== 'function') return;
+        const row = window.medovaStock.getRow(PAGE_SKU) || window.medovaStock.getRow('MP03');
+        if (!row) return;
+
+        const dictPrices = (row.prices && typeof row.prices === 'object') ? row.prices : {};
+        let anyUpdated = false;
+
+        const updatedVols = product.volumes.map((v, idx) => {
+            if (v && v.name && Object.prototype.hasOwnProperty.call(dictPrices, v.name)) {
+                const pNum = Number(dictPrices[v.name]);
+                if (!isNaN(pNum) && pNum > 0) {
+                    anyUpdated = true;
+                    return { ...v, price: pNum };
+                }
+            }
+            // Если в product_stock задана общая цена row.price и нет цены по конкретной фасовке в prices
+            if (idx === 0 && !anyUpdated && row.price !== null && !isNaN(row.price) && row.price > 0) {
+                anyUpdated = true;
+                return { ...v, price: row.price };
+            }
+            return v;
+        });
+
+        if (anyUpdated) {
+            product.volumes = updatedVols;
+            ['uk', 'ru'].forEach(langKey => {
+                if (dict[langKey] && Array.isArray(dict[langKey].volumes)) {
+                    dict[langKey].volumes = dict[langKey].volumes.map((dv, i) => ({
+                        ...dv,
+                        price: updatedVols[i] ? updatedVols[i].price : dv.price
+                    }));
+                }
+            });
+        }
+    }
+
+    function renderProductPage() {
+        const t = dict[currentLang] || dict.uk;
+        const sizeGroup = document.getElementById('sizeGroup');
+        if (!sizeGroup) return;
+
+        const currentActive = sizeGroup.querySelector('.size-btn.active');
+        const activeIdx = currentActive
+            ? Array.from(sizeGroup.querySelectorAll('.size-btn')).indexOf(currentActive)
+            : 0;
+
+        product.title = t.pTitle;
+        const sourceVols = (Array.isArray(product.volumes) && product.volumes.length)
+            ? product.volumes
+            : t.volumes;
+        product.volumes = sourceVols.map((v, i) => ({
+            name: (t.volumes[i] && t.volumes[i].name) || v.name,
+            price: Number(v.price) || (t.volumes[i] ? t.volumes[i].price : 0)
+        }));
+
+        sizeGroup.innerHTML = product.volumes.map((v, idx) => {
+            const p = Number(v.price) || 0;
+            const isAct = idx === (activeIdx >= 0 ? activeIdx : 0);
+            return `<button type="button" class="size-btn${isAct ? ' active' : ''}" data-price="${p}" data-size="${escapeHtml(v.name)}">${escapeHtml(v.name)} — ${p} грн</button>`;
+        }).join('');
+
+        sizeGroup.querySelectorAll('.size-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                sizeGroup.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const priceEl = document.getElementById('selectedPrice');
+                if (priceEl) priceEl.textContent = this.dataset.price;
+            });
+        });
+
+        const activeBtn = sizeGroup.querySelector('.size-btn.active') || sizeGroup.querySelector('.size-btn');
+        const priceEl = document.getElementById('selectedPrice');
+        if (activeBtn && priceEl) {
+            priceEl.textContent = activeBtn.dataset.price;
+        }
+    }
+    window.renderProductPage = renderProductPage;
 
     function escapeHtml(str){
         if (typeof window.medovaEscapeHtml === 'function') return window.medovaEscapeHtml(str);
@@ -657,6 +824,7 @@
         document.getElementById('bc-cat').textContent = t.bcCat;
         document.getElementById('bc-cur').textContent = t.bcCur;
         document.getElementById('p-badge').textContent = t.pBadge;
+        document.getElementById('skuTitleChip').textContent = t.skuTitleChip;
         document.getElementById('p-title').textContent = t.pTitle;
         document.getElementById('p-lead').textContent = t.pLead;
         document.getElementById('size-label').textContent = t.sizeLabel;
@@ -696,6 +864,9 @@
         document.getElementById('m-btn-send').textContent = t.mBtnSend;
         document.getElementById('b-uk').classList.toggle('active', lang === 'uk');
         document.getElementById('b-ru').classList.toggle('active', lang === 'ru');
+        syncPricesFromMedovaStock();
+        renderProductPage();
+        applyStockStatus(currentInStock);
     }
 
     function openDrawer() {
@@ -871,17 +1042,10 @@
         }
     });
 
-    document.querySelectorAll('#sizeGroup .size-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            document.querySelectorAll('#sizeGroup .size-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            document.getElementById('selectedPrice').textContent = this.dataset.price;
-        });
-    });
-
     function addSelectedToCart() {
         const active = document.querySelector('#sizeGroup .size-btn.active');
-        const price = parseInt(active.dataset.price);
+        if (!active) return;
+        const price = parseInt(active.dataset.price, 10) || 0;
         const size = active.dataset.size;
         const fullName = typeof window.medovaFormatItemName === 'function'
             ? window.medovaFormatItemName(PRODUCT_CODE, dict[currentLang].cartName, size)
@@ -1106,9 +1270,19 @@
         if (e.key === 'Escape') closeModal('orderModal');
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
+        renderProductPage();
         updateCartUI();
         loadCartFromSupabaseIfLocalEmpty();
+
+        if (window.medovaStock && typeof window.medovaStock.apply === 'function') {
+            await window.medovaStock.apply(true);
+            syncPricesFromMedovaStock();
+            renderProductPage();
+            applyStockStatus(window.medovaStock.isInStock(PAGE_SKU));
+        } else {
+            applyStockStatus(false);
+        }
     });
 </script>
 </body>
