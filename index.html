@@ -269,7 +269,7 @@
         /* ===== HERO ===== */
         .hero {
             position: relative; overflow: hidden;
-            padding: 72px 28px 68px; max-width: 1180px;
+            padding: 72px 28px 54px; max-width: 1180px;
             margin: 24px auto 12px; text-align: center;
             background: linear-gradient(145deg, #FFFDF8 0%, #FDF1D6 55%, #F7DFAC 100%);
             border: 1px solid var(--border);
@@ -298,6 +298,52 @@
             box-shadow: 0 12px 28px rgba(180, 83, 9, 0.3); transition: all 0.3s ease;
         }
         .hero-btn:hover { transform: translateY(-3px); background: var(--primary-dark); box-shadow: 0 16px 34px rgba(120, 53, 15, 0.35); }
+
+        /* ===== ЖИВІ ФОТО ПАСІКИ (HERO + ПРО НАС) ===== */
+        .hero-live-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            max-width: 680px;
+            margin: 34px auto 0;
+        }
+        .live-photo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(31, 20, 9, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .live-photo-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .live-photo-thumb {
+            height: 195px;
+            background-size: cover;
+            background-position: center;
+            background-color: var(--surface);
+            position: relative;
+        }
+        .live-photo-caption {
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            background: #FFFDF9;
+            border-top: 1px solid rgba(226, 210, 184, 0.65);
+            text-align: center;
+        }
+        .about-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin-top: 22px;
+        }
+        .about-gallery-grid .live-photo-thumb {
+            height: 270px;
+        }
 
         .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
         section { padding: 56px 0; }
@@ -459,7 +505,8 @@
         .img-fallback {
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2378350F' fill-opacity='0.10'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.5L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.5V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.5V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(135deg, #FDE68A 0%, #F5C56B 55%, #E8A33D 100%) !important;
         }
-        .about-img.img-fallback::after { content: '🐝'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; opacity: .85; }
+        .about-img.img-fallback::after,
+        .live-photo-thumb.img-fallback::after { content: '🐝'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; opacity: .85; }
         .product-img.img-fallback::after { content: '🍯'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; opacity: .85; }
 
         /* ===== КОНСУЛЬТАЦИЯ БДЖОЛЯРА ===== */
@@ -727,12 +774,19 @@
             .stock-chip { font-size: 11px; padding: 4px 10px; }
             .fav-inline-btn { width: 28px; height: 26px; font-size: 13px; border-radius: 8px; }
 
-            .hero { padding: 40px 18px 42px; margin: 14px 12px 6px; border-radius: 22px; }
+            .hero { padding: 40px 16px 32px; margin: 14px 12px 6px; border-radius: 22px; }
             .hero-deco { display: none; }
             .hero h1 { font-size: 34px; margin-bottom: 14px; }
             .hero p { font-size: 15px; margin-bottom: 24px; }
             .hero-tag { font-size: 12px; padding: 6px 14px; margin-bottom: 16px; }
             .hero-btn { padding: 14px 28px; font-size: 15px; }
+
+            .hero-live-strip { gap: 10px; margin-top: 24px; }
+            .live-photo-card { border-radius: 14px; }
+            .live-photo-thumb { height: 130px; }
+            .live-photo-caption { font-size: 11px; padding: 8px 8px; }
+            .about-gallery-grid { gap: 12px; margin-top: 14px; }
+            .about-gallery-grid .live-photo-thumb { height: 160px; }
 
             section { padding: 36px 0; }
             .section-title { font-size: 30px; }
@@ -896,6 +950,17 @@
     <h1 id="h-title">Справжній мед <span>з турботою</span> про кожну родину</h1>
     <p id="h-desc">Натуральний мед, свічки з вощини та бджолопродукти напряму з родинної пасіки в с. Захарівка. Без цукру, сиропів та зайвих добавок.</p>
     <a href="#catalog" class="hero-btn" id="h-btn">🍯 Перейти до каталогу</a>
+
+    <div class="hero-live-strip">
+        <div class="live-photo-card">
+            <div class="live-photo-thumb" style="background-image: url('/images/pchelka.jpg');"></div>
+            <div class="live-photo-caption" id="hero-cap-1">🐝 Бджоли за роботою у вулику</div>
+        </div>
+        <div class="live-photo-card">
+            <div class="live-photo-thumb" style="background-image: url('/images/medok.jpg');"></div>
+            <div class="live-photo-caption" id="hero-cap-2">🍯 Натуральний янтарний мед</div>
+        </div>
+    </div>
 </section>
 
 <div class="container" id="catalog">
@@ -1256,6 +1321,17 @@
                 <p style="margin-top: 12px;"><a href="tel:+380968980543" style="color: var(--primary); font-weight: 700; text-decoration: none; font-size: 20px; font-family: 'Cormorant Garamond', serif;">📞 Тел.: +380 96 898 0543</a></p>
             </div>
             <div class="about-img" style="background-image: url('/images/yliki.jpg');"></div>
+        </div>
+
+        <div class="about-gallery-grid">
+            <div class="live-photo-card">
+                <div class="live-photo-thumb" style="background-image: url('/images/paseka.jpg');"></div>
+                <div class="live-photo-caption" id="ab-cap-1">🍯 Зріла запечатана медова рамка з нашого точка</div>
+            </div>
+            <div class="live-photo-card">
+                <div class="live-photo-thumb" style="background-image: url('/images/pchelka2.jpg');"></div>
+                <div class="live-photo-caption" id="ab-cap-2">🐝 Сильні бджолосім'ї та живий процес збору меду</div>
+            </div>
         </div>
     </section>
 
@@ -2257,6 +2333,10 @@
         setPh('cbName', t.cbPhName); setPh('cbPhone', t.cbPhPhone); setPh('cbWhenReason', t.cbPhWhen);
 
         setText('h-tag', t.hTag); setHtml('h-title', t.hTitle); setText('h-desc', t.hDesc); setText('h-btn', t.hBtn);
+        setText('hero-cap-1', lang === 'uk' ? '🐝 Бджоли за роботою у вулику' : '🐝 Пчёлы за работой в улье');
+        setText('hero-cap-2', lang === 'uk' ? '🍯 Натуральний янтарний мед' : '🍯 Натуральный янтарный мёд');
+        setText('ab-cap-1', lang === 'uk' ? '🍯 Зріла запечатана медова рамка з нашого точка' : '🍯 Зрелая запечатанная медовая рамка с нашего точка');
+        setText('ab-cap-2', lang === 'uk' ? '🐝 Сильні бджолосім\'ї та живий процес збору меду' : '🐝 Сильные пчелосемьи и живой процесс сбора мёда');
         setText('cat-title', t.catTitle); setText('cat-sub', t.catSub);
         setText('f-all', t.fAll); setText('f-tab-may', t.fTabMay); setText('f-tab-sun', t.fTabSun);
         setText('f-tab-wal', t.fTabWal); setText('f-tab-cand', t.fTabCand); setText('f-tab-prop', t.fTabProp);
@@ -2570,373 +2650,4 @@
     function renderReviewsFeed() {
         const listEl = document.getElementById('reviewsList');
         const barEl = document.getElementById('reviewsCounterBar');
-        const shownEl = document.getElementById('revShownLabel');
-        const totalEl = document.getElementById('revTotalLabel');
-        const moreBtn = document.getElementById('loadMoreReviewsBtn');
-        const t = dict[currentLang] || dict.uk || {};
-        if (!listEl) return;
-
-        if (!loadedReviews || loadedReviews.length === 0) {
-            if (barEl) barEl.style.display = 'none';
-            if (moreBtn) moreBtn.style.display = 'none';
-            listEl.innerHTML = `<p style="text-align:center; color:var(--text-muted); font-size:14px; padding: 24px 0;">${t.revEmpty || 'Поки що немає відгуків.'}</p>`;
-            return;
-        }
-
-        if (barEl && shownEl && totalEl) {
-            barEl.style.display = 'flex';
-            shownEl.textContent = `${t.revShownPrefix || 'Показано: '}${loadedReviews.length}`;
-            totalEl.textContent = `${t.revTotalPrefix || 'Усього відгуків: '}${totalApprovedReviewsCount}`;
-        }
-
-        listEl.innerHTML = loadedReviews.map(rev => {
-            const stars = '★'.repeat(rev.rating || 5) + '☆'.repeat(5 - (rev.rating || 5));
-            const dateStr = rev.created_at
-                ? new Date(rev.created_at).toLocaleDateString(currentLang === 'uk' ? 'uk-UA' : 'ru-RU')
-                : '';
-            return `
-                <div class="review-card">
-                    <div class="review-top">
-                        <div>
-                            <div class="review-author">${escapeHtml(rev.author_name)}</div>
-                            <span class="review-product-tag">${escapeHtml(rev.product_name)}</span>
-                        </div>
-                        <div class="review-stars">${stars}</div>
-                    </div>
-                    <div class="review-text">${escapeHtml(rev.comment)}</div>
-                    ${dateStr ? `<div class="review-date">${dateStr}</div>` : ''}
-                </div>
-            `;
-        }).join('');
-
-        if (moreBtn) {
-            moreBtn.textContent = t.revLoadMore || 'Показати ще відгуки';
-            moreBtn.style.display = loadedReviews.length < totalApprovedReviewsCount ? 'inline-flex' : 'none';
-        }
-    }
-
-    async function loadReviewsFromSupabase(append = false) {
-        const listEl = document.getElementById('reviewsList');
-        if (!listEl) return;
-        if (!append) loadedReviews = [];
-        const offset = loadedReviews.length;
-
-        try {
-            const { data, count, error } = await supabaseClient
-                .from('reviews')
-                .select('*', { count: 'exact' })
-                .eq('is_approved', true)
-                .order('created_at', { ascending: false })
-                .range(offset, offset + REVIEWS_BATCH_SIZE - 1);
-
-            if (error) throw error;
-            if (typeof count === 'number') totalApprovedReviewsCount = count;
-            if (Array.isArray(data) && data.length > 0) {
-                loadedReviews = append ? loadedReviews.concat(data) : data;
-                if (typeof count !== 'number') totalApprovedReviewsCount = Math.max(totalApprovedReviewsCount, loadedReviews.length);
-            }
-            renderReviewsFeed();
-        } catch (err) {
-            console.error('Supabase load reviews error:', err);
-            if (!append) renderReviewsFeed();
-        }
-    }
-
-    async function loadMoreReviewsFromSupabase() {
-        await loadReviewsFromSupabase(true);
-    }
-
-    async function submitReviewToSupabase(e) {
-        e.preventDefault();
-        const productName = document.getElementById('revProduct').value;
-        const rating = parseInt(document.getElementById('revRating').value, 10) || 5;
-        const authorName = document.getElementById('revAuthor').value.trim();
-        const comment = document.getElementById('revText').value.trim();
-        const statusDiv = document.getElementById('reviewStatus');
-        if (!authorName || !comment) return;
-
-        statusDiv.style.color = 'var(--primary)';
-        statusDiv.innerText = currentLang === 'uk' ? 'Збереження відгуку...' : 'Сохранение отзыва...';
-
-        try {
-            const { error } = await supabaseClient
-                .from('reviews')
-                .insert([{ product_name: productName, author_name: authorName, rating: rating, comment: comment, is_approved: false }]);
-            if (error) throw error;
-
-            await callTgMessageProxy({ type: 'review', product_name: productName, author_name: authorName, rating: rating, comment: comment });
-
-            statusDiv.style.color = '#047857';
-            statusDiv.innerText = currentLang === 'uk'
-                ? '✅ Дякуємо! Відгук надіслано та з’явиться на сайті після перевірки.'
-                : '✅ Спасибо! Отзыв отправлен и появится на сайте после проверки.';
-            e.target.reset();
-            setReviewRating(5);
-            setTimeout(() => { statusDiv.innerText = ''; }, 5000);
-        } catch (err) {
-            console.error('Submit review error:', err);
-            statusDiv.style.color = '#EF4444';
-            statusDiv.innerText = currentLang === 'uk' ? '❌ Помилка збереження відгуку. Спробуйте пізніше.' : '❌ Ошибка сохранения отзыва. Попробуйте позже.';
-        }
-    }
-
-    function onDeliveryMethodChange() {
-        const method = document.getElementById('orderDelivery').value;
-        const npBox = document.getElementById('npAddressFields');
-        const whGroup = document.getElementById('npWarehouseGroup');
-        const altGroup = document.getElementById('altAddressGroup');
-        const cityInput = document.getElementById('orderCityInput');
-        const whSelect = document.getElementById('orderWarehouseSelect');
-        const altInput = document.getElementById('orderAltAddress');
-        const t = dict[currentLang] || dict.uk || {};
-
-        if (!method) {
-            npBox.style.display = 'none';
-            cityInput.required = false; whSelect.required = false; altInput.required = false;
-            return;
-        }
-
-        npBox.style.display = 'block';
-        if (method === 'nova_poshta') {
-            whGroup.style.display = 'block'; altGroup.style.display = 'none';
-            cityInput.required = true; whSelect.required = true; altInput.required = false;
-            if (cityInput.value === 'с. Захарівка, Одеська обл.') cityInput.value = '';
-        } else if (method === 'ukr_poshta') {
-            whGroup.style.display = 'none'; altGroup.style.display = 'block';
-            cityInput.required = true; whSelect.required = false; altInput.required = true;
-            if (t.mPhAltAddr) altInput.placeholder = t.mPhAltAddr;
-            if (cityInput.value === 'с. Захарівка, Одеська обл.') cityInput.value = '';
-        } else if (method === 'pickup') {
-            whGroup.style.display = 'none'; altGroup.style.display = 'none';
-            cityInput.required = false; whSelect.required = false; altInput.required = false;
-            if (!cityInput.value.trim()) cityInput.value = 'с. Захарівка, Одеська обл.';
-        }
-    }
-
-    async function callNpProxy(modelName, calledMethod, methodProperties) {
-        const res = await fetch(NP_FUNCTION_URL, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                apikey: SUPABASE_KEY,
-                Authorization: `Bearer ${SUPABASE_KEY}`
-            },
-            body: JSON.stringify({ modelName, calledMethod, methodProperties })
-        });
-        return await res.json();
-    }
-
-    async function searchNpSettlements(query) {
-        const dropdown = document.getElementById('npCityDropdown');
-        if (query.trim().length < 2) {
-            dropdown.classList.remove('open');
-            dropdown.innerHTML = '';
-            return;
-        }
-
-        try {
-            const data = await callNpProxy('Address', 'searchSettlements', { CityName: query.trim(), Limit: 15, Page: 1 });
-            const addresses = (data.success && data.data && data.data[0] && data.data[0].Addresses) ? data.data[0].Addresses : [];
-
-            if (!addresses.length) {
-                dropdown.innerHTML = `<div class="np-option" style="color:var(--text-muted);cursor:default;">${currentLang === 'uk' ? 'Нічого не знайдено' : 'Ничего не найдено'}</div>`;
-                dropdown.classList.add('open');
-                return;
-            }
-
-            dropdown.innerHTML = addresses.map(addr => {
-                const safePresent = (addr.Present || '').replace(/"/g, '&quot;');
-                const ref = addr.Ref || '';
-                return `<div class="np-option" data-ref="${ref}" data-present="${safePresent}">${addr.Present}</div>`;
-            }).join('');
-
-            dropdown.querySelectorAll('.np-option[data-ref]').forEach(opt => {
-                opt.addEventListener('click', () => {
-                    document.getElementById('orderCityInput').value = opt.dataset.present;
-                    document.getElementById('orderCityRef').value = opt.dataset.ref;
-                    dropdown.classList.remove('open');
-                    if (document.getElementById('orderDelivery').value === 'nova_poshta') {
-                        loadNpWarehouses(opt.dataset.ref);
-                    }
-                });
-            });
-
-            dropdown.classList.add('open');
-        } catch (err) {
-            console.error('NP settlement search error:', err);
-        }
-    }
-
-    async function loadNpWarehouses(settlementRef) {
-        const whSelect = document.getElementById('orderWarehouseSelect');
-        whSelect.disabled = true;
-        whSelect.innerHTML = `<option value="">${currentLang === 'uk' ? 'Завантаження відділень...' : 'Загрузка отделений...'}</option>`;
-
-        try {
-            const data = await callNpProxy('Address', 'getWarehouses', { SettlementRef: settlementRef, Limit: 200, Page: 1 });
-            const warehouses = (data.success && Array.isArray(data.data)) ? data.data : [];
-            if (!warehouses.length) {
-                whSelect.innerHTML = `<option value="">${currentLang === 'uk' ? 'Відділень не знайдено' : 'Отделения не найдены'}</option>`;
-                whSelect.disabled = false;
-                return;
-            }
-            whSelect.innerHTML = `<option value="">${currentLang === 'uk' ? 'Оберіть відділення або поштомат' : 'Выберите отделение или почтомат'}</option>` +
-                warehouses.map(w => `<option value="${(w.Description || '').replace(/"/g, '&quot;')}">${w.Description}</option>`).join('');
-            whSelect.disabled = false;
-        } catch (err) {
-            console.error('NP warehouses error:', err);
-            whSelect.innerHTML = `<option value="">${currentLang === 'uk' ? 'Помилка завантаження відділень' : 'Ошибка загрузки отделений'}</option>`;
-            whSelect.disabled = false;
-        }
-    }
-
-    document.getElementById('orderCityInput').addEventListener('input', function() {
-        document.getElementById('orderCityRef').value = '';
-        clearTimeout(npSearchTimer);
-        const val = this.value;
-        npSearchTimer = setTimeout(() => searchNpSettlements(val), 250);
-    });
-
-    document.addEventListener('click', function(e) {
-        const dropdown = document.getElementById('npCityDropdown');
-        const input = document.getElementById('orderCityInput');
-        if (dropdown && input && !dropdown.contains(e.target) && e.target !== input) {
-            dropdown.classList.remove('open');
-        }
-    });
-
-    async function sendOrderToTelegram(e) {
-        e.preventDefault();
-        const name = document.getElementById('orderName').value.trim();
-        const contact = document.getElementById('orderContact').value.trim();
-        const email = document.getElementById('orderEmail').value.trim();
-        const deliverySelect = document.getElementById('orderDelivery');
-        const deliveryCode = deliverySelect.value;
-        const deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
-        const cityText = document.getElementById('orderCityInput').value.trim();
-        const warehouseText = document.getElementById('orderWarehouseSelect').value.trim();
-        const altAddressText = document.getElementById('orderAltAddress').value.trim();
-        const comm = document.getElementById('orderComment').value.trim();
-        const statusDiv = document.getElementById('orderStatus');
-        if (cart.length === 0) return;
-
-        let addressSummary = '';
-        if (deliveryCode === 'nova_poshta') addressSummary = `${cityText}${warehouseText ? ' — ' + warehouseText : ''}`;
-        else if (deliveryCode === 'ukr_poshta') addressSummary = `${cityText}${altAddressText ? ', ' + altAddressText : ''}`;
-        else if (deliveryCode === 'pickup') addressSummary = cityText || 'Самовивіз (с. Захарівка)';
-
-        const combinedComment = [addressSummary ? `Адреса: ${addressSummary}` : '', comm].filter(Boolean).join(' | ');
-        statusDiv.style.color = 'var(--primary)';
-        statusDiv.innerText = currentLang === 'uk' ? 'Відправка...' : 'Отправка...';
-
-        try {
-            if (typeof window.medovaSubmitOrder !== 'function') throw new Error('ordersCore.js is not loaded');
-            const result = await window.medovaSubmitOrder({
-                cart, name, phone: contact, email: email || '',
-                deliveryText, cityText,
-                warehouseText: deliveryCode === 'nova_poshta' ? warehouseText : '',
-                altAddressText: deliveryCode === 'ukr_poshta' ? altAddressText : '',
-                comment: comm, combinedComment
-            });
-
-            if (result && result.ok) {
-                saveCartState([]);
-                e.target.reset();
-                document.getElementById('npAddressFields').style.display = 'none';
-                statusDiv.innerText = '';
-                goToCartStep(1);
-                closeModal('orderModal');
-                if (typeof window.medovaShowOrderReceipt === 'function') {
-                    window.medovaShowOrderReceipt(result, { customerName: name, deliveryText, addressSummary });
-                }
-            } else {
-                throw new Error('Order submit failed');
-            }
-        } catch (err) {
-            console.error('Order error:', err);
-            statusDiv.style.color = '#EF4444';
-            statusDiv.innerText = currentLang === 'uk' ? '❌ Помилка відправки або збереження!' : '❌ Ошибка отправки или сохранения!';
-        }
-    }
-
-    async function sendCallbackToTelegram(e) {
-        e.preventDefault();
-        const name = document.getElementById('cbName').value.trim();
-        const phone = document.getElementById('cbPhone').value.trim();
-        const whenReason = document.getElementById('cbWhenReason').value.trim();
-        const statusDiv = document.getElementById('callbackStatus');
-        statusDiv.style.color = 'var(--primary)';
-        statusDiv.innerText = currentLang === 'uk' ? 'Відправка...' : 'Отправка...';
-
-        try {
-            await callTgMessageProxy({ type: 'callback', name, phone, whenReason });
-            statusDiv.style.color = '#047857';
-            statusDiv.innerText = currentLang === 'uk' ? '✅ Запит на дзвінок надіслано! Передзвонимо вам.' : '✅ Запрос на звонок отправлен! Перезвоним вам.';
-            e.target.reset();
-            setTimeout(() => { closeModal('callbackModal'); statusDiv.innerText = ''; }, 2000);
-        } catch (err) {
-            statusDiv.style.color = '#EF4444';
-            statusDiv.innerText = currentLang === 'uk' ? '❌ Помилка відправки!' : '❌ Ошибка отправки!';
-        }
-    }
-
-    async function sendConsultToTelegram(e) {
-        e.preventDefault();
-        const name = document.getElementById('consName').value.trim();
-        const phone = document.getElementById('consPhone').value.trim();
-        const question = document.getElementById('consQuestion').value.trim();
-        const statusDiv = document.getElementById('consultStatus');
-        statusDiv.style.color = 'var(--primary)';
-        statusDiv.innerText = currentLang === 'uk' ? 'Відправка...' : 'Отправка...';
-
-        try {
-            await callTgMessageProxy({ type: 'consult', name, phone, question });
-            statusDiv.style.color = '#047857';
-            statusDiv.innerText = currentLang === 'uk' ? "✅ Запит надіслано! Бджоляр зв'яжеться з вами найближчим часом." : '✅ Запрос отправлен! Пчеловод свяжется с вами в ближайшее время.';
-            e.target.reset();
-            setTimeout(() => { statusDiv.innerText = ''; }, 5000);
-        } catch (err) {
-            statusDiv.style.color = '#EF4444';
-            statusDiv.innerText = currentLang === 'uk' ? '❌ Помилка відправки! Зателефонуйте нам: +380 96 898 0543' : '❌ Ошибка отправки! Позвоните нам: +380 96 898 0543';
-        }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        applyStockBannerHtml();
-        loadCatalogStock();
-        updateFavoritesUI();
-        updateCartUI();
-        renderPrivacyText(currentLang);
-        loadReviewsFromSupabase();
-        updateCandleTimers();
-        setInterval(updateCandleTimers, 1000);
-        loadCartFromSupabaseIfLocalEmpty();
-
-        document.querySelectorAll('.product-img, .about-img').forEach(el => {
-            const bg = el.style.backgroundImage || '';
-            const m = bg.match(/url\(["']?([^"')]+)["']?\)/);
-            if (m && m[1] && m[1].indexOf('data:') !== 0) {
-                const test = new Image();
-                test.onerror = () => el.classList.add('img-fallback');
-                test.src = m[1];
-            }
-        });
-    });
-</script>
-
-<!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6b0e888383013a3cb48c1873/86f33f8a057497dd8afd2531aa092de5e365ca3a';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
-
-</body>
-</html>
+        const shownEl = document.
