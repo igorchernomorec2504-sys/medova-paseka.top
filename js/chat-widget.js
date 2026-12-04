@@ -21,44 +21,45 @@
   style.textContent = `
     #mp-chat-btn {
       position: fixed;
-      right: 20px;
-      bottom: 20px;
-      width: 62px;
-      height: 62px;
-      padding: 4px;
-      border-radius: 50%;
-      border: 2px solid #fbbf24;
-      background: #fffbeb;
-      color: #1f2937;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      right: 16px;
+      bottom: 16px;
+      width: 74px;
+      height: 74px;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
       cursor: pointer;
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: visible;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease;
     }
     #mp-chat-btn:hover {
       transform: scale(1.06);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
     }
     #mp-chat-btn img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
+      object-fit: contain;
+      border-radius: 0;
+      background: transparent;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
       display: block;
       pointer-events: none;
     }
     #mp-chat-box {
       position: fixed;
       right: 20px;
-      bottom: 92px;
+      bottom: 98px;
       width: 340px;
       max-width: calc(100vw - 24px);
       height: 470px;
-      max-height: calc(100vh - 114px);
+      max-height: calc(100vh - 120px);
       background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -182,11 +183,11 @@
 
   const btnImg = document.createElement("img");
   btnImg.src = CHAT_ICON_URL;
-  btnImg.alt = "Медова Пасіка — чат";
+  btnImg.alt = "Медова Пасіка — пчёлы и соты";
   btnImg.onerror = function () {
     btnImg.remove();
     btn.textContent = "🐝";
-    btn.style.fontSize = "28px";
+    btn.style.fontSize = "32px";
   };
   btn.appendChild(btnImg);
 
