@@ -2,25 +2,16 @@ const MEDOVA_CONFIG = {
     supabaseUrl: 'https://qqfnbzfmjemknxivfktb.supabase.co',
     supabaseKey: 'sb_publishable__wWNK3PiFLCj29ofrP_jbw_jWGIv3-1',
     tgFunctionUrl: 'https://qqfnbzfmjemknxivfktb.supabase.co/functions/v1/send-order-tg',
+    chatWidgetUrl: '/js/chat-widget.js',
     prefix: 'МП',
     numberPadLength: 8,
     minStartSeq: 26, // если нужно начинать с 00000026, когда в базе меньше — ставим 25 (следующий будет 26)
     cartStorageKey: 'medova_cart',
     seqStorageKey: 'medova_mp_last_seq',
-    defaultInStock: false
+    defaultInStock: true
 };
 
 const MEDOVA_SKU_MAP = {
-    'MP01': 'MP01',
-    'MP02': 'MP02',
-    'MP03': 'MP03',
-    'MP04': 'MP04',
-    'MP05': 'MP05',
-    'MP06': 'MP06',
-    'MP07': 'MP07',
-    'MP08': 'MP08',
-    'MP09': 'MP09',
-    'MP10': 'MP10',
     'MR01': 'MR01',
     'MR02': 'MR02',
     'MR03': 'MR03',
@@ -32,30 +23,30 @@ const MEDOVA_SKU_MAP = {
     'MR09': 'MR09',
     'MR10': 'MR10',
     'MR11': 'MR11',
-    'мед соняшниковий': 'MP01',
-    'мед соняшника': 'MP01',
-    'мед подсолнечный': 'MP01',
-    'мед травневий': 'MP02',
-    'мед майский': 'MP02',
-    'мед з волоським горіхом': 'MP03',
-    'мед с грецким орехом': 'MP03',
-    'стільниковий мед': 'MP04',
-    'сотовый мед': 'MP04',
-    'свічка з вощини': 'MP05',
-    'свічки з вощини': 'MP05',
-    'свеча из вощины': 'MP05',
-    'свечи из вощины': 'MP05',
-    'прополіс': 'MP06',
-    'натуральний бджолиний прополіс': 'MP06',
-    'прополис': 'MP06',
+    'мед соняшниковий': 'MR01',
+    'мед соняшника': 'MR01',
+    'мед подсолнечный': 'MR01',
+    'мед травневий': 'MR02',
+    'мед майский': 'MR02',
+    'мед з волоським горіхом': 'MR03',
+    'мед с грецким орехом': 'MR03',
+    'стільниковий мед': 'MR04',
+    'сотовый мед': 'MR04',
+    'свічка з вощини': 'MR05',
+    'свічки з вощини': 'MR05',
+    'свеча из вощины': 'MR05',
+    'свечи из вощины': 'MR05',
+    'прополіс': 'MR06',
+    'натуральний бджолиний прополіс': 'MR06',
+    'прополис': 'MR06',
     'бджолиний пилок': 'MR07',
     'пчелиная пыльца': 'MR07',
-    'патріотичний набір свічок': 'MP08',
-    'патриотический набор свечей': 'MP08',
-    'набір «медовий затишок»': 'MP09',
-    'набор «медовый уют»': 'MP09',
-    'набір з натуральної вощини': 'MP10',
-    'набор из натуральной вощины': 'MP10',
+    'патріотичний набір свічок': 'MR08',
+    'патриотический набор свечей': 'MR08',
+    'набір «медовий затишок»': 'MR09',
+    'набор «медовый уют»': 'MR09',
+    'набір з натуральної вощини': 'MR10',
+    'набор из натуральной вощины': 'MR10',
     'перга': 'MR11',
     'бджолина перга': 'MR11',
     'перга пчелиная': 'MR11'
@@ -69,11 +60,15 @@ const MEDOVA_PAGE_FILE_SKU = {
     'candles': 'MR05',
     'propolis': 'MR06',
     'pollen': 'MR07',
-    'patriot': 'MP08',
-    'zatyshok': 'MP09',
-    'waxset': 'MP10',
+    'patriot': 'MR08',
+    'zatyshok': 'MR09',
+    'waxset': 'MR10',
     'perga': 'MR11'
 };
+
+function medovaNormalizeSizeKey(s) {
+    return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 function medovaExtractBracketCode(text) {
     const m = String(text || '').trim().match(/^\[([A-Za-zА-Яа-яІіЇїЄє0-9_-]+)\]/);
@@ -82,12 +77,11 @@ function medovaExtractBracketCode(text) {
 
 function medovaResolveSku(prodId, title) {
     const rawId = String(prodId || '').trim().toUpperCase();
-    if (rawId && rawId !== 'MR00' && MEDOVA_SKU_MAP[rawId]) return MEDOVA_SKU_MAP[rawId];
-    if (rawId && rawId !== 'MR00' && /^M[PR]\d+$/i.test(rawId)) return rawId;
+    if (rawId && MEDOVA_SKU_MAP[rawId]) return MEDOVA_SKU_MAP[rawId];
 
     const bracketCode = medovaExtractBracketCode(title);
-    if (bracketCode && bracketCode !== 'MR00') {
-        return MEDOVA_SKU_MAP[bracketCode] || bracketCode;
+    if (bracketCode && MEDOVA_SKU_MAP[bracketCode]) {
+        return MEDOVA_SKU_MAP[bracketCode];
     }
 
     const cleanTitle = String(title || '')
@@ -98,7 +92,7 @@ function medovaResolveSku(prodId, title) {
 
     if (cleanTitle && MEDOVA_SKU_MAP[cleanTitle]) return MEDOVA_SKU_MAP[cleanTitle];
 
-    return rawId || bracketCode || 'MP00';
+    return 'MR00';
 }
 
 function medovaFormatItemName(prodId, title, size) {
@@ -191,6 +185,42 @@ function medovaEscapeHtml(str) {
 }
 
 /* =========================================================
+ * ПОДВЯЗКА ВИДЖЕТА ЧАТА (/js/chat-widget.js)
+ * ========================================================= */
+function medovaMountChatWidget() {
+    if (window.__MEDOVA_CHAT_WIDGET_MOUNTED__) return;
+    window.__MEDOVA_CHAT_WIDGET_MOUNTED__ = true;
+
+    const src = MEDOVA_CONFIG.chatWidgetUrl || '/js/chat-widget.js';
+    const existingScript = Array.from(document.scripts || []).find(s => {
+        const sSrc = String(s.getAttribute('src') || '');
+        return sSrc.includes('chat-widget.js');
+    });
+
+    if (existingScript) {
+        if (typeof window.medovaInitChatWidget === 'function') {
+            window.medovaInitChatWidget();
+        }
+        return;
+    }
+
+    const script = document.createElement('script');
+    script.src = src;
+    script.defer = true;
+    script.dataset.medovaChatWidget = 'true';
+    script.onload = function () {
+        if (typeof window.medovaInitChatWidget === 'function') {
+            window.medovaInitChatWidget();
+        }
+    };
+    script.onerror = function () {
+        console.warn('medovaMountChatWidget: не вдалося завантажити', src);
+    };
+
+    (document.body || document.documentElement).appendChild(script);
+}
+
+/* =========================================================
  * ЄДИНИЙ МОДУЛЬ НАЯВНОСТІ ТА ЦІН З ТАБЛИЦІ product_stock (SUPABASE)
  * ========================================================= */
 const medovaStock = {
@@ -221,7 +251,6 @@ const medovaStock = {
                         rows.forEach(row => {
                             const sku = String(row.sku || '').trim().toUpperCase();
                             if (!sku) return;
-                            stockMap[sku] = Boolean(row.in_stock);
 
                             let parsedPrices = {};
                             if (row.prices && typeof row.prices === 'object' && !Array.isArray(row.prices)) {
@@ -233,14 +262,23 @@ const medovaStock = {
                                 } catch (_) {}
                             }
 
-                            rowsMap[sku] = {
+                            const normPrices = {};
+                            Object.keys(parsedPrices).forEach(k => {
+                                normPrices[medovaNormalizeSizeKey(k)] = parsedPrices[k];
+                            });
+
+                            const entry = {
                                 sku,
                                 in_stock: Boolean(row.in_stock),
                                 price: row.price !== null && row.price !== undefined && row.price !== '' ? Number(row.price) : null,
                                 title: row.title ? String(row.title) : '',
                                 prices: parsedPrices,
+                                normPrices,
                                 updated_at: row.updated_at || null
                             };
+
+                            stockMap[sku] = Boolean(row.in_stock);
+                            rowsMap[sku] = entry;
                         });
                     }
                 }
@@ -330,6 +368,19 @@ const medovaStock = {
                     }
                 });
             }
+            if (schema && Array.isArray(schema['@graph'])) {
+                const listNode = schema['@graph'].find(n => n && n['@type'] === 'ItemList');
+                if (listNode && Array.isArray(listNode.itemListElement)) {
+                    listNode.itemListElement.forEach(entry => {
+                        const prod = entry && entry.item;
+                        if (prod && prod.sku && prod.offers) {
+                            prod.offers.availability = this.isInStock(prod.sku)
+                                ? 'https://schema.org/InStock'
+                                : 'https://schema.org/OutOfStock';
+                        }
+                    });
+                }
+            }
             schemaEl.textContent = JSON.stringify(schema, null, 2);
         } catch (_) {}
     },
@@ -342,13 +393,14 @@ const medovaStock = {
 
             const sizesContainer = card.querySelector('.sizes');
             const sizeBtns = sizesContainer ? Array.from(sizesContainer.querySelectorAll('.size-btn')) : [];
-            const dictPrices = (row.prices && typeof row.prices === 'object') ? row.prices : {};
+            const dictPrices = row.normPrices || {};
 
             let updatedAnyBtn = false;
             sizeBtns.forEach(btn => {
                 const sz = String(btn.getAttribute('data-size') || '').trim();
-                if (sz && Object.prototype.hasOwnProperty.call(dictPrices, sz)) {
-                    const pNum = Number(dictPrices[sz]);
+                const normSz = medovaNormalizeSizeKey(sz);
+                if (normSz && Object.prototype.hasOwnProperty.call(dictPrices, normSz)) {
+                    const pNum = Number(dictPrices[normSz]);
                     if (!isNaN(pNum) && pNum > 0) {
                         btn.setAttribute('data-price', String(pNum));
                         btn.textContent = `${sz} — ${pNum} ₴`;
@@ -375,7 +427,7 @@ const medovaStock = {
             if (targetPrice !== null) {
                 const priceEl = card.querySelector('.price');
                 if (priceEl) {
-                    const strikeEl = priceEl.querySelector('span[style*="line-through"]');
+                    const strikeEl = priceEl.querySelector('.old-price, span[style*="line-through"]');
                     if (strikeEl) {
                         priceEl.innerHTML = `${strikeEl.outerHTML} ${targetPrice} <small>₴</small>`;
                     } else {
@@ -392,13 +444,14 @@ const medovaStock = {
         const row = this.getRow(sku);
         if (!row) return;
 
-        const dictPrices = (row.prices && typeof row.prices === 'object') ? row.prices : {};
+        const dictPrices = row.normPrices || {};
         let changed = false;
 
         if (typeof window.product === 'object' && window.product && Array.isArray(window.product.volumes)) {
             window.product.volumes = window.product.volumes.map(v => {
-                if (v && v.name && Object.prototype.hasOwnProperty.call(dictPrices, v.name)) {
-                    const pNum = Number(dictPrices[v.name]);
+                const normName = medovaNormalizeSizeKey(v && v.name);
+                if (normName && Object.prototype.hasOwnProperty.call(dictPrices, normName)) {
+                    const pNum = Number(dictPrices[normName]);
                     if (!isNaN(pNum) && pNum > 0) {
                         changed = true;
                         return { ...v, price: pNum };
@@ -414,7 +467,6 @@ const medovaStock = {
                 }
             }
 
-            // Синхронізуємо ціни у словник мов сторінки, щоб при зміні мови ціни не скидалися
             if (changed && typeof window.dict === 'object' && window.dict) {
                 ['uk', 'ru'].forEach(langKey => {
                     if (window.dict[langKey] && Array.isArray(window.dict[langKey].volumes)) {
@@ -450,11 +502,9 @@ const medovaStock = {
     async apply(force = false) {
         await this.fetchAll(force);
 
-        // 1. Застосування цін з product_stock
         this.applyPricesToCatalogCards();
         this.applyPricesToSingleProductPage();
 
-        // 2. Усі чіпи з data-stock-chip="MR01".."MR11" (на головній або будь-де)
         const chips = document.querySelectorAll('[data-stock-chip]');
         chips.forEach(chip => {
             const sku = String(chip.getAttribute('data-stock-chip') || '').trim().toUpperCase();
@@ -462,7 +512,6 @@ const medovaStock = {
             this.setChipState(chip, this.isInStock(sku));
         });
 
-        // 3. Окрема сторінка товару (#stockChip)
         const pageSku = this.detectSinglePageSku();
         const singleChip = document.getElementById('stockChip');
         if (pageSku && singleChip) {
@@ -471,15 +520,15 @@ const medovaStock = {
             this.setSchemaAvailability(document.getElementById('productSchema'), available);
         }
 
-        // 4. Схема каталогу на головній (якщо є)
         const catalogSchema = document.getElementById('mainCatalogSchema');
         if (catalogSchema) {
-            this.setSchemaAvailability(catalogSchema, false);
+            this.setSchemaAvailability(catalogSchema, true);
         }
     }
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    medovaMountChatWidget();
     medovaStock.apply(false);
 });
 
@@ -848,6 +897,7 @@ async function medovaSubmitOrder(orderData) {
 window.MEDOVA_CONFIG = MEDOVA_CONFIG;
 window.MEDOVA_SKU_MAP = MEDOVA_SKU_MAP;
 window.medovaStock = medovaStock;
+window.medovaMountChatWidget = medovaMountChatWidget;
 window.medovaExtractBracketCode = medovaExtractBracketCode;
 window.medovaResolveSku = medovaResolveSku;
 window.medovaFormatItemName = medovaFormatItemName;
