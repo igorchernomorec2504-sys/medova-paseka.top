@@ -2,6 +2,7 @@
   const FUNCTION_URL = "https://qqfnbzfmjemknxivfktb.supabase.co/functions/v1/support-chat";
   const SESSION_KEY = "medova_paseka_chat_session";
   const USER_KEY = "medova_paseka_chat_user";
+  const CHAT_ICON_URL = "/images/chat-honeycomb.png";
 
   let sessionId = localStorage.getItem(SESSION_KEY);
   if (!sessionId) {
@@ -22,30 +23,42 @@
       position: fixed;
       right: 20px;
       bottom: 20px;
-      width: 58px;
-      height: 58px;
+      width: 62px;
+      height: 62px;
+      padding: 4px;
       border-radius: 50%;
-      border: none;
-      background: #f59e0b;
+      border: 2px solid #fbbf24;
+      background: #fffbeb;
       color: #1f2937;
-      font-size: 28px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
       cursor: pointer;
       z-index: 99999;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.2s ease;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    #mp-chat-btn:hover { transform: scale(1.06); }
+    #mp-chat-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+    #mp-chat-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      pointer-events: none;
+    }
     #mp-chat-box {
       position: fixed;
       right: 20px;
-      bottom: 88px;
+      bottom: 92px;
       width: 340px;
       max-width: calc(100vw - 24px);
       height: 470px;
-      max-height: calc(100vh - 110px);
+      max-height: calc(100vh - 114px);
       background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -165,14 +178,24 @@
   btn.id = "mp-chat-btn";
   btn.type = "button";
   btn.title = "Чат с пасекой";
-  btn.textContent = "🍯";
+  btn.setAttribute("aria-label", "Чат с пасекой");
+
+  const btnImg = document.createElement("img");
+  btnImg.src = CHAT_ICON_URL;
+  btnImg.alt = "Медова Пасіка — чат";
+  btnImg.onerror = function () {
+    btnImg.remove();
+    btn.textContent = "🐝";
+    btn.style.fontSize = "28px";
+  };
+  btn.appendChild(btnImg);
 
   const box = document.createElement("div");
   box.id = "mp-chat-box";
   box.innerHTML = `
     <div id="mp-chat-header">
       <div>
-        <div id="mp-chat-title">🍯 Медова Пасіка</div>
+        <div id="mp-chat-title">Медова Пасіка</div>
         <div id="mp-chat-sub">Отвечаем в чате и Telegram</div>
       </div>
       <button id="mp-chat-close" type="button" aria-label="Закрыть">✕</button>
