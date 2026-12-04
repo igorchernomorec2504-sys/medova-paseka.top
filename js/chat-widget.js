@@ -17,6 +17,23 @@
     savedUser = {};
   }
 
+  // Проверка нерабочего времени по Киеву: с 20:00 до 09:00
+  function isAfterHoursKyiv() {
+    try {
+      const hourStr = new Intl.DateTimeFormat("uk-UA", {
+        timeZone: "Europe/Kyiv",
+        hour: "2-digit",
+        hour12: false
+      }).format(new Date());
+      const hour = parseInt(hourStr, 10);
+      if (!isNaN(hour)) {
+        return hour >= 20 || hour < 9;
+      }
+    } catch (_) {}
+    const localHour = new Date().getHours();
+    return localHour >= 20 || localHour < 9;
+  }
+
   const style = document.createElement("style");
   style.textContent = `
     #mp-chat-btn {
@@ -136,11 +153,14 @@
       cursor: pointer;
     }
     #mp-chat-contacts {
-      display: flex;
+      display: none;
       gap: 6px;
       padding: 8px 10px 0;
       background: #fff;
       border-top: 1px solid #e5e7eb;
+    }
+    #mp-chat-contacts.visible {
+      display: flex;
     }
     #mp-chat-contacts input {
       flex: 1;
@@ -155,6 +175,10 @@
       gap: 6px;
       padding: 8px 10px 10px;
       background: #fff;
+      border-top: 1px solid #e5e7eb;
+    }
+    #mp-chat-contacts.visible + #mp-chat-form {
+      border-top: none;
     }
     #mp-chat-input {
       flex: 1;
@@ -211,7 +235,7 @@
     </div>
     <div id="mp-chat-contacts">
       <input id="mp-name" type="text" placeholder="Ваше имя" value="${savedUser.name || ""}" />
-      <input id="mp-phone" type="tel" placeholder="Телефон" value="${savedUser.phone || ""}" />
+      <input id="mp-phone" type="tel" placeholder="Телефон *" value="${savedUser.phone || ""}" />
     </div>
     <form id="mp-chat-form">
       <input id="mp-chat-input" type="text" placeholder="Напишите сообщение..." autocomplete="off" />
@@ -223,6 +247,8 @@
   document.body.appendChild(box);
 
   const msgBox = document.getElementById("mp-chat-messages");
+  const subTitle = document.getElementById("mp-chat-sub");
+  const contactsBox = document.getElementById("mp-chat-contacts");
   const nameInput = document.getElementById("mp-name");
   const phoneInput = document.getElementById("mp-phone");
   const textInput = document.getElementById("mp-chat-input");
@@ -230,6 +256,21 @@
 
   let renderedIds = new Set();
   let pollTimer = null;
+
+  function syncContactsVisibility() {
+    const nightMode = isAfterHoursKyiv();
+    if (nightMode) {
+      contactsBox.classList.add("visible");
+      subTitle.textContent = "Оставьте контакты — ответим с 09:00";
+    } else {
+      contactsBox.classList.remove("visible");
+      phoneInput.style.borderColor = "#d1d5db";
+      subTitle.textContent = "Отвечаем в чате и Telegram";
+    }
+    return nightMode;
+  }
+
+  syncContactsVisibility();
 
   function appendMessage(id, sender, body) {
     if (id && renderedIds.has(id)) return;
@@ -264,16 +305,24 @@
     const text = (rawText || "").trim();
     if (!text) return;
 
+    const nightMode = syncContactsVisibility();
     const name = nameInput.value.trim() || "Покупатель";
     const phone = phoneInput.value.trim();
-    if (!phone) {
+
+    // Номер телефона обязателен только с 20:00 до 09:00
+    if (nightMode && !phone) {
       phoneInput.focus();
       phoneInput.style.borderColor = "#dc2626";
       return;
     }
     phoneInput.style.borderColor = "#d1d5db";
 
-    localStorage.setItem(USER_KEY, JSON.stringify({ name, phone }));
+    if (nameInput.value.trim() || phone) {
+      localStorage.setItem(USER_KEY, JSON.stringify({
+        name: nameInput.value.trim(),
+        phone
+      }));
+    }
     textInput.value = "";
 
     const tempId = "temp_" + Date.now() + "_" + Math.random();
@@ -287,7 +336,7 @@
           action: "send_message",
           session_id: sessionId,
           customer_name: name,
-          customer_phone: phone,
+          customer_phone: phone || "без номера",
           page_title: document.title,
           text,
         }),
@@ -302,6 +351,7 @@
   }
 
   btn.addEventListener("click", () => {
+    syncContactsVisibility();
     box.classList.toggle("open");
     if (box.classList.contains("open")) {
       loadHistory();
