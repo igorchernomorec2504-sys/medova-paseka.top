@@ -21,10 +21,10 @@
   style.textContent = `
     #mp-chat-btn {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
-      width: 74px;
-      height: 74px;
+      right: 12px;
+      bottom: 12px;
+      width: 60px;
+      height: 60px;
       padding: 0;
       margin: 0;
       border: none;
@@ -48,18 +48,18 @@
       object-fit: contain;
       border-radius: 0;
       background: transparent;
-      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.28));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
       display: block;
       pointer-events: none;
     }
     #mp-chat-box {
       position: fixed;
-      right: 20px;
-      bottom: 98px;
+      right: 16px;
+      bottom: 82px;
       width: 340px;
       max-width: calc(100vw - 24px);
       height: 470px;
-      max-height: calc(100vh - 120px);
+      max-height: calc(100vh - 104px);
       background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -187,7 +187,7 @@
   btnImg.onerror = function () {
     btnImg.remove();
     btn.textContent = "🐝";
-    btn.style.fontSize = "32px";
+    btn.style.fontSize = "28px";
   };
   btn.appendChild(btnImg);
 
