@@ -8,10 +8,12 @@
     <style>
         :root {
             --amber: #ff9800;
+            --amber-soft: #fff3e0;
             --dark: #e65100;
             --light: #fff8e1;
             --text: #3e2723;
             --muted: #6d4c41;
+            --border: #ffe0b2;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
         body {
@@ -26,9 +28,9 @@
         #toast {
             position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
             z-index: 999; max-width: 440px; width: calc(100% - 28px);
-            background: #3e2723; color: #fff; padding: 12px 16px;
-            border-radius: 12px; font-size: 0.88rem; font-weight: 600;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2); display: none; text-align: center;
+            background: #3e2723; color: #fff; padding: 12px 18px;
+            border-radius: 16px; font-size: 0.88rem; font-weight: 600;
+            box-shadow: 0 10px 24px rgba(0,0,0,0.2); display: none; text-align: center;
         }
         #toast.show { display: block; }
         #toast.ok { background: #2e7d32; }
@@ -36,116 +38,177 @@
 
         /* Верхняя панель */
         .topbar {
-            background: #fff; border-bottom: 2px solid #ffe082;
+            background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+            border-bottom: 2px solid #ffe082;
             padding: 12px 18px; position: sticky; top: 0; z-index: 50;
             display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
         }
         .btn-back {
             text-decoration: none; font-weight: 700; font-size: 0.86rem;
-            padding: 8px 14px; border-radius: 10px;
-            background: var(--light); color: var(--dark); border: 1px solid #ffd54f;
+            padding: 9px 16px; border-radius: 999px;
+            background: var(--light); color: var(--dark); border: 1.5px solid #ffd54f;
+            transition: all 0.2s ease;
         }
+        .btn-back:hover { background: var(--amber-soft); transform: translateY(-1px); }
         .staff-info { font-size: 0.84rem; font-weight: 600; color: var(--muted); }
 
-        .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 40px; }
+        .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 44px; }
         .card {
-            background: #fff; border-radius: 20px; padding: 22px; margin-bottom: 18px;
-            box-shadow: 0 8px 22px rgba(230,81,0,0.08); border: 1px solid #ffecb3;
+            background: #fff; border-radius: 24px; padding: 22px; margin-bottom: 18px;
+            box-shadow: 0 10px 26px rgba(230,81,0,0.08); border: 1.5px solid #ffecb3;
         }
         h1, h2 { font-family: 'Comfortaa', cursive; color: var(--dark); margin-bottom: 16px; font-size: 1.3rem; text-align: center; }
-        h2 { text-align: left; font-size: 1.1rem; }
+        h2 { text-align: left; font-size: 1.12rem; }
 
         .auth-box { max-width: 400px; margin: 30px auto; }
         .field { margin-bottom: 14px; }
         .field label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
         .input {
-            width: 100%; padding: 10px 13px; border: 2px solid #ffe0b2; border-radius: 10px;
-            background: #fffde7; font-size: 0.9rem; outline: none;
+            width: 100%; padding: 11px 15px; border: 2px solid var(--border); border-radius: 14px;
+            background: #fffde7; font-size: 0.9rem; outline: none; transition: all 0.2s ease;
         }
-        .input:focus { border-color: var(--amber); background: #fff; }
+        .input:focus { border-color: var(--amber); background: #fff; box-shadow: 0 0 0 3px rgba(255,152,0,0.16); }
         .input-sm {
-            padding: 6px 8px; border: 1.5px solid #ffe0b2; border-radius: 8px;
+            padding: 6px 10px; border: 1.5px solid var(--border); border-radius: 10px;
             background: #fffde7; font-size: 0.82rem; font-weight: 600; color: var(--text); outline: none;
+            transition: all 0.2s ease;
         }
         .input-sm:focus { border-color: var(--amber); background: #fff; }
 
         .btn {
-            width: 100%; padding: 12px; border: none; border-radius: 10px; cursor: pointer;
+            width: 100%; padding: 12px 18px; border: none; border-radius: 16px; cursor: pointer;
             font-weight: 700; font-size: 0.92rem; color: #fff;
             background: linear-gradient(135deg, #ffb300, #f57c00);
+            box-shadow: 0 6px 16px rgba(245,124,0,0.24); transition: all 0.2s ease;
         }
-        .btn-out { background: #6d4c41; margin-top: 14px; }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(245,124,0,0.34); }
+        .btn-out { background: linear-gradient(135deg, #795548, #5d4037); box-shadow: 0 6px 16px rgba(93,64,55,0.22); margin-top: 14px; }
 
         /* Вкладки */
-        .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+        .tabs {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px;
+            background: rgba(255,255,255,0.65); padding: 8px; border-radius: 22px;
+            border: 1.5px solid #ffecb3;
+        }
         @media (max-width: 980px) { .tabs { grid-template-columns: repeat(3, 1fr); } }
         @media (max-width: 620px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 440px) { .tabs { grid-template-columns: 1fr; } }
         .tab-btn {
-            background: var(--light); border: 2px solid #ffe0b2; color: var(--dark);
-            padding: 11px; border-radius: 12px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+            background: var(--light); border: 1.5px solid #ffe0b2; color: var(--dark);
+            padding: 11px 12px; border-radius: 16px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+            transition: all 0.2s ease;
         }
+        .tab-btn:hover { background: var(--amber-soft); transform: translateY(-1px); }
         .tab-btn.active {
             background: linear-gradient(135deg, #ffb300, #f57c00); color: #fff; border-color: var(--dark);
+            box-shadow: 0 6px 16px rgba(245,124,0,0.28);
         }
+        .tab-pill {
+            background: rgba(230,81,0,0.14); color: var(--dark);
+            padding: 2px 7px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
+        }
+        .tab-btn.active .tab-pill { background: #fff; color: var(--dark); }
+
         .pane { display: none; }
         .pane.active { display: block; }
 
         /* Сводка и фильтры */
-        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
-        .stat { background: var(--light); border: 1px solid #ffe082; border-radius: 12px; padding: 12px 14px; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 16px; }
+        .stat {
+            background: var(--light); border: 1.5px solid #ffe082; border-radius: 16px; padding: 12px 14px;
+        }
         .stat span { display: block; font-size: 0.78rem; color: var(--muted); }
         .stat b { font-size: 1.15rem; color: var(--dark); }
 
-        .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
-        .toolbar .input { flex: 1; min-width: 200px; }
+        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; align-items: center; }
+        .toolbar .input { flex: 1; min-width: 210px; }
         .chip {
-            padding: 8px 12px; border-radius: 10px; border: 1px solid #ffd54f;
+            padding: 8px 14px; border-radius: 999px; border: 1.5px solid #ffd54f;
             background: var(--light); color: var(--text); font-weight: 600; font-size: 0.82rem; cursor: pointer;
+            transition: all 0.2s ease;
         }
-        .chip.active { background: var(--amber); color: #fff; border-color: var(--amber); }
+        .chip:hover { background: var(--amber-soft); }
+        .chip.active {
+            background: linear-gradient(135deg, #ffb300, #f57c00); color: #fff; border-color: var(--dark);
+        }
 
         /* Таблицы */
-        .table-wrap { overflow-x: auto; }
+        .table-wrap { overflow-x: auto; border-radius: 16px; }
         .table { width: 100%; border-collapse: collapse; font-size: 0.84rem; background: #fff; }
-        .table th, .table td { border: 1px solid #ffe0b2; padding: 8px 10px; text-align: left; vertical-align: middle; }
+        .table th, .table td { border: 1px solid #ffe0b2; padding: 9px 10px; text-align: left; vertical-align: middle; }
         .table th { background: var(--light); color: var(--dark); white-space: nowrap; }
 
         .ord-num {
             display: inline-block; background: #fff8e1; color: var(--dark);
-            border: 1px solid #ffd54f; border-radius: 7px; padding: 3px 7px;
+            border: 1px solid #ffd54f; border-radius: 999px; padding: 3px 9px;
             font-weight: 700; font-size: 0.78rem; white-space: nowrap;
         }
 
         .act-btn {
-            padding: 5px 9px; border-radius: 7px; border: none; cursor: pointer;
+            padding: 6px 11px; border-radius: 999px; border: none; cursor: pointer;
             font-size: 0.76rem; font-weight: 700; color: #fff; margin: 2px;
+            transition: all 0.18s ease; display: inline-flex; align-items: center; gap: 4px;
         }
+        .act-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
         .b-ok { background: #2e7d32; }
         .b-hide { background: #f57c00; }
         .b-del { background: #d32f2f; }
         .b-del.confirm { background: #880e4f; }
         .b-pass { background: #6d4c41; }
         .b-save { background: #e65100; }
+        .b-save.dirty {
+            background: linear-gradient(135deg, #d84315, #bf360c);
+            box-shadow: 0 0 0 3px rgba(255, 112, 67, 0.35);
+        }
+        .b-copy {
+            background: #fff8e1; color: var(--dark); border: 1px solid #ffcc80;
+            padding: 3px 8px; font-size: 0.72rem; margin-left: 4px;
+        }
+        .b-copy:hover { background: #ffe0b2; }
+        .b-toggle {
+            background: #fff3e0; color: var(--dark); border: 1px solid #ffb74d;
+            padding: 4px 10px; font-size: 0.74rem; margin-top: 4px;
+        }
 
-        .badge-new { background: #ffe0b2; color: var(--dark); padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
-        .badge-acc { background: #fff3cd; color: #b26a00; border: 1px solid #ffca28; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
-        .badge-done { background: #c8e6c9; color: #1b5e20; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
-        .badge-out { background: #ffcdd2; color: #b71c1c; padding: 3px 8px; border-radius: 8px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; }
+        .badge-new { background: #ffe0b2; color: var(--dark); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; display: inline-block; }
+        .badge-acc { background: #fff3cd; color: #b26a00; border: 1px solid #ffca28; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; display: inline-block; }
+        .badge-done { background: #c8e6c9; color: #1b5e20; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; display: inline-block; }
+        .badge-out { background: #ffcdd2; color: #b71c1c; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.76rem; white-space: nowrap; display: inline-block; }
 
         .chk-pub { width: 18px; height: 18px; accent-color: #2e7d32; cursor: pointer; vertical-align: middle; }
 
         .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
         @media (max-width: 760px) { .two-col { grid-template-columns: 1fr; } }
 
+        /* Сворачиваемый состав заказа */
+        .items-preview { max-width: 240px; line-height: 1.4; }
+        .items-preview.collapsed .items-full { display: none; }
+        .items-preview:not(.collapsed) .items-short { display: none; }
+
+        /* Подсветка несохранённых изменений в товарах */
+        tr.dirty-row { background: #fff3e0 !important; box-shadow: inset 4px 0 0 #e65100; }
+        .dirty-badge {
+            display: none; margin-top: 4px; background: #fbe9e7; color: #bf360c;
+            border: 1px solid #ffab91; border-radius: 999px; padding: 2px 8px;
+            font-size: 0.7rem; font-weight: 700;
+        }
+        tr.dirty-row .dirty-badge { display: inline-block; }
+
         /* Варианты цен в 5 вкладке */
         .prices-editor { display: flex; flex-direction: column; gap: 5px; min-width: 220px; }
         .price-var-row { display: flex; align-items: center; gap: 6px; font-size: 0.78rem; }
         .price-var-lbl { min-width: 96px; font-weight: 600; color: var(--text); }
         .price-var-inp { width: 78px; text-align: right; }
-        .price-add-row { display: flex; gap: 4px; margin-top: 4px; }
+        .price-add-row { display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
         .price-add-key { width: 96px; }
         .price-add-val { width: 72px; text-align: right; }
+
+        .emp-item {
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            flex-wrap: wrap; padding: 10px 12px; border: 1px solid #ffe0b2;
+            background: var(--light); border-radius: 14px; margin-bottom: 8px;
+        }
     </style>
 </head>
 <body>
@@ -179,18 +242,19 @@
         <h1>👑 Панель керування пасікою</h1>
 
         <div class="tabs">
-            <button class="tab-btn active" onclick="setTab(0)">1. Клієнти</button>
-            <button class="tab-btn" onclick="setTab(1)">2. Новий співробітник</button>
-            <button class="tab-btn" onclick="setTab(2)">3. Замовлення та персонал</button>
-            <button class="tab-btn" onclick="setTab(3)">4. Відгуки / Коментарі</button>
-            <button class="tab-btn" onclick="setTab(4)">5. Наявність і ціни MR01–MR11</button>
+            <button type="button" class="tab-btn active" onclick="setTab(0)">1. Клієнти <span class="tab-pill" id="pillUsers">0</span></button>
+            <button type="button" class="tab-btn" onclick="setTab(1)">2. Новий співробітник</button>
+            <button type="button" class="tab-btn" onclick="setTab(2)">3. Замовлення та персонал <span class="tab-pill" id="pillOrders">0</span></button>
+            <button type="button" class="tab-btn" onclick="setTab(3)">4. Відгуки / Коментарі <span class="tab-pill" id="pillReviews">0</span></button>
+            <button type="button" class="tab-btn" onclick="setTab(4)">5. Наявність і ціни <span class="tab-pill" id="pillStock">0</span></button>
         </div>
 
         <!-- Вкладка 1 -->
         <div class="pane active card" id="pane0">
             <h2>👥 Зареєстровані клієнти</h2>
             <div class="toolbar">
-                <input type="text" id="userSearch" class="input" placeholder="Пошук за логіном, ПІБ або адресою..." oninput="drawUsers()">
+                <input type="text" id="userSearch" class="input" placeholder="Швидкий пошук за логіном, телефоном, ПІБ або адресою..." oninput="drawUsers()">
+                <button type="button" class="chip" onclick="clearSearch('userSearch', drawUsers)">Очистити</button>
             </div>
             <div id="usersBox">Завантаження...</div>
         </div>
@@ -223,7 +287,7 @@
                 <div class="card">
                     <h2>🐝 Коротко про роботу</h2>
                     <p style="line-height:1.55;color:#5d4037;font-size:0.88rem;">
-                        Замовлення та відгуки з сайту потрапляють у Supabase автоматично. Позначайте схвалені відгуки галочкою (<code>is_approved</code>) прямо тут, не заходячи в панель Supabase.
+                        Замовлення та відгуки з сайту потрапляють у Supabase автоматично. Позначайте схвалені відгуки галочкою (<code>is_approved</code>) прямо тут, не заходячи в панель Supabase. Змінювати паролі співробітникам можна у 3-й вкладці.
                     </p>
                 </div>
             </div>
@@ -235,17 +299,18 @@
                 <h2>📦 Замовлення клієнтів</h2>
                 <div id="statsBox" class="stats"></div>
                 <div class="toolbar">
-                    <input type="text" id="ordSearch" class="input" placeholder="Пошук за №, ім'ям, телефоном або товаром..." oninput="drawOrders()">
+                    <input type="text" id="ordSearch" class="input" placeholder="Швидкий пошук за №, ім'ям, телефоном або товаром..." oninput="drawOrders()">
                     <button type="button" class="chip active" data-f="all" onclick="setOrdFilter('all', this)">Усі</button>
                     <button type="button" class="chip" data-f="new" onclick="setOrdFilter('new', this)">Нові</button>
                     <button type="button" class="chip" data-f="accepted" onclick="setOrdFilter('accepted', this)">Прийняті</button>
                     <button type="button" class="chip" data-f="done" onclick="setOrdFilter('done', this)">Виконані</button>
+                    <button type="button" class="chip" onclick="clearSearch('ordSearch', drawOrders)">Очистити</button>
                 </div>
                 <div id="ordersBox">Завантаження...</div>
             </div>
 
             <div class="card">
-                <h2>📋 Співробітники</h2>
+                <h2>📋 Співробітники та паролі</h2>
                 <div id="empBox"></div>
             </div>
         </div>
@@ -255,10 +320,11 @@
             <h2>💬 Модерація відгуків з сайту</h2>
             <div id="revStatsBox" class="stats"></div>
             <div class="toolbar">
-                <input type="text" id="revSearch" class="input" placeholder="Пошук за автором, товаром або текстом..." oninput="drawReviews()">
+                <input type="text" id="revSearch" class="input" placeholder="Швидкий пошук за автором, товаром або текстом..." oninput="drawReviews()">
                 <button type="button" class="chip r-chip active" data-rf="all" onclick="setRevFilter('all', this)">Усі</button>
                 <button type="button" class="chip r-chip" data-rf="pending" onclick="setRevFilter('pending', this)">На перевірці</button>
                 <button type="button" class="chip r-chip" data-rf="approved" onclick="setRevFilter('approved', this)">Опубліковані</button>
+                <button type="button" class="chip" onclick="clearSearch('revSearch', drawReviews)">Очистити</button>
             </div>
             <div id="reviewsBox">Завантаження...</div>
         </div>
@@ -268,10 +334,11 @@
             <h2>📦 Наявність і ціни товарів (<code>product_stock</code>)</h2>
             <div id="stockStatsBox" class="stats"></div>
             <div class="toolbar">
-                <input type="text" id="stockSearch" class="input" placeholder="Пошук за артикулом (MR01..MR11) або назвою..." oninput="drawStock()">
+                <input type="text" id="stockSearch" class="input" placeholder="Швидкий пошук за артикулом (MR01..MR11) або назвою..." oninput="drawStock()">
                 <button type="button" class="chip s-chip active" data-sf="all" onclick="setStockFilter('all', this)">Усі</button>
                 <button type="button" class="chip s-chip" data-sf="in" onclick="setStockFilter('in', this)">✅ В наявності</button>
                 <button type="button" class="chip s-chip" data-sf="out" onclick="setStockFilter('out', this)">❌ Немає</button>
+                <button type="button" class="chip" onclick="clearSearch('stockSearch', drawStock)">Очистити</button>
                 <button type="button" class="chip" onclick="loadStock()">🔄 Оновити</button>
             </div>
             <div id="stockBox">Завантаження...</div>
@@ -323,6 +390,8 @@ let ordFilter = 'all';
 let revFilter = 'all';
 let stockFilter = 'all';
 const armedDeletes = {};
+const dirtySkus = new Set();
+const expandedOrderIds = new Set();
 
 function toast(msg, type = '') {
     const el = document.getElementById('toast');
@@ -334,6 +403,56 @@ function toast(msg, type = '') {
 
 function esc(s) {
     return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function copyText(val, label = 'Скопійовано') {
+    const txt = String(val ?? '').trim();
+    if (!txt || txt === '—') return toast('Немає значення для копіювання', 'err');
+    try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(txt);
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+        }
+        toast(`${label}: ${txt}`, 'ok');
+    } catch (_) {
+        toast('Не вдалося скопіювати', 'err');
+    }
+}
+
+function clearSearch(inputId, redrawFn) {
+    const inp = document.getElementById(inputId);
+    if (inp) {
+        inp.value = '';
+        inp.focus();
+    }
+    if (typeof redrawFn === 'function') redrawFn();
+}
+
+function updateTabPills() {
+    const uPill = document.getElementById('pillUsers');
+    const oPill = document.getElementById('pillOrders');
+    const rPill = document.getElementById('pillReviews');
+    const sPill = document.getElementById('pillStock');
+
+    if (uPill) uPill.textContent = String(allUsersCache.length);
+    if (oPill) {
+        const newOrders = allOrdersCache.filter(o => o.status !== 'completed' && o.status !== 'accepted' && !o.accepted_by).length;
+        oPill.textContent = newOrders > 0 ? String(newOrders) : String(allOrdersCache.length);
+    }
+    if (rPill) {
+        const pendingRev = allReviewsCache.filter(r => !isReviewApproved(r)).length;
+        rPill.textContent = pendingRev > 0 ? String(pendingRev) : String(allReviewsCache.length);
+    }
+    if (sPill) {
+        const outStock = allStockCache.filter(x => !isStockIn(x)).length;
+        sPill.textContent = outStock > 0 ? `-${outStock}` : String(allStockCache.length);
+    }
 }
 
 function formatKyivShortTime(iso) {
@@ -407,6 +526,24 @@ function addEmp(e) {
     e.target.reset();
     toast('Співробітника додано', 'ok');
     drawEmployees();
+}
+
+function setEmpPass(empId, login) {
+    const inp = document.getElementById('emp_pass_' + empId);
+    const val = (inp?.value || '').trim();
+    if (val.length < 4) return toast('Новий пароль від 4 символів', 'err');
+
+    const target = staffDb.employees.find(x => String(x.id) === String(empId));
+    if (!target) return toast('Співробітника не знайдено', 'err');
+
+    target.pass = val;
+    saveStaffDb();
+    if (currentStaff && String(currentStaff.id) === String(empId)) {
+        currentStaff.pass = val;
+        localStorage.setItem('medova_current_staff', JSON.stringify(currentStaff));
+    }
+    if (inp) inp.value = '';
+    toast(`Пароль співробітника (${login}) змінено`, 'ok');
 }
 
 async function setUserPass(id, login) {
@@ -547,6 +684,13 @@ async function delOrd(id, btn) {
     });
 }
 
+function toggleOrderExpand(orderId) {
+    const key = String(orderId);
+    if (expandedOrderIds.has(key)) expandedOrderIds.delete(key);
+    else expandedOrderIds.add(key);
+    drawOrders();
+}
+
 function isReviewApproved(r) {
     const val = r[REVIEW_APPROVED_COL];
     return val === true || val === 'true' || val === 1;
@@ -608,6 +752,25 @@ function parseStockPrices(item) {
     return {};
 }
 
+function markSkuDirty(sku) {
+    const cleanSku = String(sku || '').trim().toUpperCase();
+    if (!cleanSku) return;
+    dirtySkus.add(cleanSku);
+    const row = document.getElementById(`stock_row_${cleanSku}`);
+    const btn = document.getElementById(`save_btn_${cleanSku}`);
+    if (row) row.classList.add('dirty-row');
+    if (btn) btn.classList.add('dirty');
+}
+
+function clearSkuDirty(sku) {
+    const cleanSku = String(sku || '').trim().toUpperCase();
+    dirtySkus.delete(cleanSku);
+    const row = document.getElementById(`stock_row_${cleanSku}`);
+    const btn = document.getElementById(`save_btn_${cleanSku}`);
+    if (row) row.classList.remove('dirty-row');
+    if (btn) btn.classList.remove('dirty');
+}
+
 async function setStockStatus(sku, inStock) {
     const nowIso = new Date().toISOString();
     try {
@@ -652,8 +815,9 @@ function addVariantRow(sku) {
     }
     if (keyInp) keyInp.value = '';
     if (valInp) valInp.value = '';
+    dirtySkus.add(String(sku).trim().toUpperCase());
     drawStock();
-    toast(`Додано варіант "${k}" = ${num} грн (натисніть "Зберегти")`, 'ok');
+    toast(`Додано варіант "${k}" = ${num} грн (не забудьте "Зберегти")`, 'ok');
 }
 
 async function saveStockRow(sku) {
@@ -702,6 +866,7 @@ async function saveStockRow(sku) {
             target.prices = pricesObj;
             target.updated_at = nowIso;
         }
+        clearSkuDirty(sku);
         drawStock();
         toast(`Ціни для ${sku} збережено у product_stock`, 'ok');
     } catch (e) {
@@ -718,6 +883,7 @@ async function loadStock() {
         });
         if (!res.ok) throw new Error();
         allStockCache = await res.json() || [];
+        dirtySkus.clear();
         drawStock();
     } catch (e) {
         if (box) box.innerHTML = '<p style="color:#c62828;">Не вдалося завантажити наявність з таблиці <code>product_stock</code></p>';
@@ -726,7 +892,9 @@ async function loadStock() {
 
 function setOrdFilter(f, btn) {
     ordFilter = f;
-    document.querySelectorAll('.chip:not(.r-chip):not(.s-chip)').forEach(c => c.classList.toggle('active', c === btn));
+    document.querySelectorAll('.chip:not(.r-chip):not(.s-chip)').forEach(c => {
+        if (c.hasAttribute('data-f')) c.classList.toggle('active', c === btn);
+    });
     drawOrders();
 }
 
@@ -743,6 +911,7 @@ function setStockFilter(f, btn) {
 }
 
 function drawUsers() {
+    updateTabPills();
     const q = (document.getElementById('userSearch')?.value || '').trim().toLowerCase();
     const list = allUsersCache.filter(u =>
         [u.login, u.phone, u.full_name, u.name, u.address].some(v => String(v || '').toLowerCase().includes(q))
@@ -752,16 +921,20 @@ function drawUsers() {
         return;
     }
     const rows = list.map((u, i) => {
+        const loginVal = u.login || u.phone || '';
         const isG = u.pass === 'google_oauth_secure';
         const passCell = isG
             ? '<span style="color:#888;font-size:0.78rem;">Google акаунт</span>'
-            : `<div style="display:flex;gap:4px;align-items:center;">
-                 <input type="text" id="pass_${esc(u.id)}" class="input" placeholder="Новий пароль" style="padding:5px 8px;width:115px;font-size:0.8rem;">
+            : `<div style="display:flex;gap:4px;align-items:center;flex-wrap:wrap;">
+                 <input type="text" id="pass_${esc(u.id)}" class="input-sm" placeholder="Новий пароль" style="width:118px;">
                  <button type="button" class="act-btn b-pass" onclick="setUserPass('${esc(u.id)}','${esc(u.login)}')">Змінити</button>
                </div>`;
+        const copyBtn = loginVal
+            ? `<button type="button" class="act-btn b-copy" onclick="copyText('${esc(loginVal)}', 'Контакт клієнта')" title="Копіювати">📋</button>`
+            : '';
         return `<tr>
             <td>${i + 1}</td>
-            <td><b>${esc(u.login || u.phone || '-')}</b></td>
+            <td><b>${esc(loginVal || '-')}</b>${copyBtn}</td>
             <td>${esc(u.full_name || u.name || '—')}</td>
             <td>${esc(u.address || '—')}</td>
             <td>${passCell}</td>
@@ -770,11 +943,12 @@ function drawUsers() {
     }).join('');
 
     document.getElementById('usersBox').innerHTML = `<div class="table-wrap"><table class="table">
-        <tr><th>#</th><th>Логін</th><th>ПІБ</th><th>Адреса</th><th>Пароль</th><th>Дія</th></tr>${rows}
+        <tr><th>#</th><th>Логін / Телефон</th><th>ПІБ</th><th>Адреса</th><th>Пароль</th><th>Дія</th></tr>${rows}
     </table></div>`;
 }
 
 function drawOrders() {
+    updateTabPills();
     const q = (document.getElementById('ordSearch')?.value || '').trim().toLowerCase();
     const totalSum = allOrdersCache.reduce((s, o) => s + (Number(o.total_price) || 0), 0);
     const doneCount = allOrdersCache.filter(o => o.status === 'completed').length;
@@ -814,6 +988,10 @@ function drawOrders() {
         const accepted = !done && (o.status === 'accepted' || !!o.accepted_by);
         const itemsTxt = typeof o.items === 'string' ? o.items : JSON.stringify(o.items || '');
         const delTxt = formatOrderDelivery(o);
+        const orderKey = String(o.id ?? '');
+        const isExpanded = expandedOrderIds.has(orderKey);
+        const isLongItems = itemsTxt.length > 75;
+        const shortItemsTxt = isLongItems ? itemsTxt.slice(0, 75) + '…' : itemsTxt;
 
         const accTime = formatKyivShortTime(o.accepted_at);
         const compTime = formatKyivShortTime(o.completed_at);
@@ -847,13 +1025,28 @@ function drawOrders() {
             ? `<button type="button" class="act-btn b-ok" onclick="completeOrd('${esc(o.id)}')">Виконано</button>`
             : '';
 
+        const copyNumBtn = o.id
+            ? `<button type="button" class="act-btn b-copy" onclick="copyText('${esc(o.id)}', '№ замовлення')" title="Копіювати №">📋</button>`
+            : '';
+        const copyPhoneBtn = o.phone
+            ? `<button type="button" class="act-btn b-copy" onclick="copyText('${esc(o.phone)}', 'Телефон')" title="Копіювати телефон">📋</button>`
+            : '';
+
+        const itemsCellHtml = isLongItems
+            ? `<div class="items-preview ${isExpanded ? '' : 'collapsed'}">
+                 <span class="items-short">${esc(shortItemsTxt)}</span>
+                 <span class="items-full">${esc(itemsTxt)}</span><br>
+                 <button type="button" class="act-btn b-toggle" onclick="toggleOrderExpand('${esc(orderKey)}')">${isExpanded ? '▲ Згорнути' : '▼ Розгорнути'}</button>
+               </div>`
+            : `<div class="items-preview">${esc(itemsTxt)}</div>`;
+
         return `<tr style="${done ? 'background:#f1f8e9;' : accepted ? 'background:#fffde7;' : ''}">
-            <td><span class="ord-num">${esc(o.id || '—')}</span></td>
+            <td><span class="ord-num">${esc(o.id || '—')}</span>${copyNumBtn}</td>
             <td>${esc(dt)}</td>
             <td><b>${esc(o.customer_name || '—')}</b></td>
-            <td>${esc(o.phone || '—')}</td>
+            <td style="white-space:nowrap;">${esc(o.phone || '—')}${copyPhoneBtn}</td>
             <td>${esc(delTxt)}</td>
-            <td>${esc(itemsTxt)}</td>
+            <td>${itemsCellHtml}</td>
             <td><b>${esc(o.total_price || 0)} грн</b></td>
             <td>${statusHtml}${infoHtml}</td>
             <td style="white-space:nowrap;">
@@ -870,6 +1063,7 @@ function drawOrders() {
 }
 
 function drawReviews() {
+    updateTabPills();
     const box = document.getElementById('reviewsBox');
     const stats = document.getElementById('revStatsBox');
     if (!box || !stats) return;
@@ -928,6 +1122,7 @@ function drawReviews() {
 }
 
 function drawStock() {
+    updateTabPills();
     const box = document.getElementById('stockBox');
     const stats = document.getElementById('stockStatsBox');
     if (!box || !stats) return;
@@ -956,6 +1151,7 @@ function drawStock() {
 
     const rows = list.map(item => {
         const sku = String(item.sku || '').trim().toUpperCase();
+        const isDirty = dirtySkus.has(sku);
         const inStock = isStockIn(item);
         const dt = item.updated_at ? new Date(item.updated_at).toLocaleString('uk-UA', { dateStyle: 'short', timeStyle: 'short' }) : '—';
         const basePriceVal = (item.price !== null && item.price !== undefined && item.price !== '') ? item.price : '';
@@ -968,14 +1164,15 @@ function drawStock() {
             const lbl = k === 'color_add' ? 'Колір (+грн)' : k;
             return `<div class="price-var-row">
                 <span class="price-var-lbl" title="${esc(k)}">${esc(lbl)}</span>
-                <input type="number" min="0" step="1" class="input-sm price-var-inp" data-price-sku="${esc(sku)}" data-price-key="${esc(k)}" value="${esc(vVal)}" placeholder="грн">
+                <input type="number" min="0" step="1" class="input-sm price-var-inp" data-price-sku="${esc(sku)}" data-price-key="${esc(k)}" value="${esc(vVal)}" placeholder="грн" oninput="markSkuDirty('${esc(sku)}')">
             </div>`;
         }).join('');
 
-        return `<tr style="${inStock ? 'background:#f1f8e9;' : ''}">
+        return `<tr id="stock_row_${esc(sku)}" class="${isDirty ? 'dirty-row' : ''}" style="${!isDirty && inStock ? 'background:#f1f8e9;' : ''}">
             <td>
                 <span class="ord-num">${esc(sku || '—')}</span>
                 ${item.title ? `<div style="font-size:0.76rem;color:#5d4037;margin-top:4px;font-weight:600;">${esc(item.title)}</div>` : ''}
+                <div><span class="dirty-badge">⚠️ Не збережено</span></div>
             </td>
             <td style="text-align:center;">
                 <label title="Галочка = в наявності (true), без галочки = немає (false)">
@@ -984,7 +1181,7 @@ function drawStock() {
             </td>
             <td>${inStock ? '<span class="badge-done">✅ В наявності</span>' : '<span class="badge-out">❌ Немає</span>'}</td>
             <td>
-                <input type="number" min="0" step="1" id="price_${esc(sku)}" class="input-sm" style="width:82px;text-align:right;" value="${esc(basePriceVal)}" placeholder="грн">
+                <input type="number" min="0" step="1" id="price_${esc(sku)}" class="input-sm" style="width:82px;text-align:right;" value="${esc(basePriceVal)}" placeholder="грн" oninput="markSkuDirty('${esc(sku)}')">
             </td>
             <td>
                 <div class="prices-editor">
@@ -998,7 +1195,7 @@ function drawStock() {
             </td>
             <td>${esc(dt)}</td>
             <td style="white-space:nowrap;">
-                <button type="button" class="act-btn b-save" onclick="saveStockRow('${esc(sku)}')">💾 Зберегти</button><br>
+                <button type="button" id="save_btn_${esc(sku)}" class="act-btn b-save ${isDirty ? 'dirty' : ''}" onclick="saveStockRow('${esc(sku)}')">💾 Зберегти</button><br>
                 <button type="button" class="act-btn b-ok" onclick="setStockStatus('${esc(sku)}', true)">✅ Є</button>
                 <button type="button" class="act-btn b-del" onclick="setStockStatus('${esc(sku)}', false)">❌ Немає</button>
             </td>
@@ -1011,10 +1208,23 @@ function drawStock() {
 }
 
 function drawEmployees() {
-    const staffOnly = staffDb.employees.filter(e => !e.isAdmin);
-    document.getElementById('empBox').innerHTML = staffOnly.length
-        ? `<ul style="margin-left:18px;line-height:1.7;">${staffOnly.map(e => `<li><b>${esc(e.name)}</b> — ${esc(e.role)} (<code>${esc(e.login)}</code>)</li>`).join('')}</ul>`
-        : '<p style="color:#6d4c41;">Додаткових співробітників ще немає</p>';
+    const list = staffDb.employees || [];
+    if (!list.length) {
+        document.getElementById('empBox').innerHTML = '<p style="color:#6d4c41;">Співробітників ще немає</p>';
+        return;
+    }
+    document.getElementById('empBox').innerHTML = list.map(e => `
+        <div class="emp-item">
+            <div>
+                <b>${esc(e.name)}</b> — ${esc(e.role)} (<code>${esc(e.login)}</code>)
+                ${e.isAdmin ? '<span class="badge-new" style="margin-left:6px;">Адмін</span>' : ''}
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <input type="text" id="emp_pass_${esc(e.id)}" class="input-sm" placeholder="Новий пароль" style="width:130px;">
+                <button type="button" class="act-btn b-pass" onclick="setEmpPass('${esc(e.id)}','${esc(e.login)}')">Змінити пароль</button>
+            </div>
+        </div>
+    `).join('');
 }
 
 async function loadAllData() {
