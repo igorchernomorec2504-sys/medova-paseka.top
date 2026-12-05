@@ -4,6 +4,60 @@
   const USER_KEY = "medova_paseka_chat_user";
   const CHAT_ICON_URL = "/images/chat-honeycomb.png";
 
+  const UK_FALLBACK = {
+    chatTitle: "Медова Пасіка",
+    chatSubDay: "Відповідаємо в чаті та Telegram",
+    chatSubNight: "Залиште контакти — відповімо з 09:00",
+    chatGreeting: "Вітаємо! Підкажіть, який мед або свічки вас цікавлять?",
+    chatQ1Label: "Який мед в наявності?",
+    chatQ1Text: "Який мед зараз в наявності?",
+    chatQ2Label: "Свічки та стільниковий мед",
+    chatQ2Text: "Які є свічки та стільниковий мед?",
+    chatQ3Label: "Доставка",
+    chatQ3Text: "Як відбувається доставка?",
+    chatQ4Label: "Оплата та самовивіз",
+    chatQ4Text: "Які є способи оплати та чи можливий самовивіз?",
+    chatPhName: "Ваше ім'я",
+    chatPhPhone: "Телефон *",
+    chatPhInput: "Напишіть повідомлення...",
+    chatDefaultUser: "Покупець",
+    chatNoPhone: "без номера",
+    chatSendErr: "Не вдалося надіслати повідомлення. Спробуйте ще раз.",
+    chatBtnTitle: "Чат з пасікою",
+    chatCloseLabel: "Закрити"
+  };
+
+  function getActiveDict() {
+    const rootDict = window.MEDOVA_DICT || window.Window?.MEDOVA_DICT;
+    if (!rootDict) return UK_FALLBACK;
+
+    const htmlLang = (document.documentElement.lang || "").toLowerCase();
+    const savedLang = (
+      localStorage.getItem("medova_lang") ||
+      localStorage.getItem("lang") ||
+      localStorage.getItem("site_lang") ||
+      ""
+    ).toLowerCase();
+
+    let lang = "uk";
+    if (htmlLang.startsWith("ru") || savedLang.startsWith("ru")) {
+      lang = "ru";
+    } else if (htmlLang.startsWith("uk") || htmlLang.startsWith("ua") || savedLang.startsWith("uk") || savedLang.startsWith("ua")) {
+      lang = "uk";
+    }
+
+    return {
+      ...UK_FALLBACK,
+      ...(rootDict.uk || {}),
+      ...(rootDict[lang] || {})
+    };
+  }
+
+  function t(key) {
+    const dict = getActiveDict();
+    return dict[key] || UK_FALLBACK[key] || "";
+  }
+
   let sessionId = localStorage.getItem(SESSION_KEY);
   if (!sessionId) {
     sessionId = "chat_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
@@ -38,8 +92,8 @@
   style.textContent = `
     #mp-chat-btn {
       position: fixed;
-      right: 12px;
-      bottom: 12px;
+      right: 28px;
+      bottom: 20px;
       width: 60px;
       height: 60px;
       padding: 0;
@@ -71,12 +125,12 @@
     }
     #mp-chat-box {
       position: fixed;
-      right: 16px;
-      bottom: 82px;
+      right: 28px;
+      bottom: 92px;
       width: 340px;
-      max-width: calc(100vw - 24px);
+      max-width: calc(100vw - 40px);
       height: 470px;
-      max-height: calc(100vh - 104px);
+      max-height: calc(100vh - 116px);
       background: #ffffff;
       border-radius: 16px;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -85,6 +139,17 @@
       overflow: hidden;
       z-index: 99999;
       font-family: system-ui, -apple-system, sans-serif;
+    }
+    @media (max-width: 768px) {
+      #mp-chat-btn {
+        right: 18px;
+        bottom: 18px;
+      }
+      #mp-chat-box {
+        right: 18px;
+        bottom: 88px;
+        max-width: calc(100vw - 36px);
+      }
     }
     #mp-chat-box.open { display: flex; }
     #mp-chat-header {
@@ -151,6 +216,10 @@
       padding: 4px 10px;
       font-size: 12px;
       cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .mp-quick-btn:hover {
+      background: #fffbeb;
     }
     #mp-chat-contacts {
       display: none;
@@ -202,12 +271,10 @@
   const btn = document.createElement("button");
   btn.id = "mp-chat-btn";
   btn.type = "button";
-  btn.title = "Чат с пасекой";
-  btn.setAttribute("aria-label", "Чат с пасекой");
 
   const btnImg = document.createElement("img");
   btnImg.src = CHAT_ICON_URL;
-  btnImg.alt = "Медова Пасіка — пчёлы и соты";
+  btnImg.alt = "Медова Пасіка — чат";
   btnImg.onerror = function () {
     btnImg.remove();
     btn.textContent = "🐝";
@@ -220,25 +287,26 @@
   box.innerHTML = `
     <div id="mp-chat-header">
       <div>
-        <div id="mp-chat-title">Медова Пасіка</div>
-        <div id="mp-chat-sub">Отвечаем в чате и Telegram</div>
+        <div id="mp-chat-title"></div>
+        <div id="mp-chat-sub"></div>
       </div>
-      <button id="mp-chat-close" type="button" aria-label="Закрыть">✕</button>
+      <button id="mp-chat-close" type="button">✕</button>
     </div>
     <div id="mp-chat-messages">
-      <div class="mp-msg mp-msg-admin">Здравствуйте! Подскажите, какой мёд или свечи вас интересуют?</div>
+      <div id="mp-chat-greeting" class="mp-msg mp-msg-admin"></div>
     </div>
     <div id="mp-chat-quick">
-      <button type="button" class="mp-quick-btn" data-q="Какой мёд сейчас в наличии?">Какой мёд в наличии?</button>
-      <button type="button" class="mp-quick-btn" data-q="Какие есть свечи и сотовый мёд?">Свечи и сотовый мёд</button>
-      <button type="button" class="mp-quick-btn" data-q="Как проходит доставка?">Доставка</button>
+      <button type="button" class="mp-quick-btn" data-idx="0"></button>
+      <button type="button" class="mp-quick-btn" data-idx="1"></button>
+      <button type="button" class="mp-quick-btn" data-idx="2"></button>
+      <button type="button" class="mp-quick-btn" data-idx="3"></button>
     </div>
     <div id="mp-chat-contacts">
-      <input id="mp-name" type="text" placeholder="Ваше имя" value="${savedUser.name || ""}" />
-      <input id="mp-phone" type="tel" placeholder="Телефон *" value="${savedUser.phone || ""}" />
+      <input id="mp-name" type="text" value="${savedUser.name || ""}" />
+      <input id="mp-phone" type="tel" value="${savedUser.phone || ""}" />
     </div>
     <form id="mp-chat-form">
-      <input id="mp-chat-input" type="text" placeholder="Напишите сообщение..." autocomplete="off" />
+      <input id="mp-chat-input" type="text" autocomplete="off" />
       <button id="mp-chat-send" type="submit">➤</button>
     </form>
   `;
@@ -247,30 +315,72 @@
   document.body.appendChild(box);
 
   const msgBox = document.getElementById("mp-chat-messages");
+  const titleEl = document.getElementById("mp-chat-title");
   const subTitle = document.getElementById("mp-chat-sub");
+  const closeBtn = document.getElementById("mp-chat-close");
+  const greetingEl = document.getElementById("mp-chat-greeting");
   const contactsBox = document.getElementById("mp-chat-contacts");
   const nameInput = document.getElementById("mp-name");
   const phoneInput = document.getElementById("mp-phone");
   const textInput = document.getElementById("mp-chat-input");
   const form = document.getElementById("mp-chat-form");
+  const quickBtns = Array.from(box.querySelectorAll(".mp-quick-btn"));
 
   let renderedIds = new Set();
   let pollTimer = null;
 
-  function syncContactsVisibility() {
+  function applyChatTexts() {
     const nightMode = isAfterHoursKyiv();
+
+    btn.title = t("chatBtnTitle");
+    btn.setAttribute("aria-label", t("chatBtnTitle"));
+    closeBtn.setAttribute("aria-label", t("chatCloseLabel"));
+
+    titleEl.textContent = t("chatTitle");
+    if (greetingEl) {
+      greetingEl.textContent = t("chatGreeting");
+    }
+
+    const quickConfig = [
+      [t("chatQ1Label"), t("chatQ1Text")],
+      [t("chatQ2Label"), t("chatQ2Text")],
+      [t("chatQ3Label"), t("chatQ3Text")],
+      [t("chatQ4Label"), t("chatQ4Text")]
+    ];
+
+    quickBtns.forEach((qBtn, idx) => {
+      if (quickConfig[idx]) {
+        qBtn.textContent = quickConfig[idx][0];
+        qBtn.dataset.q = quickConfig[idx][1];
+      }
+    });
+
+    nameInput.placeholder = t("chatPhName");
+    phoneInput.placeholder = t("chatPhPhone");
+    textInput.placeholder = t("chatPhInput");
+
     if (nightMode) {
       contactsBox.classList.add("visible");
-      subTitle.textContent = "Оставьте контакты — ответим с 09:00";
+      subTitle.textContent = t("chatSubNight");
     } else {
       contactsBox.classList.remove("visible");
       phoneInput.style.borderColor = "#d1d5db";
-      subTitle.textContent = "Отвечаем в чате и Telegram";
+      subTitle.textContent = t("chatSubDay");
     }
+
     return nightMode;
   }
 
-  syncContactsVisibility();
+  applyChatTexts();
+  window.addEventListener("load", applyChatTexts);
+
+  const langObserver = new MutationObserver(() => applyChatTexts());
+  langObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-lang], .lang-btn, .lang-switch, #lang-toggle")) {
+      setTimeout(applyChatTexts, 0);
+    }
+  });
 
   function appendMessage(id, sender, body) {
     if (id && renderedIds.has(id)) return;
@@ -305,8 +415,8 @@
     const text = (rawText || "").trim();
     if (!text) return;
 
-    const nightMode = syncContactsVisibility();
-    const name = nameInput.value.trim() || "Покупатель";
+    const nightMode = applyChatTexts();
+    const name = nameInput.value.trim() || t("chatDefaultUser");
     const phone = phoneInput.value.trim();
 
     // Номер телефона обязателен только с 20:00 до 09:00
@@ -336,7 +446,7 @@
           action: "send_message",
           session_id: sessionId,
           customer_name: name,
-          customer_phone: phone || "без номера",
+          customer_phone: phone || t("chatNoPhone"),
           page_title: document.title,
           text,
         }),
@@ -346,12 +456,12 @@
         renderedIds.add(data.message.id);
       }
     } catch (_) {
-      appendMessage(null, "admin", "Не удалось отправить сообщение. Попробуйте ещё раз.");
+      appendMessage(null, "admin", t("chatSendErr"));
     }
   }
 
   btn.addEventListener("click", () => {
-    syncContactsVisibility();
+    applyChatTexts();
     box.classList.toggle("open");
     if (box.classList.contains("open")) {
       loadHistory();
@@ -361,11 +471,11 @@
     }
   });
 
-  document.getElementById("mp-chat-close").addEventListener("click", () => {
+  closeBtn.addEventListener("click", () => {
     box.classList.remove("open");
   });
 
-  box.querySelectorAll(".mp-quick-btn").forEach((qBtn) => {
+  quickBtns.forEach((qBtn) => {
     qBtn.addEventListener("click", () => sendText(qBtn.dataset.q));
   });
 
