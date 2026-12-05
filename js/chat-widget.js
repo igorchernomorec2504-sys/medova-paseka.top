@@ -6,8 +6,8 @@
 
   const UK_FALLBACK = {
     chatTitle: "Медова Пасіка",
-    chatSubDay: "Відповідаємо в чаті та Telegram",
-    chatSubNight: "Залиште контакти — відповімо з 09:00",
+    chatSubDay: "Оператор Ігор • Відповідаємо в чаті та Telegram",
+    chatSubNight: "Оператор Ігор • Залиште контакти — відповімо з 09:00",
     chatGreeting: "Вітаємо! Підкажіть, який мед або свічки вас цікавлять?",
     chatQ1Label: "Який мед в наявності?",
     chatQ1Text: "Який мед зараз в наявності?",
@@ -92,7 +92,7 @@
   style.textContent = `
     #mp-chat-btn {
       position: fixed;
-      right: 28px;
+      right: 160px;
       bottom: 20px;
       width: 60px;
       height: 60px;
@@ -125,7 +125,7 @@
     }
     #mp-chat-box {
       position: fixed;
-      right: 28px;
+      right: 160px;
       bottom: 92px;
       width: 340px;
       max-width: calc(100vw - 40px);
