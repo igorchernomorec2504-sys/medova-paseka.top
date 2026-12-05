@@ -61,11 +61,14 @@
             background: #fff; border-radius: 20px; padding: 24px;
             box-shadow: 0 8px 22px rgba(230,81,0,0.08); border: 1px solid #ffecb3;
         }
-        .auth-card { max-width: 400px; width: 100%; }
+        .auth-card { max-width: 410px; width: 100%; }
         h1, h2 { font-family: 'Comfortaa', cursive; color: var(--dark); margin-bottom: 16px; font-size: 1.3rem; }
 
         .field { margin-bottom: 14px; }
         .field label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+        .field-hint {
+            font-size: 0.78rem; color: var(--muted); margin-top: 5px; line-height: 1.4;
+        }
         .input {
             width: 100%; padding: 11px 14px; border: 2px solid #ffe0b2; border-radius: 10px;
             background: #fffde7; font-size: 0.92rem; outline: none;
@@ -100,6 +103,15 @@
         .switch { text-align: center; margin-top: 14px; font-size: 0.85rem; color: var(--muted); }
         .switch a { color: var(--dark); font-weight: 700; cursor: pointer; text-decoration: underline; }
 
+        .auth-contacts {
+            margin-top: 18px; padding-top: 14px; border-top: 1px dashed #ffe0b2;
+            font-size: 0.8rem; color: var(--muted); text-align: center; line-height: 1.6;
+        }
+        .auth-contacts a {
+            color: var(--dark); font-weight: 700; text-decoration: none;
+        }
+        .auth-contacts a:hover { text-decoration: underline; }
+
         /* Кабинет */
         .dash { display: none; max-width: var(--site-max); margin: 0 auto; padding: 20px 16px 40px; gap: 20px; }
         .dash.show { display: grid; grid-template-columns: 240px 1fr; }
@@ -128,9 +140,16 @@
         .wish-item {
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             padding: 12px 14px; border: 1px solid #ffe0b2; background: var(--light);
-            border-radius: 12px; margin-bottom: 10px;
+            border-radius: 12px; margin-bottom: 10px; flex-wrap: wrap;
         }
         .wish-meta { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+        .wish-actions { display: flex; align-items: center; gap: 8px; }
+        .wish-go {
+            background: #fff; color: var(--dark); border: 1px solid var(--amber);
+            border-radius: 8px; padding: 6px 10px; font-size: 0.8rem; font-weight: 700;
+            text-decoration: none;
+        }
+        .wish-go:hover { background: #fff3e0; }
         .wish-remove {
             background: #fff; color: #c62828; border: 1px solid #ffcdd2;
             border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 700;
@@ -151,6 +170,21 @@
         .mini-btn.repeat { background: var(--amber); color: #fff; border-color: var(--amber); }
         .details { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #ffcc80; font-size: 0.86rem; line-height: 1.5; }
         .details.open { display: block; }
+
+        /* Карточки контактов */
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px; margin-bottom: 16px;
+        }
+        .contact-card {
+            background: var(--light); border: 1px solid #ffe0b2; border-radius: 14px;
+            padding: 14px; display: flex; flex-direction: column; gap: 6px;
+        }
+        .contact-card-title { font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+        .contact-card-val { font-size: 0.96rem; font-weight: 700; color: var(--text); word-break: break-word; }
+        .contact-card-val a { color: var(--dark); text-decoration: none; }
+        .contact-card-val a:hover { text-decoration: underline; }
+        .contact-card-note { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
     </style>
 </head>
 <body>
@@ -173,7 +207,8 @@
         <form id="loginForm" onsubmit="loginUser(event)">
             <div class="field">
                 <label>Телефон або Email</label>
-                <input type="text" id="loginInput" class="input" required placeholder="+380... або email">
+                <input type="text" id="loginInput" class="input" required placeholder="+380XXXXXXXXX або email">
+                <div class="field-hint">💡 Номер телефону вказуйте у форматі <strong>+380...</strong> (наприклад: +380671234567), щоб підтягнулися ваші замовлення.</div>
             </div>
             <div class="field">
                 <label>Пароль</label>
@@ -194,7 +229,8 @@
         <form id="regForm" onsubmit="registerUser(event)" style="display:none;">
             <div class="field">
                 <label>Телефон або Email</label>
-                <input type="text" id="regLoginInput" class="input" required placeholder="+380... або email">
+                <input type="text" id="regLoginInput" class="input" required placeholder="+380XXXXXXXXX або email">
+                <div class="field-hint">💡 Рекомендуємо вказувати номер у форматі <strong>+380...</strong> — за ним зручно відстежувати замовлення.</div>
             </div>
             <div class="field">
                 <label>Пароль (від 4 символів)</label>
@@ -211,6 +247,12 @@
             <button type="button" class="btn btn-outline" onclick="googleAuth()">Увійти через Google</button>
             <div class="switch">Вже є акаунт? <a onclick="toggleAuth('login')">Увійти</a></div>
         </form>
+
+        <div class="auth-contacts">
+            Потрібна допомога зі входом або замовленням?<br>
+            ✈️ Telegram: <a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">@igor_chernomorec</a> •
+            📸 Instagram: <a href="https://instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">@wax_candles_eco_honey</a>
+        </div>
     </div>
 </div>
 
@@ -225,6 +267,7 @@
             <li><button class="active" onclick="openTab('profile', this)">👤 Профіль</button></li>
             <li><button onclick="openTab('orders', this)">📦 Замовлення</button></li>
             <li><button onclick="openTab('wish', this)">💛 Бажання</button></li>
+            <li><button onclick="openTab('contacts', this)">📞 Контакти</button></li>
             <li><button onclick="openTab('pass', this)">🔑 Пароль</button></li>
             <li><button class="out" onclick="logout()">🚪 Вийти</button></li>
         </ul>
@@ -241,6 +284,11 @@
                 <div class="field">
                     <label>Логін</label>
                     <input type="text" id="pLogin" class="input" disabled>
+                </div>
+                <div class="field">
+                    <label>Телефон для зв'язку</label>
+                    <input type="tel" id="pPhone" class="input" placeholder="+380XXXXXXXXX">
+                    <div class="field-hint">Формат <strong>+380...</strong> — використовується для зв'язку по замовленню та пошуку історії замовлень.</div>
                 </div>
                 <div class="field">
                     <label>ПІБ</label>
@@ -264,6 +312,39 @@
         <section id="tab-wish" class="tab card">
             <h2>💛 Список бажань</h2>
             <div id="wishBox">Порожньо</div>
+        </section>
+
+        <!-- Контакти -->
+        <section id="tab-contacts" class="tab card">
+            <h2>📞 Контакти пасіки</h2>
+            <div class="note-box">
+                <strong>🐝 Оператор Ігор:</strong> відповідаємо на повідомлення в чаті на сайті та в месенджерах щодня з <strong>09:00 до 20:00</strong>. Увечері залиште заявку — відповімо зранку.
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-card-title">📱 Телефон пасіки</div>
+                    <div class="contact-card-val"><a href="tel:+380000000000">+380 (XX) XXX-XX-XX</a></div>
+                    <div class="contact-card-note">Вкажіть тут свій актуальний робочий номер для дзвінків</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-title">✈️ Telegram</div>
+                    <div class="contact-card-val"><a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">@igor_chernomorec</a></div>
+                    <div class="contact-card-note">Швидкі відповіді, фото меду та свічок, уточнення замовлення</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-title">📸 Instagram</div>
+                    <div class="contact-card-val"><a href="https://instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">@wax_candles_eco_honey</a></div>
+                    <div class="contact-card-note">Новинки пасіки, свічки з вощини та подарункові набори</div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-title">📍 Адреса та самовивіз</div>
+                    <div class="contact-card-val">с. Захарівка</div>
+                    <div class="contact-card-note">Роздільнянський р-н, Одеська обл. (самовивіз за попередньою домовленістю)</div>
+                </div>
+            </div>
+            <div class="note-box" style="margin-bottom:0;">
+                <strong>🚚 Доставка та оплата:</strong> відправляємо <strong>Новою Поштою</strong> та <strong>Укрпоштою</strong> по Україні. Оплата — переказ на банківську картку або накладений платіж при отриманні.
+            </div>
         </section>
 
         <!-- Пароль -->
@@ -385,7 +466,7 @@ async function checkGoogle() {
         if (list?.length) {
             user = list[0];
         } else {
-            const created = { id: 'usr_' + Date.now(), login: email, pass: 'google_oauth_secure', full_name: name, address: '', data: { orders: [], wishlist: [] } };
+            const created = { id: 'usr_' + Date.now(), login: email, pass: 'google_oauth_secure', full_name: name, address: '', data: { orders: [], wishlist: [], phone: '' } };
             const post = await fetch(`${SB_URL}/rest/v1/users`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Prefer: 'return=representation' },
@@ -410,8 +491,10 @@ async function init() {
     document.getElementById('topBar').classList.toggle('show', logged);
     if (!logged) return;
 
+    const detectedPhone = user?.data?.phone || (/^\+?[0-9]{9,15}$/.test(String(user.login || '').replace(/[\s\-\(\)]/g, '')) ? user.login : '');
     document.getElementById('userLabel').textContent = user.login;
     document.getElementById('pLogin').value = user.login;
+    document.getElementById('pPhone').value = detectedPhone;
     document.getElementById('pName').value = user.full_name || '';
     document.getElementById('pAddr').value = user.address || '';
     renderWish();
@@ -422,7 +505,7 @@ async function registerUser(e) {
     e.preventDefault();
     const login = validLogin(document.getElementById('regLoginInput').value);
     const pass = document.getElementById('regPassInput').value.trim();
-    if (!login) return toast('Вкажіть коректний телефон або email', 'err');
+    if (!login) return toast('Вкажіть коректний телефон (+380...) або email', 'err');
     if (pass.length < 4) return toast('Пароль має бути від 4 символів', 'err');
 
     const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(login);
@@ -438,7 +521,8 @@ async function registerUser(e) {
             }
         }
 
-        const body = { id: 'usr_' + Date.now(), login, pass, full_name: '', address: '', data: { orders: [], wishlist: [] } };
+        const initPhone = isEmail ? '' : login;
+        const body = { id: 'usr_' + Date.now(), login, pass, full_name: '', address: '', data: { orders: [], wishlist: [], phone: initPhone } };
         const res = await fetch(`${SB_URL}/rest/v1/users`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, Prefer: 'return=representation' },
@@ -460,7 +544,7 @@ async function loginUser(e) {
     e.preventDefault();
     const login = validLogin(document.getElementById('loginInput').value);
     const pass = document.getElementById('passInput').value.trim();
-    if (!login) return toast('Вкажіть телефон або email', 'err');
+    if (!login) return toast('Вкажіть телефон (+380...) або email', 'err');
 
     try {
         const res = await fetch(`${SB_URL}/rest/v1/users?login=eq.${encodeURIComponent(login)}&pass=eq.${encodeURIComponent(pass)}`, {
@@ -479,15 +563,20 @@ async function saveProfile(e) {
     e.preventDefault();
     user.full_name = document.getElementById('pName').value.trim();
     user.address = document.getElementById('pAddr').value.trim();
+    const phoneVal = document.getElementById('pPhone').value.trim();
+    user.data = user.data || {};
+    user.data.phone = phoneVal;
+
     try {
         const res = await fetch(`${SB_URL}/rest/v1/users?id=eq.${encodeURIComponent(user.id)}`, {
             method: 'PATCH',
             headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` },
-            body: JSON.stringify({ full_name: user.full_name, address: user.address })
+            body: JSON.stringify({ full_name: user.full_name, address: user.address, data: user.data })
         });
         if (!res.ok) throw new Error();
         localStorage.setItem('medova_current_user', JSON.stringify(user));
         toast('Дані збережено', 'ok');
+        renderOrders();
     } catch (e) { toast('Не вдалося зберегти', 'err'); }
 }
 
@@ -597,7 +686,10 @@ function renderWish() {
                     <div><strong>🍯 ${esc(item.title)}</strong></div>
                     ${metaHtml}
                 </div>
-                <button type="button" class="wish-remove" title="Видалити" onclick="removeWishItem(${idx})">✕</button>
+                <div class="wish-actions">
+                    <a href="/#catalog" class="wish-go">До каталогу</a>
+                    <button type="button" class="wish-remove" title="Видалити" onclick="removeWishItem(${idx})">✕</button>
+                </div>
             </div>
         `;
     }).join('');
@@ -634,8 +726,9 @@ function repeatOrder(encodedItems) {
 
 async function renderOrders() {
     const box = document.getElementById('ordersBox');
+    const lookupKey = (user?.data?.phone || user?.login || '').trim();
     try {
-        const res = await fetch(`${SB_URL}/rest/v1/orders?phone=eq.${encodeURIComponent(user.login)}&order=created_at.desc`, {
+        const res = await fetch(`${SB_URL}/rest/v1/orders?phone=eq.${encodeURIComponent(lookupKey)}&order=created_at.desc`, {
             headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }
         });
         const orders = await res.json();
