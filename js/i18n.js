@@ -1,4 +1,4 @@
-window.MEDOVA_DICT = {
+Window.MEDOVA_DICT = {
   uk: {
     lLogo: "Медова Пасіка", mAbout: "Про нас", mDel: "Доставка", mRev: "Відгуки", mCont: "Контакти", mFAQ: "FAQ",
     drTitle: "Медова Пасіка", drP1: "🌻 Мед соняшниковий", drP2: "🌿 Мед травневий", drP3: "🥜 Мед з волоським горіхом", drP4: "🍯 Стільниковий мед", drP5: "🕯️ Свічки з вощини", drP6: "🛡️ Прополіс", drP7: "⚡ Бджолиний пилок", drP8: "🍯 Перга",
@@ -107,7 +107,25 @@ window.MEDOVA_DICT = {
     mBtnClose: "Закрити",
     mBtnSend: "📤 Надіслати замовлення",
     mPhName: "Іванов Іван", mPhPhone: "+380XXXXXXXXXX", mPhEmail: "example@gmail.com",
-    mPhComm: "Побажання до замовлення, оплати тощо..."
+    mPhComm: "Побажання до замовлення, оплати тощо...",
+
+    chatTitle: "Медова Пасіка",
+    chatSubDay: "Відповідаємо в чаті та Telegram",
+    chatSubNight: "Залиште контакти — відповімо з 09:00",
+    chatGreeting: "Вітаємо! Підкажіть, який мед або свічки вас цікавлять?",
+    chatQ1Label: "Який мед в наявності?",
+    chatQ1Text: "Який мед зараз в наявності?",
+    chatQ2Label: "Свічки та стільниковий мед",
+    chatQ2Text: "Які є свічки та стільниковий мед?",
+    chatQ3Label: "Доставка",
+    chatQ3Text: "Як відбувається доставка?",
+    chatPhName: "Ваше ім'я",
+    chatPhPhone: "Телефон *",
+    chatPhInput: "Напишіть повідомлення...",
+    chatDefaultUser: "Покупець",
+    chatSendErr: "Не вдалося надіслати повідомлення. Спробуйте ще раз.",
+    chatBtnTitle: "Чат з пасікою",
+    chatCloseLabel: "Закрити"
   },
   ru: {
     lLogo: "Медовая Пасека", mAbout: "О нас", mDel: "Доставка", mRev: "Отзывы", mCont: "Контакты", mFAQ: "FAQ",
@@ -205,7 +223,7 @@ window.MEDOVA_DICT = {
     mLDelivery: "Способ доставки *",
     mDelOptDefault: "Выберите способ доставки",
     mDelOptNP: "Новая Почта",
-    mDelOptUP: "Укрпочта",
+    mDelOptUP: "Укрпошта",
     mDelOptPickup: "Самовывоз",
     mLCity: "Город / село *",
     mPhCity: "Начните вводить название (напр. Захаровка)...",
@@ -217,6 +235,24 @@ window.MEDOVA_DICT = {
     mBtnClose: "Закрыть",
     mBtnSend: "📤 Отправить заказ",
     mPhName: "Иванов Иван", mPhPhone: "+380XXXXXXXXXX", mPhEmail: "example@gmail.com",
-    mPhComm: "Пожелания к заказу, оплате и т.д..."
+    mPhComm: "Пожелания к заказу, оплате и т.д...",
+
+    chatTitle: "Медовая Пасека",
+    chatSubDay: "Отвечаем в чате и Telegram",
+    chatSubNight: "Оставьте контакты — ответим с 09:00",
+    chatGreeting: "Здравствуйте! Подскажите, какой мёд или свечи вас интересуют?",
+    chatQ1Label: "Какой мёд в наличии?",
+    chatQ1Text: "Какой мёд сейчас в наличии?",
+    chatQ2Label: "Свечи и сотовый мёд",
+    chatQ2Text: "Какие есть свечи и сотовый мёд?",
+    chatQ3Label: "Доставка",
+    chatQ3Text: "Как проходит доставка?",
+    chatPhName: "Ваше имя",
+    chatPhPhone: "Телефон *",
+    chatPhInput: "Напишите сообщение...",
+    chatDefaultUser: "Покупатель",
+    chatSendErr: "Не удалось отправить сообщение. Попробуйте ещё раз.",
+    chatBtnTitle: "Чат с пасекой",
+    chatCloseLabel: "Закрыть"
   }
 };
