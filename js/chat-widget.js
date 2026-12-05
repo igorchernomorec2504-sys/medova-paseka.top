@@ -92,7 +92,7 @@
   style.textContent = `
     #mp-chat-btn {
       position: fixed;
-      right: 28px;
+      right: max(28px, calc((100vw - 1180px) / 2 + 28px));
       bottom: 20px;
       width: 100px;
       height: 100px;
@@ -125,7 +125,7 @@
     }
     #mp-chat-box {
       position: fixed;
-      right: 28px;
+      right: max(28px, calc((100vw - 1180px) / 2 + 28px));
       bottom: 132px;
       width: 340px;
       max-width: calc(100vw - 40px);
@@ -140,18 +140,18 @@
       z-index: 99999;
       font-family: system-ui, -apple-system, sans-serif;
     }
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
       #mp-chat-btn {
         right: 18px;
         bottom: 18px;
-        width: 60px;
-        height: 60px;
+        width: 70px;
+        height: 70px;
       }
       #mp-chat-box {
         right: 18px;
-        bottom: 88px;
+        bottom: 98px;
         max-width: calc(100vw - 36px);
-        max-height: calc(100vh - 116px);
+        max-height: calc(100vh - 126px);
       }
     }
     #mp-chat-box.open { display: flex; }
