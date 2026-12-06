@@ -239,7 +239,7 @@
         .toast.warn { border-color:#FDE68A; background:#FFFBEB; color:#92400E; }
         @keyframes tin { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:none} }
 
-        /* ===== ОБНОВЛЁННЫЙ ПОДВАЛ ===== */
+        /* ===== ПОДВАЛ ===== */
         .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
         .site-footer {
@@ -417,6 +417,33 @@
             line-height: 1.4;
         }
 
+        /* На мобильном устройстве (включая «Версію для ПК» в Chrome на телефоне):
+           перекидываем QR-блок в правую нижнюю область (в синий квадрат),
+           не меняя десктопный вид на компьютере */
+        @media (hover: none) and (pointer: coarse) {
+            .footer-main-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                grid-template-areas:
+                    "brand nav"
+                    "contacts info"
+                    ". qr";
+                gap: 24px 28px;
+                align-items: start;
+            }
+
+            .footer-brand-card { grid-area: brand; }
+            .footer-col--nav { grid-area: nav; }
+            .footer-col--contacts { grid-area: contacts; }
+            .footer-col--info { grid-area: info; }
+
+            .footer-col--contacts .footer-qr-box {
+                grid-area: qr;
+                margin-top: 0;
+                align-self: start;
+            }
+        }
+
         .footer-bottom-bar {
             display: flex;
             align-items: center;
@@ -425,6 +452,7 @@
             flex-wrap: wrap;
             border-top: 1px solid rgba(255, 255, 255, 0.09);
             padding-top: 20px;
+            padding-right: 76px;
             font-size: 13px;
             color: #9A8B78;
         }
@@ -441,9 +469,6 @@
         .policy-sublist li b { color: var(--text); }
 
         @media (max-width:900px){ .galcol{position:static} }
-        @media (max-width: 1024px) {
-            .footer-main-grid { grid-template-columns: 1fr 1fr; }
-        }
         @media (max-width:768px){
             .wrap { padding:84px 14px 30px; } .navc { padding:0 14px; } .logo { font-size:17px; }
             .pdp { grid-template-columns:1fr; gap:26px; } .p-title { font-size:30px; }
@@ -455,9 +480,14 @@
         }
         @media (max-width: 640px) {
             .site-footer { padding: 40px 0 22px; margin-top: 44px; }
-            .footer-main-grid { grid-template-columns: 1fr; gap: 22px; }
+            .footer-main-grid { grid-template-columns: 1fr; grid-template-areas: none; gap: 22px; }
+            .footer-brand-card,
+            .footer-col--nav,
+            .footer-col--contacts,
+            .footer-col--info { grid-area: auto; }
+            .footer-col--contacts .footer-qr-box { margin-top: 12px; }
             .footer-brand-card { padding: 18px; }
-            .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0; }
         }
     </style>
 </head>
@@ -644,7 +674,7 @@
                 </div>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--nav">
                 <h4>Навігація</h4>
                 <div class="footer-list">
                     <a href="/#catalog">Каталог</a>
@@ -657,7 +687,7 @@
                 </div>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--contacts">
                 <h4>Контакти</h4>
                 <div class="footer-list">
                     <a href="tel:+380968980543">📞 +380 96 898 0543</a>
@@ -684,7 +714,7 @@
                 </div>
             </div>
 
-            <div class="footer-col">
+            <div class="footer-col footer-col--info">
                 <h4>Пасіка та доставка</h4>
                 <div class="footer-info-box">
                     <strong>📍 Адреса</strong>
