@@ -159,7 +159,7 @@
             margin-bottom: 18px;
         }
         .lang-btn {
-            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(251, 191, 36, 0.24);
             padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 700;
             cursor: pointer; color: #E5DDD3; transition: all 0.25s ease;
             display: inline-flex; align-items: center; white-space: nowrap;
@@ -326,6 +326,11 @@
             box-shadow: 0 4px 16px rgba(31, 20, 9, 0.03);
         }
         .product-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); border-color: #DFB062; }
+        .product-img-wrap {
+            overflow: hidden;
+            position: relative;
+            background-color: var(--accent-soft);
+        }
         .product-img {
             height: 290px; background-size: cover; background-position: center;
             background-color: var(--accent-soft);
@@ -338,7 +343,7 @@
             position: absolute; top: 14px; left: 14px; background: var(--primary);
             color: #fff; font-size: 11px; font-weight: 800; padding: 6px 14px;
             border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;
-            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3); z-index: 2;
+            box-shadow: 0 4px 12px rgba(180, 83, 9, 0.3); z-index: 3;
         }
         .badge.promo-red-badge { background: var(--promo-red); box-shadow: 0 4px 12px rgba(185, 28, 28, 0.32); }
 
@@ -457,8 +462,8 @@
         .img-fallback {
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%2378350F' fill-opacity='0.10'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.5L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.5V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.5V49h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(135deg, #FDE68A 0%, #F5C56B 55%, #E8A33D 100%) !important;
         }
-        .about-img.img-fallback::after { content: '🐝'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; opacity: .85; }
-        .product-img.img-fallback::after { content: '🍯'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; opacity: .85; }
+        .about-img.img-fallback::after { content: '🐝'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; opacity: .85; z-index: 1; }
+        .product-img.img-fallback::after { content: '🍯'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 56px; opacity: .85; z-index: 1; }
 
         /* ===== КОНСУЛЬТАЦИЯ БДЖОЛЯРА ===== */
         .consult-box {
@@ -549,16 +554,211 @@
         .faq-item.active .faq-a { padding: 0 24px 22px; max-height: 220px; }
         .faq-item.active .faq-q { color: var(--primary); }
 
-        footer { background: var(--text); color: #C2B6A8; padding: 60px 0 32px; margin-top: 48px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; margin-bottom: 36px; }
-        .footer-grid h4 { color: #fff; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
-        .footer-grid a, .footer-grid button.footer-link-btn {
-            display: block; color: #C2B6A8; text-decoration: none; font-size: 14px; margin-bottom: 10px;
-            transition: all 0.2s; background: none; border: none; padding: 0; cursor: pointer;
-            text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;
+        /* ===== НОВЫЙ ДИЗАЙН ПОДВАЛА (С ДАННЫМИ ИЗ my.html) ===== */
+        .site-footer {
+            position: relative;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(245, 158, 11, 0.16), transparent 72%),
+                linear-gradient(180deg, #241509 0%, #140B04 100%);
+            color: #D3C4B0;
+            padding: 58px 0 30px;
+            margin-top: 64px;
+            border-top: 2px solid rgba(251, 191, 36, 0.38);
+            overflow: hidden;
         }
-        .footer-grid a:hover, .footer-grid button.footer-link-btn:hover { color: #FBBF24; transform: translateX(4px); }
-        .footer-copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; font-size: 14px; }
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.045;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23FBBF24' fill-opacity='1'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .site-footer > .container {
+            position: relative;
+            z-index: 1;
+        }
+        .footer-ico {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .footer-bento-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 0.95fr 1.05fr 1fr;
+            gap: 22px;
+            align-items: start;
+            margin-bottom: 34px;
+        }
+        .footer-panel {
+            background: rgba(42, 25, 11, 0.78);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            border-radius: 20px;
+            padding: 22px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 251, 235, 0.06);
+            backdrop-filter: blur(8px);
+        }
+        .footer-panel--accent {
+            background: linear-gradient(160deg, rgba(66, 38, 14, 0.9) 0%, rgba(36, 20, 8, 0.92) 100%);
+            border-color: rgba(251, 191, 36, 0.34);
+        }
+        .footer-brand-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #FFFBEB;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+        }
+        .footer-brand-text {
+            font-size: 13.5px;
+            line-height: 1.65;
+            color: #C9B9A5;
+            margin-bottom: 16px;
+        }
+        .footer-social-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .footer-pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(217, 119, 6, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            color: #FDE68A;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .footer-pill-link:hover {
+            background: var(--primary);
+            border-color: #FBBF24;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+        .footer-panel h4 {
+            color: #FFFBEB;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+        }
+        .footer-links-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .footer-links-stack a,
+        .footer-links-stack button.footer-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            color: #D3C4B0;
+            text-decoration: none;
+            font-size: 13.5px;
+            line-height: 1.45;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            cursor: pointer;
+            text-align: left;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+        .footer-links-stack a:hover,
+        .footer-links-stack button.footer-link-btn:hover {
+            color: #FBBF24;
+            transform: translateX(4px);
+        }
+        .footer-qr-widget {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(251, 191, 36, 0.22);
+        }
+        .footer-qr-box {
+            background: #FFFFFF;
+            padding: 7px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(251, 191, 36, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+            transition: transform 0.22s ease;
+        }
+        .footer-qr-box:hover {
+            transform: scale(1.04);
+        }
+        .footer-qr-img {
+            width: 84px;
+            height: 84px;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+        }
+        .footer-qr-label {
+            font-size: 12px;
+            line-height: 1.45;
+            color: #C9B9A5;
+        }
+        .footer-qr-label strong {
+            display: block;
+            color: #FDE68A;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+        .footer-info-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .footer-info-item {
+            background: rgba(20, 11, 4, 0.45);
+            border: 1px solid rgba(251, 191, 36, 0.14);
+            border-radius: 14px;
+            padding: 14px;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: #D3C4B0;
+        }
+        .footer-info-item strong {
+            display: block;
+            color: #FFFBEB;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .footer-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(251, 191, 36, 0.16);
+            padding-top: 20px;
+            padding-right: 76px;
+            font-size: 13px;
+            color: #A69580;
+        }
+        .footer-bottom-note {
+            color: #E5C78E;
+        }
 
         /* ===== ВСПЛЫВАЮЩИЕ ОКНА, ПЛАШКИ ИЗБРАННОГО И ТОСТЫ ===== */
         @keyframes modalPopIn {
@@ -696,6 +896,10 @@
         .btn-continue { width: 100%; margin-top: 10px; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 13px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.25s; font-family: 'Plus Jakarta Sans', sans-serif; }
         .btn-continue:hover { border-color: var(--primary); color: var(--primary); background: var(--accent-soft); }
 
+        @media (max-width: 1080px) {
+            .footer-bento-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 1024px) {
             .features-grid { grid-template-columns: repeat(2, 1fr); }
             .consult-box { grid-template-columns: 1fr; gap: 28px; padding: 34px 26px; }
@@ -794,6 +998,13 @@
             .ui-toast { font-size: 12px; padding: 9px 16px; bottom: 16px; }
         }
 
+        @media (max-width: 640px) {
+            .site-footer { padding: 44px 0 24px; margin-top: 46px; }
+            .footer-bento-grid { grid-template-columns: 1fr; gap: 16px; }
+            .footer-panel { padding: 18px; }
+            .footer-bottom { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0; }
+        }
+
         @media (max-width: 380px) {
             .nav-container { padding: 0 8px; gap: 4px; }
             .logo { font-size: 14px; }
@@ -809,7 +1020,7 @@
 <header>
     <div class="nav-container">
         <div class="logo-area">
-            <button class="menu-burger-btn" onclick="openDrawer()">☰</button>
+            <button type="button" class="menu-burger-btn" onclick="openDrawer()" aria-label="Відкрити меню">☰</button>
             <a href="/" class="logo"><span id="l-logo">Медова Пасіка</span></a>
         </div>
 
@@ -827,7 +1038,7 @@
             <button type="button" class="btn-fav-header" id="favHeaderBtn" onclick="openFavoritesCountModal()" title="Бажане / Обране" aria-label="Бажане">
                 ❤️<span class="fav-count" id="favCountHeader">0</span>
             </button>
-            <button class="btn-cart-header" onclick="openCartModal()" aria-label="Кошик">
+            <button type="button" class="btn-cart-header" onclick="openCartModal()" aria-label="Кошик">
                 🛒
                 <span class="cart-qty-pill" id="cartCountHeader">0</span>
                 <span class="cart-sum-text" id="cartSumHeader">0 ₴</span>
@@ -841,7 +1052,7 @@
 <aside class="side-drawer" id="sideDrawer">
     <div class="drawer-header">
         <div class="brand">🍯 <span id="dr-title">Медова Пасіка</span></div>
-        <button class="drawer-close" onclick="closeDrawer()">✕</button>
+        <button type="button" class="drawer-close" onclick="closeDrawer()" aria-label="Закрити меню">✕</button>
     </div>
 
     <div class="drawer-section">
@@ -875,7 +1086,7 @@
         <button type="button" class="btn-callback" onclick="openCallbackModal()" id="dr-callback">📞 Замовити дзвінок</button>
         <div class="drawer-messengers">
             <a href="viber://chat?number=%2B380968980543" class="msg-btn viber">💜 Viber</a>
-            <a href="https://wa.me/380968980543" target="_blank" class="msg-btn whatsapp">💚 WhatsApp</a>
+            <a href="https://wa.me/380968980543" target="_blank" rel="noopener" class="msg-btn whatsapp">💚 WhatsApp</a>
         </div>
     </div>
 
@@ -901,7 +1112,7 @@
     <p class="section-subtitle" id="cat-sub">Чесний урожай та ручна робота з власної пасіки</p>
 
     <div class="filters">
-        <button class="filter-btn active" onclick="filterCat('all', this)" id="f-all">Усі товари</button>
+        <button type="button" class="filter-btn active" onclick="filterCat('all', this)" id="f-all">Усі товари</button>
         <a href="/pages/may.html" class="filter-btn" id="f-tab-may">🌿 Травневий мед</a>
         <a href="/pages/sunflower.html" class="filter-btn" id="f-tab-sun">🌻 Соняшниковий мед</a>
         <a href="/pages/walnut.html" class="filter-btn" id="f-tab-wal">🥜 Мед з горіхом</a>
@@ -913,7 +1124,9 @@
 
     <div class="products-grid">
         <div class="product-card" data-cat="honey" data-prod-id="MR01" data-fav-id="prod-sunflower" data-fav-title="Мед соняшниковий" data-default-size="1 л" data-default-price="250" data-share-img="https://medova-paseka.top/images/med.jpg">
-            <a href="/pages/sunflower.html" class="product-img" style="background-image: url('/images/med.jpg');"><div class="badge">Хіт</div></a>
+            <div class="product-img-wrap">
+                <a href="/pages/sunflower.html" class="product-img" style="background-image: url('/images/med.jpg');"><div class="badge">Хіт</div></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -939,7 +1152,9 @@
         </div>
 
         <div class="product-card" data-cat="honey" data-prod-id="MR02" data-fav-id="prod-may" data-fav-title="Мед Травневий" data-default-size="1 л" data-default-price="350" data-share-img="https://medova-paseka.top/images/may1.jpg">
-            <a href="/pages/may.html" class="product-img" style="background-image: url('/images/may1.jpg');"><div class="badge">Весна</div></a>
+            <div class="product-img-wrap">
+                <a href="/pages/may.html" class="product-img" style="background-image: url('/images/may1.jpg');"><div class="badge">Весна</div></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -947,7 +1162,7 @@
                         <button type="button" class="fav-inline-btn" onclick="toggleFavorite('prod-may', 'Мед Травневий', this)" title="Додати в бажане" aria-label="Додати в бажане">❤️</button>
                     </div>
                     <div class="product-stock-row">
-                        <span class="stock-chip" data-stock-chip="MR02">✓ В наявності</span>
+                        <span class="stock-chip" data-stock-chip="MR02">✕ Немає в наявності</span>
                     </div>
                     <h3><a href="/pages/may.html" id="p2-t">Мед Травневий</a></h3>
                     <p class="product-desc" id="p2-d">Делікатний весняний мед із перших цвітів — легкий, ароматний та м'який на смак.</p>
@@ -965,7 +1180,9 @@
         </div>
 
         <div class="product-card" data-cat="honey" data-prod-id="MR03" data-fav-id="prod-walnut" data-fav-title="Мед з волоським горіхом" data-default-size="0.25 л" data-default-price="150">
-            <a href="/pages/walnut.html" class="product-img" style="background-image: url('/images/med-voloskyi.jpg');"><div class="badge">Вітаміни</div></a>
+            <div class="product-img-wrap">
+                <a href="/pages/walnut.html" class="product-img" style="background-image: url('/images/med-voloskyi.jpg');"><div class="badge">Вітаміни</div></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -991,7 +1208,9 @@
         </div>
 
         <div class="product-card" data-cat="honey" data-prod-id="MR04" data-fav-id="prod-comb" data-fav-title="Стільниковий Мед" data-default-size="1 кг" data-default-price="150">
-            <div class="product-img" style="background-image: url('/images/sotu.jpg');"><div class="badge">100% Еко</div></div>
+            <div class="product-img-wrap">
+                <div class="product-img" style="background-image: url('/images/sotu.jpg');"><div class="badge">100% Еко</div></div>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1009,13 +1228,15 @@
                 </div>
                 <div class="product-footer">
                     <div class="price">150 <small>₴</small></div>
-                    <button class="btn-buy" onclick="addToCart('MR04', 'Стільниковий Мед', 150, '1 кг', this)">В кошик</button>
+                    <button type="button" class="btn-buy" onclick="addToCart('MR04', 'Стільниковий Мед', 150, '1 кг', this)">В кошик</button>
                 </div>
             </div>
         </div>
 
         <div class="product-card" data-cat="candles" data-prod-id="MR05" data-fav-id="prod-candle" data-fav-title="Свічка з вощини" data-default-size="1 шт" data-default-price="40" data-share-img="https://medova-paseka.top/images/svecha.jpg">
-            <a href="/pages/candles.html" class="product-img" style="background-image: url('/images/svecha.jpg');"><div class="badge">Ручна робота</div></a>
+            <div class="product-img-wrap">
+                <a href="/pages/candles.html" class="product-img" style="background-image: url('/images/svecha.jpg');"><div class="badge">Ручна робота</div></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1039,7 +1260,9 @@
         </div>
 
         <div class="product-card" data-cat="other" data-prod-id="MR06" data-fav-id="prod-propolis" data-fav-title="Прополіс" data-default-size="100 г" data-default-price="300">
-            <a href="/pages/propolis.html" class="product-img" style="background-image: url('/images/propolis1.jpg');"></a>
+            <div class="product-img-wrap">
+                <a href="/pages/propolis.html" class="product-img" style="background-image: url('/images/propolis1.jpg');"></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1063,7 +1286,9 @@
         </div>
 
         <div class="product-card" data-cat="other" data-prod-id="MR07" data-fav-id="prod-pollen" data-fav-title="Бджолиний пилок" data-default-size="100 г" data-default-price="70" data-share-img="https://medova-paseka.top/images/pollen-title.jpg">
-            <a href="/pages/pollen.html" class="product-img" style="background-image: url('/images/pollen-title.jpg');"></a>
+            <div class="product-img-wrap">
+                <a href="/pages/pollen.html" class="product-img" style="background-image: url('/images/pollen-title.jpg');"></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1071,7 +1296,7 @@
                         <button type="button" class="fav-inline-btn" onclick="toggleFavorite('prod-pollen', 'Бджолиний пилок', this)" title="Додати в бажане" aria-label="Додати в бажане">❤️</button>
                     </div>
                     <div class="product-stock-row">
-                        <span class="stock-chip" data-stock-chip="MR07">✓ В наявності</span>
+                        <span class="stock-chip" data-stock-chip="MR07">✕ Немає в наявності</span>
                     </div>
                     <h3><a href="/pages/pollen.html" id="p7-t">Бджолиний пилок</a></h3>
                     <p class="product-desc" id="p7-d">Природний комплекс вітамінів, мікроелементів та амінокислот для бадьорості.</p>
@@ -1088,7 +1313,9 @@
         </div>
 
         <div class="product-card" data-cat="candles" data-prod-id="MR08" data-fav-id="prod-set-patriot" data-fav-title="Патріотичний набір свічок" data-default-size="Набір" data-default-price="200" data-share-img="https://medova-paseka.top/images/svecha.jpg">
-            <div class="product-img" style="background-image: url('/images/nabor3.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція -15%</div></div>
+            <div class="product-img-wrap">
+                <div class="product-img" style="background-image: url('/images/nabor3.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція -15%</div></div>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1107,13 +1334,15 @@
                 </div>
                 <div class="product-footer">
                     <div class="price"><span class="old-price">220</span> 200 <small>₴</small></div>
-                    <button class="btn-buy" onclick="addToCart('MR08', 'Патріотичний набір свічок', 200, 'Набір', this)">В кошик</button>
+                    <button type="button" class="btn-buy" onclick="addToCart('MR08', 'Патріотичний набір свічок', 200, 'Набір', this)">В кошик</button>
                 </div>
             </div>
         </div>
 
         <div class="product-card" data-cat="candles" data-prod-id="MR09" data-fav-id="prod-set-comfort" data-fav-title="Набір «Медовий затишок»" data-default-size="Набір" data-default-price="250" data-share-img="https://medova-paseka.top/images/svecha.jpg">
-            <div class="product-img" style="background-image: url('/images/svechi-podarok.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція</div></div>
+            <div class="product-img-wrap">
+                <div class="product-img" style="background-image: url('/images/svechi-podarok.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція</div></div>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1132,13 +1361,15 @@
                 </div>
                 <div class="product-footer">
                     <div class="price"><span class="old-price">300</span> 250 <small>₴</small></div>
-                    <button class="btn-buy" onclick="addToCart('MR09', 'Набір «Медовий затишок»', 250, 'Набір', this)">В кошик</button>
+                    <button type="button" class="btn-buy" onclick="addToCart('MR09', 'Набір «Медовий затишок»', 250, 'Набір', this)">В кошик</button>
                 </div>
             </div>
         </div>
 
         <div class="product-card" data-cat="candles" data-prod-id="MR10" data-fav-id="prod-set-wax" data-fav-title="Набір з натуральної вощини" data-default-size="Набір" data-default-price="170" data-share-img="https://medova-paseka.top/images/svecha.jpg">
-            <div class="product-img" style="background-image: url('/images/svecha3.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція -15%</div></div>
+            <div class="product-img-wrap">
+                <div class="product-img" style="background-image: url('/images/svecha3.jpg');"><div class="badge promo-red-badge" data-promo-badge>Акція -15%</div></div>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1157,13 +1388,15 @@
                 </div>
                 <div class="product-footer">
                     <div class="price"><span class="old-price">200</span> 170 <small>₴</small></div>
-                    <button class="btn-buy" onclick="addToCart('MR10', 'Набір з натуральної вощини', 170, 'Набір', this)">В кошик</button>
+                    <button type="button" class="btn-buy" onclick="addToCart('MR10', 'Набір з натуральної вощини', 170, 'Набір', this)">В кошик</button>
                 </div>
             </div>
         </div>
 
         <div class="product-card" data-cat="other" data-prod-id="MR11" data-fav-id="prod-perga" data-fav-title="Перга" data-default-size="50 г" data-default-price="150" data-share-img="https://medova-paseka.top/images/perga.jpg">
-            <a href="/pages/perga.html" class="product-img" style="background-image: url('/images/perga.jpg');"><div class="badge">Суперфуд</div></a>
+            <div class="product-img-wrap">
+                <a href="/pages/perga.html" class="product-img" style="background-image: url('/images/perga.jpg');"><div class="badge">Суперфуд</div></a>
+            </div>
             <div class="product-body">
                 <div>
                     <div class="product-meta-row">
@@ -1205,7 +1438,7 @@
                     </ul>
                     <div class="delivery-free" id="del-free">
                         <span class="promo-banner-top">✦ ✦ ✦ Акція ✦ ✦ ✦</span>
-                        <span class="promo-banner-desc">При покупці товару на 1000 гривен доставка безкоштовна!</span>
+                        <span class="promo-banner-desc">При покупці товару на 1000 гривень доставка безкоштовна!</span>
                     </div>
                 </div>
                 <div class="delivery-card">
@@ -1309,6 +1542,9 @@
                                 <option value="Свічки з вощини (MR05)">🕯️ Свічки з вощини (MR05)</option>
                                 <option value="Прополіс (MR06)">🛡️ Прополіс (MR06)</option>
                                 <option value="Бджолиний пилок (MR07)">⚡ Бджолиний пилок (MR07)</option>
+                                <option value="Патріотичний набір свічок (MR08)">🇺🇦 Патріотичний набір свічок (MR08)</option>
+                                <option value="Набір «Медовий затишок» (MR09)">🎁 Набір «Медовий затишок» (MR09)</option>
+                                <option value="Набір з натуральної вощини (MR10)">🕯️ Набір з натуральної вощини (MR10)</option>
                                 <option value="Перга (MR11)">🍯 Перга (MR11)</option>
                             </select>
                         </div>
@@ -1364,7 +1600,7 @@
             </div>
             <div style="padding: 22px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
                 <h4 style="font-size: 20px; margin-bottom: 8px;">✈️ Telegram</h4>
-                <p style="margin-top: 8px;"><a href="https://t.me/igor_chernomorec" target="_blank" id="cont-tg" style="color: var(--primary); font-weight: 700; text-decoration: none;">Написати в Telegram</a></p>
+                <p style="margin-top: 8px;"><a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener" id="cont-tg" style="color: var(--primary); font-weight: 700; text-decoration: none;">Написати в Telegram</a></p>
             </div>
             <div style="padding: 22px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
                 <h4 style="font-size: 20px; margin-bottom: 8px;">💜 Viber</h4>
@@ -1372,11 +1608,11 @@
             </div>
             <div style="padding: 22px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
                 <h4 style="font-size: 20px; margin-bottom: 8px;">💚 WhatsApp</h4>
-                <p style="margin-top: 8px;"><a href="https://wa.me/380968980543" target="_blank" id="cont-wa" style="color: #15803D; font-weight: 700; text-decoration: none;">Написати у WhatsApp</a></p>
+                <p style="margin-top: 8px;"><a href="https://wa.me/380968980543" target="_blank" rel="noopener" id="cont-wa" style="color: #15803D; font-weight: 700; text-decoration: none;">Написати у WhatsApp</a></p>
             </div>
             <div style="padding: 22px; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);">
                 <h4 style="font-size: 20px; margin-bottom: 8px;">📸 Instagram</h4>
-                <p style="margin-top: 8px;"><a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" id="cont-ig" style="color: var(--primary); font-weight: 700; text-decoration: none;">Переглянути Instagram</a></p>
+                <p style="margin-top: 8px;"><a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener" id="cont-ig" style="color: var(--primary); font-weight: 700; text-decoration: none;">Переглянути Instagram</a></p>
             </div>
         </div>
     </section>
@@ -1394,48 +1630,104 @@
             </div>
             <div class="faq-item">
                 <div class="faq-q" onclick="toggleFaq(this)"><span id="q3">Які умови доставки та повернення?</span> <span>▼</span></div>
-                <div class="faq-a"><p id="a3">Обробка замовлення протягом доби. Відправка Новою Поштою (1–3 дні) та Укрпоштою (2–4 дні), доставка 100 грн або безкоштовно від 1000 грн. Повернення протягом 14 днів за наш рахунок.</p></div>
+                <div class="faq-a"><p id="a3">Обробка замовлення протягом доби. Відправка Новою Поштою (1–3 дні) та Укрпоштою (2–4 дні), доставка 100 грн або безкоштовно від 1000 гривень. Повернення протягом 14 днів за наш рахунок.</p></div>
             </div>
         </div>
     </section>
 </div>
 
-<footer>
+<footer class="site-footer">
     <div class="container">
-        <div class="footer-grid">
-            <div>
-                <h4>🍯 Медова Пасіка</h4>
-                <p style="font-size: 14px; line-height: 1.6;" id="ft-desc">Натуральний мед та вироби з воску напряму з пасіки в с. Захарівка — без домішок і зайвого.</p>
+        <div class="footer-bento-grid">
+            <div class="footer-panel footer-panel--accent">
+                <div class="footer-brand-head"><span>🍯</span><span id="ft-brand-name">Медова Пасіка</span></div>
+                <p class="footer-brand-text" id="ft-desc">
+                    Натуральний мед, стільники та вироби з бджолиного воску з власної пасіки в с. Захарівка — без домішок, цукру та зайвої хімії.
+                </p>
+                <div class="footer-social-pills">
+                    <a class="footer-pill-link" href="viber://chat?number=%2B380968980543">💜 Viber</a>
+                    <a class="footer-pill-link" href="https://wa.me/380968980543" target="_blank" rel="noopener">💚 WhatsApp</a>
+                    <a class="footer-pill-link" href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4.2"></circle>
+                            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
             </div>
-            <div>
-                <h4 id="ft-con">Контакти</h4>
-                <a href="tel:+380968980543" id="ft-phone">📞 Тел.: +380 96 898 0543</a>
-                <a href="https://t.me/igor_chernomorec" target="_blank">✈️ Telegram</a>
-                <a href="viber://chat?number=%2B380968980543">💜 Viber</a>
-                <a href="https://wa.me/380968980543" target="_blank">💚 WhatsApp</a>
-                <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank">📸 Instagram</a>
-            </div>
-            <div>
+
+            <div class="footer-panel">
                 <h4 id="ft-inf">Навігація</h4>
-                <a href="#catalog" id="ft-c">Каталог</a>
-                <a href="#about" id="ft-a">Про нас</a>
-                <a href="#delivery" id="ft-d">Доставка</a>
-                <a href="#reviews" id="ft-rev">Відгуки</a>
-                <a href="#faq" id="ft-f">FAQ</a>
-                <a href="/pages/return.html" id="ft-return">↩️ Повернення та обмін</a>
-                <button type="button" class="footer-link-btn" onclick="openPrivacyModal()" id="ft-privacy">🔒 Конфіденційність та права</button>
+                <div class="footer-links-stack">
+                    <a href="#catalog" id="ft-c">Каталог</a>
+                    <a href="#about" id="ft-a">Про нас</a>
+                    <a href="#delivery" id="ft-d">Доставка</a>
+                    <a href="#reviews" id="ft-rev">Відгуки</a>
+                    <a href="#faq" id="ft-f">FAQ</a>
+                    <a href="/pages/return.html" id="ft-return">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 14L4 9l5-5"></path>
+                            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                        </svg>
+                        <span id="ft-return-txt">Повернення та обмін</span>
+                    </a>
+                    <button type="button" class="footer-link-btn" onclick="openPrivacyModal()" id="ft-privacy">🔒 Конфіденційність та права</button>
+                </div>
             </div>
-            <div>
-                <h4 id="ft-adr">Адреса</h4>
-                <p style="font-size: 14px; line-height: 1.6;" id="ft-adr-t">с. Захарівка, Роздільнянський р-н, Одеська обл.</p>
+
+            <div class="footer-panel">
+                <h4 id="ft-con">Контакти</h4>
+                <div class="footer-links-stack">
+                    <a href="tel:+380968980543" id="ft-phone">📞 +380 96 898 0543</a>
+                    <a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M21.94 4.66c.17-.73-.53-1.33-1.22-1.06L2.66 10.67c-.75.3-.71 1.38.06 1.62l4.41 1.38 1.7 5.47c.21.68 1.1.85 1.54.29l2.45-3.12 4.86 3.57c.58.43 1.4.11 1.55-.6l2.72-14.66zM9.2 13.76l8.84-5.57c.16-.1.34.12.21.25l-7.29 6.67-.28 3.23-1.48-4.56z"/>
+                        </svg>
+                        <span id="ft-tg-txt">Написати в Telegram</span>
+                    </a>
+                    <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4.2"></circle>
+                            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span>@wax_candles_eco_honey</span>
+                    </a>
+                </div>
+
+                <div class="footer-qr-widget">
+                    <a href="https://medova-paseka.top" target="_blank" rel="noopener noreferrer" class="footer-qr-box" aria-label="QR-код сайту Медова Пасіка">
+                        <img src="/images/qr-code.png" alt="QR-код сайту Медова Пасіка" class="footer-qr-img" onerror="this.closest('.footer-qr-widget').style.display='none'">
+                    </a>
+                    <div class="footer-qr-label">
+                        <strong id="ft-qr-title">QR-код пасіки</strong>
+                        <span id="ft-qr-cap">Відкрити сайт на смартфоні</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-panel footer-info-rows">
+                <div class="footer-info-item">
+                    <strong id="ft-adr">📍 Адреса</strong>
+                    <span id="ft-adr-t">с. Захарівка, Роздільнянський р-н, Одеська обл.</span>
+                </div>
+                <div class="footer-info-item">
+                    <strong id="ft-ship-h">🚚 Відправка</strong>
+                    <span id="ft-ship-p">Нова Пошта, Укрпошта та самовивіз за домовленістю.</span>
+                </div>
             </div>
         </div>
+
         <div class="footer-lang-switcher" aria-label="Вибір мови">
             <button type="button" class="lang-btn active" id="b-uk" onclick="setLang('uk')">UA</button>
             <button type="button" class="lang-btn" id="b-ru" onclick="setLang('ru')">RU</button>
         </div>
-        <div class="footer-copy">
-            <p id="ft-copy">© 2026 Медова Пасіка. Всі права захищені.</p>
+
+        <div class="footer-bottom">
+            <span id="ft-copy">© 2026 Медова Пасіка. Всі права захищені.</span>
+            <span class="footer-bottom-note" id="ft-note">З любов'ю до бджіл та натурального продукту</span>
         </div>
     </div>
 </footer>
@@ -1443,7 +1735,7 @@
 <!-- Плашка количества желаний по клику на сердечко в шапке -->
 <div class="modal" id="favCountModal">
     <div class="modal-box fav-sheet">
-        <button class="close-modal" onclick="closeModal('favCountModal')">✕</button>
+        <button type="button" class="close-modal" onclick="closeModal('favCountModal')" aria-label="Закрити">✕</button>
         <div class="fav-sheet-icon">❤️</div>
         <h3 class="fav-sheet-title" id="favCountModalTitle">Кількість бажань</h3>
         <div class="fav-sheet-prod" id="favCountModalSummary">У списку бажань поки порожньо</div>
@@ -1459,7 +1751,7 @@
 <!-- Плашка после добавления товара в избранное -->
 <div class="modal" id="favAddedModal">
     <div class="modal-box fav-sheet">
-        <button class="close-modal" onclick="closeModal('favAddedModal')">✕</button>
+        <button type="button" class="close-modal" onclick="closeModal('favAddedModal')" aria-label="Закрити">✕</button>
         <div class="fav-sheet-icon">❤️</div>
         <h3 class="fav-sheet-title" id="favSheetTitle">Додано до бажаного</h3>
 
@@ -1480,7 +1772,7 @@
 
 <div class="modal" id="callbackModal">
     <div class="modal-box">
-        <button class="close-modal" onclick="closeModal('callbackModal')">✕</button>
+        <button type="button" class="close-modal" onclick="closeModal('callbackModal')" aria-label="Закрити">✕</button>
         <h3 id="cb-title" style="margin-bottom: 16px; font-size: 26px;">📞 Замовити дзвінок</h3>
         <form onsubmit="sendCallbackToTelegram(event)">
             <div class="form-group">
@@ -1503,7 +1795,7 @@
 
 <div class="modal" id="privacyModal">
     <div class="modal-box wide-modal">
-        <button class="close-modal" onclick="closeModal('privacyModal')">✕</button>
+        <button type="button" class="close-modal" onclick="closeModal('privacyModal')" aria-label="Закрити">✕</button>
         <h3 id="pr-title" style="margin-bottom: 18px; font-size: 28px;">🔒 Конфіденційність та права</h3>
         <div class="policy-content" id="pr-body"></div>
         <button type="button" class="btn-continue" onclick="closeModal('privacyModal')" id="pr-btn-close">Закрити</button>
@@ -1512,7 +1804,7 @@
 
 <div class="modal" id="orderModal">
     <div class="modal-box">
-        <button class="close-modal" onclick="closeModal('orderModal')">✕</button>
+        <button type="button" class="close-modal" onclick="closeModal('orderModal')" aria-label="Закрити">✕</button>
         <h3 id="m-title" style="margin-bottom: 14px; font-size: 26px;">📋 Кошик замовлення</h3>
 
         <div class="cart-steps" id="cartStepsIndicator">
@@ -1604,6 +1896,11 @@
     const TG_MSG_FUNCTION_URL = `${SUPABASE_URL}/functions/v1/send-tg-message`;
     const dict = window.MEDOVA_DICT || { uk: {}, ru: {} };
 
+    let cart = typeof window.medovaGetCart === 'function'
+        ? window.medovaGetCart()
+        : (JSON.parse(localStorage.getItem('medova_cart') || '[]'));
+    if (!Array.isArray(cart)) cart = [];
+
     let toastTimer = null;
     function showToast(message) {
         const toast = document.getElementById('uiToast');
@@ -1633,7 +1930,9 @@
         return data;
     }
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const supabaseClient = (window.supabase && typeof window.supabase.createClient === 'function')
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+        : null;
     let npSearchTimer = null;
     let currentCartStep = 1;
     const stockMap = {};
@@ -1642,7 +1941,7 @@
         const banner = document.getElementById('del-free');
         if (!banner) return;
         if (currentLang === 'uk') {
-            banner.innerHTML = `<span class="promo-banner-top">✦ ✦ ✦ Акція ✦ ✦ ✦</span><span class="promo-banner-desc">При покупці товару на 1000 гривен доставка безкоштовна!</span>`;
+            banner.innerHTML = `<span class="promo-banner-top">✦ ✦ ✦ Акція ✦ ✦ ✦</span><span class="promo-banner-desc">При покупці товару на 1000 гривень доставка безкоштовна!</span>`;
         } else {
             banner.innerHTML = `<span class="promo-banner-top">✦ ✦ ✦ Акция ✦ ✦ ✦</span><span class="promo-banner-desc">При покупке товара на 1000 гривен доставка бесплатная!</span>`;
         }
@@ -1693,6 +1992,7 @@
 
     async function loadCatalogStock() {
         applyStockToCatalog();
+        if (!supabaseClient) return;
         try {
             const { data, error } = await supabaseClient
                 .from('product_stock')
@@ -2037,6 +2337,7 @@
     }
 
     async function syncCartToSupabase(cartItems) {
+        if (!supabaseClient) return;
         try {
             const sessionId = getCartSessionId();
             const totalQty = cartItems.reduce((sum, i) => sum + i.qty, 0);
@@ -2059,6 +2360,7 @@
     }
 
     async function loadCartFromSupabaseIfLocalEmpty() {
+        if (!supabaseClient) return;
         try {
             const localCart = typeof window.medovaGetCart === 'function'
                 ? window.medovaGetCart()
@@ -2258,7 +2560,7 @@
         setText('f-all', t.fAll); setText('f-tab-may', t.fTabMay); setText('f-tab-sun', t.fTabSun);
         setText('f-tab-wal', t.fTabWal); setText('f-tab-cand', t.fTabCand); setText('f-tab-prop', t.fTabProp);
         setText('f-tab-poll', t.fTabPoll);
-        setText('f-tab-perg', lang === 'uk' ? '🍯 Перга' : '🍯 Перга');
+        setText('f-tab-perg', '🍯 Перга');
 
         setText('p1-t', t.p1t); setText('p1-d', t.p1d); setText('p2-t', t.p2t); setText('p2-d', t.p2d);
         setText('p3-t', t.p3t); setText('p3-d', t.p3d); setText('p4-t', t.p4t); setText('p4-d', t.p4d);
@@ -2300,12 +2602,29 @@
         setText('cont-tg', t.contTg); setText('cont-ig', t.contIg); setText('cont-viber', t.contViber); setText('cont-wa', t.contWa);
 
         setText('faq-title', t.faqTitle);
-        setText('q1', t.q1); setText('a1', t.a1); setText('q2', t.q2); setText('a2', t.a2); setText('q3', t.q3); setText('a3', t.a3);
+        setText('q1', t.q1); setText('a1', t.a1); setText('q2', t.q2); setText('a2', t.a2); setText('q3', t.q3);
+        setText('a3', lang === 'uk'
+            ? 'Обробка замовлення протягом доби. Відправка Новою Поштою (1–3 дні) та Укрпоштою (2–4 дні), доставка 100 грн або безкоштовно від 1000 гривень. Повернення протягом 14 днів за наш рахунок.'
+            : (t.a3 || 'Обработка заказа в течение суток. Отправка Новой Почтой (1–3 дня) и Укрпочтой (2–4 дня), доставка 100 грн или бесплатно от 1000 гривен. Возврат в течение 14 дней за наш счёт.'));
 
-        setText('ft-desc', t.ftDesc); setText('ft-phone', t.ftPhone); setText('ft-con', t.ftCon); setText('ft-inf', t.ftInf);
+        // Подвал (данные из my.html с поддержкой смены языка)
+        setText('ft-brand-name', t.ftBrandName || 'Медова Пасіка');
+        setText('ft-desc', t.ftDesc || 'Натуральний мед, стільники та вироби з бджолиного воску з власної пасіки в с. Захарівка — без домішок, цукру та зайвої хімії.');
+        setText('ft-phone', t.ftPhone || '📞 +380 96 898 0543');
+        setText('ft-tg-txt', t.ftTgTxt || (lang === 'uk' ? 'Написати в Telegram' : 'Написать в Telegram'));
+        setText('ft-con', t.ftCon || (lang === 'uk' ? 'Контакти' : 'Контакты'));
+        setText('ft-inf', t.ftInf || (lang === 'uk' ? 'Навігація' : 'Навигация'));
         setText('ft-c', t.ftC); setText('ft-a', t.ftA); setText('ft-d', t.ftDel); setText('ft-rev', t.ftRev); setText('ft-f', t.ftF);
-        setText('ft-return', t.ftReturn); setText('ft-privacy', t.ftPrivacy); setText('ft-adr', t.ftAdr); setText('ft-adr-t', t.ftAdrT);
+        setText('ft-return-txt', t.ftReturnTxt || (lang === 'uk' ? 'Повернення та обмін' : 'Возврат и обмен'));
+        setText('ft-privacy', t.ftPrivacy);
+        setText('ft-adr', t.ftAdr || (lang === 'uk' ? '📍 Адреса' : '📍 Адрес'));
+        setText('ft-adr-t', t.ftAdrT || (lang === 'uk' ? 'с. Захарівка, Роздільнянський р-н, Одеська обл.' : 'с. Захаровка, Раздельнянский р-н, Одесская обл.'));
+        setText('ft-ship-h', t.ftShipH || (lang === 'uk' ? '🚚 Відправка' : '🚚 Отправка'));
+        setText('ft-ship-p', t.ftShipP || (lang === 'uk' ? 'Нова Пошта, Укрпошта та самовивіз за домовленістю.' : 'Новая Почта, Укрпочта и самовывоз по договоренности.'));
+        setText('ft-qr-title', t.ftQrTitle || (lang === 'uk' ? 'QR-код пасіки' : 'QR-код пасеки'));
+        setText('ft-qr-cap', t.ftQrCap || (lang === 'uk' ? 'Відкрити сайт на смартфоні' : 'Открыть сайт на смартфоне'));
         setText('ft-copy', t.ftCopy);
+        setText('ft-note', t.ftNote || (lang === 'uk' ? "З любов'ю до бджіл та натурального продукту" : 'С любовью к пчёлам и натуральному продукту'));
 
         setText('pr-title', t.prTitle); setText('pr-btn-close', t.prBtnClose);
         renderPrivacyText(lang);
@@ -2340,7 +2659,7 @@
         if (document.getElementById('orderModal').classList.contains('active') && currentCartStep === 1) {
             renderCartStep1();
         }
-        loadReviewsFromSupabase();
+        renderReviewsFeed();
     }
 
     function filterCat(cat, btn) {
@@ -2386,10 +2705,6 @@
         });
     });
 
-    let cart = typeof window.medovaGetCart === 'function'
-        ? window.medovaGetCart()
-        : (JSON.parse(localStorage.getItem('medova_cart')) || []);
-
     function saveCartState(nextCart) {
         cart = Array.isArray(nextCart) ? nextCart : [];
         if (typeof window.medovaSaveCart === 'function') {
@@ -2428,8 +2743,9 @@
     }
 
     function updateCartUI() {
-        const totalQty = cart.reduce((sum, i) => sum + (parseInt(i.qty, 10) || 0), 0);
-        const totalSum = cart.reduce((sum, i) => sum + ((Number(i.price) || 0) * (parseInt(i.qty, 10) || 0)), 0);
+        const activeCart = Array.isArray(cart) ? cart : [];
+        const totalQty = activeCart.reduce((sum, i) => sum + (parseInt(i.qty, 10) || 0), 0);
+        const totalSum = activeCart.reduce((sum, i) => sum + ((Number(i.price) || 0) * (parseInt(i.qty, 10) || 0)), 0);
         const headerCount = document.getElementById('cartCountHeader');
         const headerSum = document.getElementById('cartSumHeader');
         if (headerCount) headerCount.textContent = String(totalQty);
@@ -2518,8 +2834,8 @@
                 const diff = threshold - total;
                 progressBox.classList.remove('reached');
                 progressBox.innerHTML = currentLang === 'uk'
-                    ? `🔥 <span class="promo-tag-red">Акція (від 1000 ₴):</span> до безкоштовної доставки не вистачає <b>${diff} ₴</b>`
-                    : `🔥 <span class="promo-tag-red">Акция (от 1000 ₴):</span> до бесплатной доставки не хватает <b>${diff} ₴</b>`;
+                    ? `🔥 <span class="promo-tag-red">Акція (від 1000 гривень):</span> до безкоштовної доставки не вистачає <b>${diff} ₴</b>`
+                    : `🔥 <span class="promo-tag-red">Акция (от 1000 гривен):</span> до бесплатной доставки не хватает <b>${diff} ₴</b>`;
             }
         }
     }
@@ -2618,6 +2934,11 @@
         if (!append) loadedReviews = [];
         const offset = loadedReviews.length;
 
+        if (!supabaseClient) {
+            renderReviewsFeed();
+            return;
+        }
+
         try {
             const { data, count, error } = await supabaseClient
                 .from('reviews')
@@ -2656,10 +2977,12 @@
         statusDiv.innerText = currentLang === 'uk' ? 'Збереження відгуку...' : 'Сохранение отзыва...';
 
         try {
-            const { error } = await supabaseClient
-                .from('reviews')
-                .insert([{ product_name: productName, author_name: authorName, rating: rating, comment: comment, is_approved: false }]);
-            if (error) throw error;
+            if (supabaseClient) {
+                const { error } = await supabaseClient
+                    .from('reviews')
+                    .insert([{ product_name: productName, author_name: authorName, rating: rating, comment: comment, is_approved: false }]);
+                if (error) throw error;
+            }
 
             await callTgMessageProxy({ type: 'review', product_name: productName, author_name: authorName, rating: rating, comment: comment });
 
@@ -2809,7 +3132,7 @@
         const email = document.getElementById('orderEmail').value.trim();
         const deliverySelect = document.getElementById('orderDelivery');
         const deliveryCode = deliverySelect.value;
-        const deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
+        const deliveryText = deliverySelect.selectedIndex >= 0 ? deliverySelect.options[deliverySelect.selectedIndex].text : '';
         const cityText = document.getElementById('orderCityInput').value.trim();
         const warehouseText = document.getElementById('orderWarehouseSelect').value.trim();
         const altAddressText = document.getElementById('orderAltAddress').value.trim();
