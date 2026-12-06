@@ -16,6 +16,21 @@
     <meta property="og:image:secure_url" content="https://medova-paseka.top/images/may1.jpg">
     <meta property="og:image:alt" content="Мед Травневий — Медова Пасіка">
 
+    <script>
+        (function() {
+            var isMobile = false;
+            if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+                isMobile = navigator.userAgentData.mobile;
+            }
+            if (!isMobile && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')) {
+                isMobile = true;
+            }
+            if (isMobile) {
+                document.documentElement.classList.add('is-mobile-browser');
+            }
+        })();
+    </script>
+
     <script type="application/ld+json" id="productSchema">
     {
       "@context": "https://schema.org",
@@ -417,31 +432,29 @@
             line-height: 1.4;
         }
 
-        /* На мобильном устройстве (включая «Версію для ПК» в Chrome на телефоне):
+        /* Только для браузера на мобильном устройстве (включая «Версію для ПК» в Chrome на телефоне):
            перекидываем QR-блок в правую нижнюю область (в синий квадрат),
-           не меняя десктопный вид на компьютере */
-        @media (hover: none) and (pointer: coarse) {
-            .footer-main-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                grid-template-areas:
-                    "brand nav"
-                    "contacts info"
-                    ". qr";
-                gap: 24px 28px;
-                align-items: start;
-            }
+           не меняя десктопный вид на самом компьютере */
+        html.is-mobile-browser .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
+                "brand nav"
+                "contacts info"
+                ". qr";
+            gap: 24px 28px;
+            align-items: start;
+        }
 
-            .footer-brand-card { grid-area: brand; }
-            .footer-col--nav { grid-area: nav; }
-            .footer-col--contacts { grid-area: contacts; }
-            .footer-col--info { grid-area: info; }
+        html.is-mobile-browser .footer-brand-card { grid-area: brand; }
+        html.is-mobile-browser .footer-col--nav { grid-area: nav; }
+        html.is-mobile-browser .footer-col--contacts { grid-area: contacts; }
+        html.is-mobile-browser .footer-col--info { grid-area: info; }
 
-            .footer-col--contacts .footer-qr-box {
-                grid-area: qr;
-                margin-top: 0;
-                align-self: start;
-            }
+        html.is-mobile-browser .footer-col--contacts .footer-qr-box {
+            grid-area: qr;
+            margin-top: 0;
+            align-self: start;
         }
 
         .footer-bottom-bar {
@@ -480,12 +493,17 @@
         }
         @media (max-width: 640px) {
             .site-footer { padding: 40px 0 22px; margin-top: 44px; }
-            .footer-main-grid { grid-template-columns: 1fr; grid-template-areas: none; gap: 22px; }
-            .footer-brand-card,
-            .footer-col--nav,
-            .footer-col--contacts,
-            .footer-col--info { grid-area: auto; }
-            .footer-col--contacts .footer-qr-box { margin-top: 12px; }
+            .footer-main-grid,
+            html.is-mobile-browser .footer-main-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas: none;
+                gap: 22px;
+            }
+            html.is-mobile-browser .footer-brand-card,
+            html.is-mobile-browser .footer-col--nav,
+            html.is-mobile-browser .footer-col--contacts,
+            html.is-mobile-browser .footer-col--info { grid-area: auto; }
+            html.is-mobile-browser .footer-col--contacts .footer-qr-box { margin-top: 12px; }
             .footer-brand-card { padding: 18px; }
             .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0; }
         }
