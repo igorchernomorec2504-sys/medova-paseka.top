@@ -254,16 +254,28 @@
         .toast.warn { border-color:#FDE68A; background:#FFFBEB; color:#92400E; }
         @keyframes tin { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:none} }
 
-        /* ===== ПОДВАЛ ===== */
-        .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        /* ===== ЭЛЕГАНТНЫЙ НАТУРАЛЬНЫЙ ПОДВАЛ ===== */
+        .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
         .site-footer {
             position: relative;
-            background: linear-gradient(180deg, #1E1309 0%, #150D06 100%);
+            background:
+                radial-gradient(ellipse 75% 45% at 50% 0%, rgba(245, 158, 11, 0.11), transparent 70%),
+                linear-gradient(180deg, #1E1309 0%, #140C05 100%);
             color: #C8B9A6;
-            padding: 52px 0 26px;
+            padding: 56px 0 28px;
             margin-top: 64px;
-            border-top: 3px solid #D97706;
+            border-top: 2px solid rgba(245, 158, 11, 0.45);
+            overflow: hidden;
+        }
+
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23FBBF24' fill-opacity='1'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
         }
 
         .footer-ico {
@@ -282,16 +294,17 @@
         .footer-main-grid {
             display: grid;
             grid-template-columns: 1.35fr 0.9fr 1fr 1fr;
-            gap: 28px;
+            gap: 30px;
             align-items: start;
-            margin-bottom: 36px;
+            margin-bottom: 38px;
         }
 
         .footer-brand-card {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(245, 158, 11, 0.16);
-            border-radius: 18px;
-            padding: 22px;
+            background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(217, 119, 6, 0.04) 100%);
+            border: 1px solid rgba(251, 191, 36, 0.18);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.06);
         }
 
         .footer-brand-title {
@@ -299,16 +312,17 @@
             align-items: center;
             gap: 10px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 26px;
+            font-size: 27px;
             font-weight: 700;
             color: #FFFBEB;
             margin-bottom: 10px;
+            letter-spacing: 0.01em;
         }
 
         .footer-brand-desc {
             font-size: 14px;
-            line-height: 1.65;
-            color: #B8A894;
+            line-height: 1.68;
+            color: #BEB09D;
             margin-bottom: 18px;
         }
 
@@ -322,15 +336,15 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 12px;
+            padding: 7px 13px;
             border-radius: 999px;
-            background: rgba(217, 119, 6, 0.14);
-            border: 1px solid rgba(245, 158, 11, 0.28);
+            background: rgba(217, 119, 6, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.25);
             color: #FDE68A;
             font-size: 12.5px;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.22s ease;
         }
 
         .footer-soc-btn:hover {
@@ -345,15 +359,16 @@
             font-family: 'Cormorant Garamond', serif;
             font-size: 22px;
             font-weight: 700;
+            letter-spacing: 0.015em;
             margin-bottom: 14px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 9px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.14);
         }
 
         .footer-list {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 9px;
         }
 
         .footer-list a,
@@ -382,12 +397,12 @@
         }
 
         .footer-info-box {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 14px;
-            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(251, 191, 36, 0.14);
+            border-radius: 16px;
+            padding: 16px 18px;
             font-size: 13.5px;
-            line-height: 1.6;
+            line-height: 1.62;
             color: #C8B9A6;
         }
 
@@ -395,6 +410,8 @@
             display: block;
             color: #FDE68A;
             font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             margin-bottom: 4px;
         }
 
@@ -403,20 +420,21 @@
             flex-direction: column;
             align-items: flex-start;
             gap: 8px;
-            margin-top: 12px;
+            margin-top: 14px;
         }
 
         .footer-qr-frame {
             background: #FFFFFF;
-            padding: 8px;
-            border-radius: 12px;
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-            transition: transform 0.2s ease;
+            padding: 9px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06);
+            transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
         .footer-qr-frame:hover {
             transform: translateY(-2px);
+            border-color: #FBBF24;
         }
 
         .footer-qr-img {
@@ -463,7 +481,7 @@
             justify-content: space-between;
             gap: 16px;
             flex-wrap: wrap;
-            border-top: 1px solid rgba(255, 255, 255, 0.09);
+            border-top: 1px solid rgba(251, 191, 36, 0.14);
             padding-top: 20px;
             padding-right: 76px;
             font-size: 13px;
@@ -471,7 +489,7 @@
         }
 
         .footer-bottom-note {
-            color: #B8A894;
+            color: #C4B49F;
         }
 
         .policy-content { font-size: 14px; color: var(--muted); line-height: 1.65; }
@@ -492,7 +510,7 @@
             .site-container { padding: 0 14px; }
         }
         @media (max-width: 640px) {
-            .site-footer { padding: 40px 0 22px; margin-top: 44px; }
+            .site-footer { padding: 42px 0 22px; margin-top: 44px; }
             .footer-main-grid,
             html.is-mobile-browser .footer-main-grid {
                 grid-template-columns: 1fr;
@@ -700,7 +718,13 @@
                     <a href="/#delivery">Доставка</a>
                     <a href="/#reviews">Відгуки</a>
                     <a href="/#faq">FAQ</a>
-                    <a href="/pages/return.html">↩️ Повернення та обмін</a>
+                    <a href="/pages/return.html">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 14L4 9l5-5"></path>
+                            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                        </svg>
+                        <span>Повернення та обмін</span>
+                    </a>
                     <button type="button" class="footer-link-btn" onclick="openPrivacyModal()">🔒 Конфіденційність та права</button>
                 </div>
             </div>
