@@ -254,7 +254,7 @@
         .toast.warn { border-color:#FDE68A; background:#FFFBEB; color:#92400E; }
         @keyframes tin { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:none} }
 
-        /* ===== ЭЛЕГАНТНЫЙ НАТУРАЛЬНЫЙ ПОДВАЛ ===== */
+        /* ===== ПОДВАЛ С КАРТОЧКАМИ ПО КОЛОНКАМ ===== */
         .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
         .site-footer {
@@ -263,7 +263,7 @@
                 radial-gradient(ellipse 75% 45% at 50% 0%, rgba(245, 158, 11, 0.11), transparent 70%),
                 linear-gradient(180deg, #1E1309 0%, #140C05 100%);
             color: #C8B9A6;
-            padding: 56px 0 28px;
+            padding: 52px 0 28px;
             margin-top: 64px;
             border-top: 2px solid rgba(245, 158, 11, 0.45);
             overflow: hidden;
@@ -293,37 +293,39 @@
 
         .footer-main-grid {
             display: grid;
-            grid-template-columns: 1.35fr 0.9fr 1fr 1fr;
-            gap: 30px;
+            grid-template-columns: 1.3fr 0.95fr 1fr 1fr;
+            gap: 24px;
             align-items: start;
-            margin-bottom: 38px;
+            margin-bottom: 36px;
         }
 
+        /* 1-я колонка: поднята вровень с заголовками остальных колонок, сплошная карточка */
         .footer-brand-card {
-            background: linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(217, 119, 6, 0.04) 100%);
-            border: 1px solid rgba(251, 191, 36, 0.18);
-            border-radius: 20px;
-            padding: 24px;
-            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.06);
+            background: rgba(38, 24, 12, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 251, 235, 0.06);
         }
 
         .footer-brand-title {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
             font-family: 'Cormorant Garamond', serif;
-            font-size: 27px;
+            font-size: 24px;
             font-weight: 700;
             color: #FFFBEB;
             margin-bottom: 10px;
-            letter-spacing: 0.01em;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
         }
 
         .footer-brand-desc {
-            font-size: 14px;
-            line-height: 1.68;
-            color: #BEB09D;
-            margin-bottom: 18px;
+            font-size: 13.5px;
+            line-height: 1.62;
+            color: #C4B49F;
+            margin-bottom: 16px;
         }
 
         .footer-socials {
@@ -336,15 +338,15 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 7px 13px;
+            padding: 7px 12px;
             border-radius: 999px;
-            background: rgba(217, 119, 6, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.25);
+            background: rgba(217, 119, 6, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.28);
             color: #FDE68A;
             font-size: 12.5px;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.22s ease;
+            transition: all 0.2s ease;
         }
 
         .footer-soc-btn:hover {
@@ -354,21 +356,68 @@
             transform: translateY(-1px);
         }
 
+        /* 2-я колонка: сплошная карточка со скруглёнными краями */
+        .footer-nav-card {
+            background: rgba(38, 24, 12, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 251, 235, 0.05);
+        }
+
+        /* 3-я колонка: карточка только до QR-кода, сам QR-код ниже — без рамки вокруг блока */
+        .footer-contacts-card {
+            background: rgba(32, 20, 10, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.04);
+        }
+
+        /* 4-я колонка: один общий блок, разделённый пополам на «Адреса» и «Відправка» */
+        .footer-split-card {
+            background: rgba(32, 20, 10, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.04);
+        }
+
+        .footer-split-half {
+            padding: 18px 20px;
+            font-size: 13.5px;
+            line-height: 1.58;
+            color: #C8B9A6;
+        }
+
+        .footer-split-half + .footer-split-half {
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .footer-split-half strong {
+            display: block;
+            color: #FFFBEB;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
         .footer-col h4 {
             color: #FFFBEB;
             font-family: 'Cormorant Garamond', serif;
             font-size: 22px;
             font-weight: 700;
             letter-spacing: 0.015em;
-            margin-bottom: 14px;
-            padding-bottom: 9px;
-            border-bottom: 1px solid rgba(251, 191, 36, 0.14);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
         }
 
         .footer-list {
             display: flex;
             flex-direction: column;
-            gap: 9px;
+            gap: 8px;
         }
 
         .footer-list a,
@@ -379,7 +428,7 @@
             width: fit-content;
             color: #C8B9A6;
             text-decoration: none;
-            font-size: 14px;
+            font-size: 13.5px;
             line-height: 1.45;
             background: none;
             border: none;
@@ -396,39 +445,22 @@
             transform: translateX(3px);
         }
 
-        .footer-info-box {
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(251, 191, 36, 0.14);
-            border-radius: 16px;
-            padding: 16px 18px;
-            font-size: 13.5px;
-            line-height: 1.62;
-            color: #C8B9A6;
-        }
-
-        .footer-info-box strong {
-            display: block;
-            color: #FDE68A;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.02em;
-            margin-bottom: 4px;
-        }
-
+        /* QR-блок ниже карточки «Контакти» — без рамки вокруг блока и подписи */
         .footer-qr-box {
             display: inline-flex;
             flex-direction: column;
             align-items: flex-start;
             gap: 8px;
             margin-top: 14px;
+            padding-left: 4px;
         }
 
         .footer-qr-frame {
             background: #FFFFFF;
-            padding: 9px;
-            border-radius: 14px;
+            padding: 8px;
+            border-radius: 12px;
             border: 1.5px solid rgba(251, 191, 36, 0.45);
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.06);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
             transition: transform 0.22s ease, border-color 0.22s ease;
         }
 
@@ -460,7 +492,7 @@
                 "brand nav"
                 "contacts info"
                 ". qr";
-            gap: 24px 28px;
+            gap: 22px 24px;
             align-items: start;
         }
 
@@ -472,6 +504,7 @@
         html.is-mobile-browser .footer-col--contacts .footer-qr-box {
             grid-area: qr;
             margin-top: 0;
+            padding-left: 0;
             align-self: start;
         }
 
@@ -515,14 +548,16 @@
             html.is-mobile-browser .footer-main-grid {
                 grid-template-columns: 1fr;
                 grid-template-areas: none;
-                gap: 22px;
+                gap: 20px;
             }
             html.is-mobile-browser .footer-brand-card,
             html.is-mobile-browser .footer-col--nav,
             html.is-mobile-browser .footer-col--contacts,
             html.is-mobile-browser .footer-col--info { grid-area: auto; }
-            html.is-mobile-browser .footer-col--contacts .footer-qr-box { margin-top: 12px; }
-            .footer-brand-card { padding: 18px; }
+            html.is-mobile-browser .footer-col--contacts .footer-qr-box { margin-top: 12px; padding-left: 4px; }
+            .footer-brand-card,
+            .footer-nav-card,
+            .footer-contacts-card { padding: 18px; }
             .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0; }
         }
     </style>
@@ -691,12 +726,6 @@
                     Натуральний мед, стільники та вироби з бджолиного воску з власної пасіки в с. Захарівка — без домішок, цукру та зайвої хімії.
                 </p>
                 <div class="footer-socials">
-                    <a class="footer-soc-btn" href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">
-                        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M21.94 4.66c.17-.73-.53-1.33-1.22-1.06L2.66 10.67c-.75.3-.71 1.38.06 1.62l4.41 1.38 1.7 5.47c.21.68 1.1.85 1.54.29l2.45-3.12 4.86 3.57c.58.43 1.4.11 1.55-.6l2.72-14.66zM9.2 13.76l8.84-5.57c.16-.1.34.12.21.25l-7.29 6.67-.28 3.23-1.48-4.56z"/>
-                        </svg>
-                        <span>Telegram</span>
-                    </a>
                     <a class="footer-soc-btn" href="viber://chat?number=%2B380968980543">💜 Viber</a>
                     <a class="footer-soc-btn" href="https://wa.me/380968980543" target="_blank" rel="noopener">💚 WhatsApp</a>
                     <a class="footer-soc-btn" href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
@@ -710,7 +739,7 @@
                 </div>
             </div>
 
-            <div class="footer-col footer-col--nav">
+            <div class="footer-col footer-col--nav footer-nav-card">
                 <h4>Навігація</h4>
                 <div class="footer-list">
                     <a href="/#catalog">Каталог</a>
@@ -730,23 +759,25 @@
             </div>
 
             <div class="footer-col footer-col--contacts">
-                <h4>Контакти</h4>
-                <div class="footer-list">
-                    <a href="tel:+380968980543">📞 +380 96 898 0543</a>
-                    <a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">
-                        <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M21.94 4.66c.17-.73-.53-1.33-1.22-1.06L2.66 10.67c-.75.3-.71 1.38.06 1.62l4.41 1.38 1.7 5.47c.21.68 1.1.85 1.54.29l2.45-3.12 4.86 3.57c.58.43 1.4.11 1.55-.6l2.72-14.66zM9.2 13.76l8.84-5.57c.16-.1.34.12.21.25l-7.29 6.67-.28 3.23-1.48-4.56z"/>
-                        </svg>
-                        <span>Написати в Telegram</span>
-                    </a>
-                    <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
-                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
-                            <circle cx="12" cy="12" r="4.2"></circle>
-                            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
-                        </svg>
-                        <span>@wax_candles_eco_honey</span>
-                    </a>
+                <div class="footer-contacts-card">
+                    <h4>Контакти</h4>
+                    <div class="footer-list">
+                        <a href="tel:+380968980543">📞 +380 96 898 0543</a>
+                        <a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">
+                            <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M21.94 4.66c.17-.73-.53-1.33-1.22-1.06L2.66 10.67c-.75.3-.71 1.38.06 1.62l4.41 1.38 1.7 5.47c.21.68 1.1.85 1.54.29l2.45-3.12 4.86 3.57c.58.43 1.4.11 1.55-.6l2.72-14.66zM9.2 13.76l8.84-5.57c.16-.1.34.12.21.25l-7.29 6.67-.28 3.23-1.48-4.56z"/>
+                            </svg>
+                            <span>Написати в Telegram</span>
+                        </a>
+                        <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
+                            <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4.2"></circle>
+                                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                            <span>@wax_candles_eco_honey</span>
+                        </a>
+                    </div>
                 </div>
                 <div class="footer-qr-box">
                     <a href="https://medova-paseka.top" target="_blank" rel="noopener noreferrer" class="footer-qr-frame" aria-label="QR-код сайту Медова Пасіка">
@@ -756,12 +787,13 @@
                 </div>
             </div>
 
-            <div class="footer-col footer-col--info">
-                <h4>Пасіка та доставка</h4>
-                <div class="footer-info-box">
+            <div class="footer-col footer-col--info footer-split-card">
+                <div class="footer-split-half">
                     <strong>📍 Адреса</strong>
                     с. Захарівка, Роздільнянський р-н, Одеська обл.
-                    <strong style="margin-top:10px;">🚚 Відправка</strong>
+                </div>
+                <div class="footer-split-half">
+                    <strong>🚚 Відправка</strong>
                     Нова Пошта, Укрпошта та самовивіз за домовленістю.
                 </div>
             </div>
