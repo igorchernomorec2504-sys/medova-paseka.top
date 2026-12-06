@@ -14,6 +14,21 @@
     <meta property="og:description" content="Відбірний мед з добірним волоським горіхом з власної пасіки.">
     <meta property="og:image" content="https://medova-paseka.top/images/med-voloskyi.jpg">
 
+    <script>
+        (function() {
+            var isMobile = false;
+            if (navigator.userAgentData && typeof navigator.userAgentData.mobile === 'boolean') {
+                isMobile = navigator.userAgentData.mobile;
+            }
+            if (!isMobile && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || '')) {
+                isMobile = true;
+            }
+            if (isMobile) {
+                document.documentElement.classList.add('is-mobile-browser');
+            }
+        })();
+    </script>
+
     <script type="application/ld+json" id="productSchema">
     {
       "@context": "https://schema.org",
@@ -287,18 +302,268 @@
         .btn-continue { width: 100%; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: .2s; }
         .btn-continue:hover { border-color: var(--primary); background: #FFFBEB; }
 
-        /* ===== ЕДИНЫЙ ПОДВАЛ (КАК В INDEX.HTML) ===== */
-        .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-        footer { background: #1F1409; color: #C2B6A8; padding: 60px 0 32px; margin-top: 56px; }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; margin-bottom: 36px; }
-        .footer-grid h4 { color: #fff; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
-        .footer-grid a, .footer-grid button.footer-link-btn {
-            display: block; color: #C2B6A8; text-decoration: none; font-size: 14px; margin-bottom: 10px;
-            transition: all 0.2s; background: none; border: none; padding: 0; cursor: pointer;
-            text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;
+        /* ===== ПОДВАЛ С КАРТОЧКАМИ ПО КОЛОНКАМ ===== */
+        .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+        .site-footer {
+            position: relative;
+            background:
+                radial-gradient(ellipse 75% 45% at 50% 0%, rgba(245, 158, 11, 0.11), transparent 70%),
+                linear-gradient(180deg, #1E1309 0%, #140C05 100%);
+            color: #C8B9A6;
+            padding: 52px 0 28px;
+            margin-top: 64px;
+            border-top: 2px solid rgba(245, 158, 11, 0.45);
+            overflow: hidden;
         }
-        .footer-grid a:hover, .footer-grid button.footer-link-btn:hover { color: #FBBF24; transform: translateX(4px); }
-        .footer-copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; font-size: 14px; }
+
+        .site-footer::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23FBBF24' fill-opacity='1'%3E%3Cpath d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .footer-ico {
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .footer-list a .footer-ico {
+            width: 16px;
+            height: 16px;
+        }
+
+        .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 0.95fr 1fr 1fr;
+            gap: 24px;
+            align-items: start;
+            margin-bottom: 36px;
+        }
+
+        .footer-brand-card {
+            background: rgba(38, 24, 12, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.24);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 251, 235, 0.06);
+        }
+
+        .footer-brand-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFFBEB;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+        }
+
+        .footer-brand-desc {
+            font-size: 13.5px;
+            line-height: 1.62;
+            color: #C4B49F;
+            margin-bottom: 16px;
+        }
+
+        .footer-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer-soc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            background: rgba(217, 119, 6, 0.16);
+            border: 1px solid rgba(251, 191, 36, 0.28);
+            color: #FDE68A;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .footer-soc-btn:hover {
+            background: #D97706;
+            border-color: #F59E0B;
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .footer-nav-card {
+            background: rgba(38, 24, 12, 0.88);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 251, 235, 0.05);
+        }
+
+        .footer-contacts-card {
+            background: rgba(32, 20, 10, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 18px;
+            padding: 20px 22px;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.04);
+        }
+
+        .footer-split-card {
+            background: rgba(32, 20, 10, 0.72);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.04);
+        }
+
+        .footer-split-half {
+            padding: 18px 20px;
+            font-size: 13.5px;
+            line-height: 1.58;
+            color: #C8B9A6;
+        }
+
+        .footer-split-half + .footer-split-half {
+            border-top: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .footer-split-half strong {
+            display: block;
+            color: #FFFBEB;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 21px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .footer-col h4 {
+            color: #FFFBEB;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 0.015em;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.16);
+        }
+
+        .footer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-list a,
+        .footer-list button.footer-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            width: fit-content;
+            color: #C8B9A6;
+            text-decoration: none;
+            font-size: 13.5px;
+            line-height: 1.45;
+            background: none;
+            border: none;
+            padding: 2px 0;
+            cursor: pointer;
+            text-align: left;
+            font-family: inherit;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .footer-list a:hover,
+        .footer-list button.footer-link-btn:hover {
+            color: #FBBF24;
+            transform: translateX(3px);
+        }
+
+        .footer-qr-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 14px;
+            padding-left: 4px;
+        }
+
+        .footer-qr-frame {
+            background: #FFFFFF;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+
+        .footer-qr-frame:hover {
+            transform: translateY(-2px);
+            border-color: #FBBF24;
+        }
+
+        .footer-qr-img {
+            width: 108px;
+            height: 108px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .footer-qr-caption {
+            font-size: 12px;
+            color: #B8A894;
+            line-height: 1.4;
+        }
+
+        html.is-mobile-browser .footer-main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-areas:
+                "brand nav"
+                "contacts info"
+                ". qr";
+            gap: 22px 24px;
+            align-items: start;
+        }
+
+        html.is-mobile-browser .footer-brand-card { grid-area: brand; }
+        html.is-mobile-browser .footer-col--nav { grid-area: nav; }
+        html.is-mobile-browser .footer-col--contacts { grid-area: contacts; }
+        html.is-mobile-browser .footer-col--info { grid-area: info; }
+
+        html.is-mobile-browser .footer-col--contacts .footer-qr-box {
+            grid-area: qr;
+            margin-top: 0;
+            padding-left: 0;
+            align-self: start;
+        }
+
+        .footer-bottom-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(251, 191, 36, 0.14);
+            padding-top: 20px;
+            padding-right: 76px;
+            font-size: 13px;
+            color: #9A8B78;
+        }
+
+        .footer-bottom-note {
+            color: #C4B49F;
+        }
 
         .policy-content { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
         .policy-point { margin-bottom: 18px; }
@@ -324,6 +589,24 @@
             .btn-auth .auth-text { display: none; }
             .btn-auth { padding: 8px 11px; }
             .site-container { padding: 0 14px; }
+        }
+        @media (max-width: 640px) {
+            .site-footer { padding: 42px 0 22px; margin-top: 44px; }
+            .footer-main-grid,
+            html.is-mobile-browser .footer-main-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas: none;
+                gap: 20px;
+            }
+            html.is-mobile-browser .footer-brand-card,
+            html.is-mobile-browser .footer-col--nav,
+            html.is-mobile-browser .footer-col--contacts,
+            html.is-mobile-browser .footer-col--info { grid-area: auto; }
+            html.is-mobile-browser .footer-col--contacts .footer-qr-box { margin-top: 12px; padding-left: 4px; }
+            .footer-brand-card,
+            .footer-nav-card,
+            .footer-contacts-card { padding: 18px; }
+            .footer-bottom-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 0; }
         }
     </style>
 </head>
@@ -560,38 +843,91 @@
     </div>
 </div>
 
-<footer>
+<footer class="site-footer">
     <div class="site-container">
-        <div class="footer-grid">
-            <div>
-                <h4 id="ft-brand-h">🍯 Медова Пасіка</h4>
-                <p id="ft-brand-p" style="font-size: 14px; line-height: 1.6;">Натуральний мед та вироби з воску напряму з пасіки в с. Захарівка — без домішок і зайвого.</p>
+        <div class="footer-main-grid">
+            <div class="footer-brand-card">
+                <div class="footer-brand-title"><span>🍯</span><span id="ft-brand-name">Медова Пасіка</span></div>
+                <p class="footer-brand-desc" id="ft-brand-p">
+                    Натуральний мед, стільники та вироби з бджолиного воску з власної пасіки в с. Захарівка — без домішок, цукру та зайвої хімії.
+                </p>
+                <div class="footer-socials">
+                    <a class="footer-soc-btn" href="viber://chat?number=%2B380968980543">💜 Viber</a>
+                    <a class="footer-soc-btn" href="https://wa.me/380968980543" target="_blank" rel="noopener">💚 WhatsApp</a>
+                    <a class="footer-soc-btn" href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                            <circle cx="12" cy="12" r="4.2"></circle>
+                            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                </div>
             </div>
-            <div>
-                <h4 id="ft-cont-h">Контакти</h4>
-                <a href="tel:+380968980543" id="ft-tel">📞 Тел.: +380 96 898 0543</a>
-                <a href="https://t.me/igor_chernomorec" target="_blank">✈️ Telegram</a>
-                <a href="viber://chat?number=%2B380968980543">💜 Viber</a>
-                <a href="https://wa.me/380968980543" target="_blank">💚 WhatsApp</a>
-                <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank">📸 Instagram</a>
-            </div>
-            <div>
+
+            <div class="footer-col footer-col--nav footer-nav-card">
                 <h4 id="ft-nav-h">Навігація</h4>
-                <a href="/#catalog" id="ft-l-cat">Каталог</a>
-                <a href="/#about" id="ft-l-about">Про нас</a>
-                <a href="/#delivery" id="ft-l-del">Доставка</a>
-                <a href="/#reviews" id="ft-l-rev">Відгуки</a>
-                <a href="/#faq">FAQ</a>
-                <a href="/pages/return.html" id="ft-l-ret">↩️ Повернення та обмін</a>
-                <button type="button" class="footer-link-btn" onclick="openPrivacyModal()" id="ft-l-priv">🔒 Конфіденційність та права</button>
+                <div class="footer-list">
+                    <a href="/#catalog" id="ft-l-cat">Каталог</a>
+                    <a href="/#about" id="ft-l-about">Про нас</a>
+                    <a href="/#delivery" id="ft-l-del">Доставка</a>
+                    <a href="/#reviews" id="ft-l-rev">Відгуки</a>
+                    <a href="/#faq">FAQ</a>
+                    <a href="/pages/return.html" id="ft-l-ret">
+                        <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 14L4 9l5-5"></path>
+                            <path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path>
+                        </svg>
+                        <span id="ft-l-ret-txt">Повернення та обмін</span>
+                    </a>
+                    <button type="button" class="footer-link-btn" onclick="openPrivacyModal()" id="ft-l-priv">🔒 Конфіденційність та права</button>
+                </div>
             </div>
-            <div>
-                <h4 id="ft-addr-h">Адреса</h4>
-                <p id="ft-addr-p" style="font-size: 14px; line-height: 1.6;">с. Захарівка, Роздільнянський р-н, Одеська обл.</p>
+
+            <div class="footer-col footer-col--contacts">
+                <div class="footer-contacts-card">
+                    <h4 id="ft-cont-h">Контакти</h4>
+                    <div class="footer-list">
+                        <a href="tel:+380968980543" id="ft-tel">📞 +380 96 898 0543</a>
+                        <a href="https://t.me/igor_chernomorec" target="_blank" rel="noopener">
+                            <svg class="footer-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M21.94 4.66c.17-.73-.53-1.33-1.22-1.06L2.66 10.67c-.75.3-.71 1.38.06 1.62l4.41 1.38 1.7 5.47c.21.68 1.1.85 1.54.29l2.45-3.12 4.86 3.57c.58.43 1.4.11 1.55-.6l2.72-14.66zM9.2 13.76l8.84-5.57c.16-.1.34.12.21.25l-7.29 6.67-.28 3.23-1.48-4.56z"/>
+                            </svg>
+                            <span id="ft-tg-txt">Написати в Telegram</span>
+                        </a>
+                        <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank" rel="noopener">
+                            <svg class="footer-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect>
+                                <circle cx="12" cy="12" r="4.2"></circle>
+                                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                            <span>@wax_candles_eco_honey</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-qr-box">
+                    <a href="https://medova-paseka.top" target="_blank" rel="noopener noreferrer" class="footer-qr-frame" aria-label="QR-код сайту Медова Пасіка">
+                        <img src="/images/qr-code.png" alt="QR-код сайту Медова Пасіка" class="footer-qr-img" onerror="this.closest('.footer-qr-box').style.display='none'">
+                    </a>
+                    <span class="footer-qr-caption" id="ft-qr-cap">Відкрити сайт на смартфоні</span>
+                </div>
+            </div>
+
+            <div class="footer-col footer-col--info footer-split-card">
+                <div class="footer-split-half">
+                    <strong id="ft-addr-h">📍 Адреса</strong>
+                    <span id="ft-addr-p">с. Захарівка, Роздільнянський р-н, Одеська обл.</span>
+                </div>
+                <div class="footer-split-half">
+                    <strong id="ft-ship-h">🚚 Відправка</strong>
+                    <span id="ft-ship-p">Нова Пошта, Укрпошта та самовивіз за домовленістю.</span>
+                </div>
             </div>
         </div>
-        <div class="footer-copy">
-            <p id="ft-rights">© 2026 Медова Пасіка. Всі права захищені.</p>
+
+        <div class="footer-bottom-bar">
+            <span id="ft-rights">© 2026 Медова Пасіка. Всі права захищені.</span>
+            <span class="footer-bottom-note" id="ft-note">З любов'ю до бджіл та натурального продукту</span>
         </div>
     </div>
 </footer>
@@ -633,13 +969,16 @@
             artTitle: "🥜 Чому волоський горіх у меді — такий смачний і корисний?",
             artP1: "Волоський горіх у поєднанні з натуральним медом — це приємний, м'який і водночас ситний смак без нудотної солодкості. Хрумкі горіхові ядра гармонійно доповнюють густу медову текстуру, тож ложка такого десерту легко замінює солодощі до чаю чи кави.",
             artP2: "Окрім чудового смаку, волоський горіх цінують за природний набір вітамінів і поживних речовин: у ньому містяться вітаміни групи B, вітамін E, корисні ненасичені жирні кислоти, антиоксиданти та мінерали. Разом із натуральним медом він допомагає підтримувати бадьорість, працездатність і тонус протягом дня.",
-            ftBrandH: "🍯 Медова Пасіка",
-            ftBrandP: "Натуральний мед та вироби з воску напряму з пасіки в с. Захарівка — без домішок і зайвого.",
-            ftContH: "Контакти", ftTel: "📞 Тел.: +380 96 898 0543",
+            ftBrandName: "Медова Пасіка",
+            ftBrandP: "Натуральний мед, стільники та вироби з бджолиного воску з власної пасіки в с. Захарівка — без домішок, цукру та зайвої хімії.",
+            ftContH: "Контакти", ftTel: "📞 +380 96 898 0543", ftTgTxt: "Написати в Telegram",
             ftNavH: "Навігація", ftLCat: "Каталог", ftLAbout: "Про нас", ftLDel: "Доставка", ftLRev: "Відгуки",
-            ftLRet: "↩️ Повернення та обмін", ftLPriv: "🔒 Конфіденційність та права",
-            ftAddrH: "Адреса", ftAddrP: "с. Захарівка, Роздільнянський р-н, Одеська обл.",
+            ftLRetTxt: "Повернення та обмін", ftLPriv: "🔒 Конфіденційність та права",
+            ftAddrH: "📍 Адреса", ftAddrP: "с. Захарівка, Роздільнянський р-н, Одеська обл.",
+            ftShipH: "🚚 Відправка", ftShipP: "Нова Пошта, Укрпошта та самовивіз за домовленістю.",
+            ftQrCap: "Відкрити сайт на смартфоні",
             ftRights: "© 2026 Медова Пасіка. Всі права захищені.",
+            ftNote: "З любов'ю до бджіл та натурального продукту",
             privTitle: "🔒 Конфіденційність та права", privBtnClose: "Закрити",
             mTitle: "Ваш Кошик", mTot: "Загальна сума:", mTotStep2: "До сплати за товари:",
             mLName: "ПІБ *", mLPhone: "Номер телефону *",
@@ -675,13 +1014,16 @@
             artTitle: "🥜 Почему грецкий орех в меде — такой вкусный и полезный?",
             artP1: "Грецкий орех в сочетании с натуральным медом — это приятный, мягкий и при этом сытный вкус без приторной сладости. Хрустящие ядра ореха гармонично дополняют густую медовую текстуру, поэтому ложка такого десерта легко заменяет сладости к чаю или кофе.",
             artP2: "Помимо отличного вкуса, грецкий орех ценят за природный набор витаминов и питательных веществ: в нем содержатся витамины группы B, витамин E, полезные ненасыщенные жирные кислоты, антиоксиданты и минералы. Вместе с натуральным медом он помогает поддерживать бодрость, работоспособность и тонус в течение дня.",
-            ftBrandH: "🍯 Медовая Пасека",
-            ftBrandP: "Натуральный мед и изделия из воска напрямую с пасеки в с. Захаровка — без примесей и лишнего.",
-            ftContH: "Контакты", ftTel: "📞 Тел.: +380 96 898 0543",
+            ftBrandName: "Медовая Пасека",
+            ftBrandP: "Натуральный мед, соты и изделия из пчелиного воска с собственной пасеки в с. Захаровка — без примесей, сахара и лишней химии.",
+            ftContH: "Контакты", ftTel: "📞 +380 96 898 0543", ftTgTxt: "Написать в Telegram",
             ftNavH: "Навигация", ftLCat: "Каталог", ftLAbout: "О нас", ftLDel: "Доставка", ftLRev: "Отзывы",
-            ftLRet: "↩️ Возврат и обмен", ftLPriv: "🔒 Конфиденциальность и права",
-            ftAddrH: "Адрес", ftAddrP: "с. Захаровка, Раздельнянский р-н, Одесская обл.",
+            ftLRetTxt: "Возврат и обмен", ftLPriv: "🔒 Конфиденциальность и права",
+            ftAddrH: "📍 Адрес", ftAddrP: "с. Захаровка, Раздельнянский р-н, Одесская обл.",
+            ftShipH: "🚚 Отправка", ftShipP: "Новая Почта, Укрпочта и самовывоз по договоренности.",
+            ftQrCap: "Открыть сайт на смартфоне",
             ftRights: "© 2026 Медовая Пасека. Все права защищены.",
+            ftNote: "С любовью к пчелам и натуральному продукту",
             privTitle: "🔒 Конфиденциальность и права", privBtnClose: "Закрыть",
             mTitle: "Ваш Кошик", mTot: "Общая сумма:", mTotStep2: "К оплате за товары:",
             mLName: "ФИО *", mLPhone: "Номер телефона *",
@@ -936,20 +1278,25 @@
         document.getElementById('art-title').textContent = t.artTitle;
         document.getElementById('art-p1').textContent = t.artP1;
         document.getElementById('art-p2').textContent = t.artP2;
-        document.getElementById('ft-brand-h').textContent = t.ftBrandH;
+        document.getElementById('ft-brand-name').textContent = t.ftBrandName;
         document.getElementById('ft-brand-p').textContent = t.ftBrandP;
         document.getElementById('ft-cont-h').textContent = t.ftContH;
         document.getElementById('ft-tel').textContent = t.ftTel;
+        document.getElementById('ft-tg-txt').textContent = t.ftTgTxt;
         document.getElementById('ft-nav-h').textContent = t.ftNavH;
         document.getElementById('ft-l-cat').textContent = t.ftLCat;
         document.getElementById('ft-l-about').textContent = t.ftLAbout;
         document.getElementById('ft-l-del').textContent = t.ftLDel;
         document.getElementById('ft-l-rev').textContent = t.ftLRev;
-        document.getElementById('ft-l-ret').textContent = t.ftLRet;
+        document.getElementById('ft-l-ret-txt').textContent = t.ftLRetTxt;
         document.getElementById('ft-l-priv').textContent = t.ftLPriv;
         document.getElementById('ft-addr-h').textContent = t.ftAddrH;
         document.getElementById('ft-addr-p').textContent = t.ftAddrP;
+        document.getElementById('ft-ship-h').textContent = t.ftShipH;
+        document.getElementById('ft-ship-p').textContent = t.ftShipP;
+        document.getElementById('ft-qr-cap').textContent = t.ftQrCap;
         document.getElementById('ft-rights').textContent = t.ftRights;
+        document.getElementById('ft-note').textContent = t.ftNote;
         document.getElementById('priv-title').textContent = t.privTitle;
         document.getElementById('priv-btn-close').textContent = t.privBtnClose;
         document.getElementById('m-title').lastElementChild.textContent = t.mTitle;
