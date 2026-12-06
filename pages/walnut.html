@@ -676,7 +676,6 @@
                     return { ...v, price: pNum };
                 }
             }
-            // Если в product_stock задана общая цена row.price и нет цены по конкретной фасовке в prices
             if (idx === 0 && !anyUpdated && row.price !== null && !isNaN(row.price) && row.price > 0) {
                 anyUpdated = true;
                 return { ...v, price: row.price };
