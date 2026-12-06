@@ -249,6 +249,7 @@
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(43, 29, 14, 0.6); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(6px); padding: 16px; }
         .modal.active { display: flex; }
         .modal-box { background: var(--card-bg); border-radius: 20px; padding: 28px; max-width: 480px; width: 100%; position: relative; max-height: 90vh; overflow-y: auto; box-shadow: 0 25px 50px rgba(0,0,0,0.25); }
+        .modal-box.wide-modal { max-width: 620px; }
         .close-modal { position: absolute; top: 18px; right: 18px; background: var(--bg); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); }
         .close-modal:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
 
@@ -296,15 +297,25 @@
         .btn-continue { width: 100%; background: var(--card-bg); border: 1px solid var(--border); color: var(--text); padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; transition: .2s; }
         .btn-continue:hover { border-color: var(--primary); background: #FFFBEB; }
 
-        footer { background: var(--text); color: #A8A29E; padding: 36px 0; text-align: center; font-size: 14px; margin-top: 20px; }
-        footer a { color: var(--accent); text-decoration: none; }
-        .footer-rights { color: #E7E5E4; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
-        .footer-bottom-mark { display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: #A8A29E; font-size: 14px; }
-        .footer-circle-s {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 22px; height: 22px; border-radius: 50%; border: 1px solid currentColor;
-            font-size: 12px; font-weight: 700; line-height: 1;
+        /* ===== ЕДИНЫЙ ПОДВАЛ (КАК В INDEX.HTML) ===== */
+        .site-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+        footer { background: #1F1409; color: #C2B6A8; padding: 60px 0 32px; margin-top: 56px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px; margin-bottom: 36px; }
+        .footer-grid h4 { color: #fff; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700; margin-bottom: 16px; }
+        .footer-grid a, .footer-grid button.footer-link-btn {
+            display: block; color: #C2B6A8; text-decoration: none; font-size: 14px; margin-bottom: 10px;
+            transition: all 0.2s; background: none; border: none; padding: 0; cursor: pointer;
+            text-align: left; font-family: 'Plus Jakarta Sans', sans-serif;
         }
+        .footer-grid a:hover, .footer-grid button.footer-link-btn:hover { color: #FBBF24; transform: translateX(4px); }
+        .footer-copy { text-align: center; border-top: 1px solid rgba(255,255,255,0.12); padding-top: 24px; font-size: 14px; }
+
+        .policy-content { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+        .policy-point { margin-bottom: 18px; }
+        .policy-point-title { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+        .policy-sublist { list-style: none; padding-left: 6px; }
+        .policy-sublist li { margin-bottom: 6px; }
+        .policy-sublist li b { color: var(--text); }
 
         @media (max-width: 900px) {
             .product-hero { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
@@ -322,6 +333,7 @@
             .logo { font-size: 18px; }
             .btn-auth .auth-text { display: none; }
             .btn-auth { padding: 8px 11px; }
+            .site-container { padding: 0 14px; }
         }
     </style>
 </head>
@@ -448,6 +460,84 @@
     </section>
 </div>
 
+<footer>
+    <div class="site-container">
+        <div class="footer-grid">
+            <div>
+                <h4>🍯 Медова Пасіка</h4>
+                <p style="font-size: 14px; line-height: 1.6;">Натуральний мед та вироби з воску напряму з пасіки в с. Захарівка — без домішок і зайвого.</p>
+            </div>
+            <div>
+                <h4>Контакти</h4>
+                <a href="tel:+380968980543">📞 Тел.: +380 96 898 0543</a>
+                <a href="https://t.me/igor_chernomorec" target="_blank">✈️ Telegram</a>
+                <a href="viber://chat?number=%2B380968980543">💜 Viber</a>
+                <a href="https://wa.me/380968980543" target="_blank">💚 WhatsApp</a>
+                <a href="https://www.instagram.com/wax_candles_eco_honey" target="_blank">📸 Instagram</a>
+            </div>
+            <div>
+                <h4>Навігація</h4>
+                <a href="/#catalog">Каталог</a>
+                <a href="/#about">Про нас</a>
+                <a href="/#delivery">Доставка</a>
+                <a href="/#reviews">Відгуки</a>
+                <a href="/#faq">FAQ</a>
+                <a href="/pages/return.html">↩️ Повернення та обмін</a>
+                <button type="button" class="footer-link-btn" onclick="openPrivacyModal()">🔒 Конфіденційність та права</button>
+            </div>
+            <div>
+                <h4>Адреса</h4>
+                <p style="font-size: 14px; line-height: 1.6;">с. Захарівка, Роздільнянський р-н, Одеська обл.</p>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p id="ft-rights">© 2026 Медова Пасіка. Всі права захищені.</p>
+        </div>
+    </div>
+</footer>
+
+<div class="modal" id="privacyModal">
+    <div class="modal-box wide-modal">
+        <button class="close-modal" onclick="closePrivacyModal()">✕</button>
+        <h3 style="margin-bottom: 16px; font-size: 24px; padding-right: 34px;">🔒 Конфіденційність та права</h3>
+        <div class="policy-content">
+            <div class="policy-point">
+                <div class="policy-point-title">1. Які дані ми збираємо</div>
+                <ul class="policy-sublist">
+                    <li><b>1.1.</b> Прізвище, ім'я та по батькові або ініціали отримувача.</li>
+                    <li><b>1.2.</b> Номер телефону для зв'язку щодо замовлення або запиту.</li>
+                    <li><b>1.3.</b> Дані для доставки: місто, номер відділення або адреса отримувача (зокрема для відправки через Нову пошту чи іншу обрану службу).</li>
+                    <li><b>1.4.</b> За бажанням — email, зручний час для дзвінка, причина звернення або коментар до замовлення.</li>
+                </ul>
+            </div>
+            <div class="policy-point">
+                <div class="policy-point-title">2. Мета та спосіб обробки даних</div>
+                <ul class="policy-sublist">
+                    <li><b>2.1.</b> Особисті дані використовуються виключно для оформлення, уточнення та швидкої відправки вашої посилки.</li>
+                    <li><b>2.2.</b> Усі звернення та дані опрацьовуються вручну — без ботів, роботів та автоматичних розсилок.</li>
+                    <li><b>2.3.</b> Інформація зберігається конфіденційно та не використовується для сторонніх цілей чи реклами.</li>
+                </ul>
+            </div>
+            <div class="policy-point">
+                <div class="policy-point-title">3. Передача третім особам</div>
+                <ul class="policy-sublist">
+                    <li><b>3.1.</b> Третім особам ми не передаємо персональні дані ні в якому разі.</li>
+                    <li><b>3.2.</b> Виняток становить лише безпосередня передача даних отримувача службі доставки (наприклад, Новій пошті) виключно для відправки та отримання вашого замовлення.</li>
+                </ul>
+            </div>
+            <div class="policy-point">
+                <div class="policy-point-title">4. Ваші права</div>
+                <ul class="policy-sublist">
+                    <li><b>4.1.</b> Ви маєте право уточнити свої контактні або платіжно-доставкові дані.</li>
+                    <li><b>4.2.</b> Ви маєте право звернутися з проханням видалити ваші дані з листування чи записів після завершення замовлення або звернення.</li>
+                    <li><b>4.3.</b> З будь-яких питань щодо обробки даних ви можете зв'язатися з нами напряму через контакти на сайті.</li>
+                </ul>
+            </div>
+        </div>
+        <button type="button" class="btn-continue" style="margin-top: 12px;" onclick="closePrivacyModal()">Закрити</button>
+    </div>
+</div>
+
 <div class="modal" id="orderModal">
     <div class="modal-box">
         <button class="close-modal" onclick="closeModal('orderModal')">✕</button>
@@ -528,16 +618,6 @@
     </div>
 </div>
 
-<footer>
-    <div class="container">
-        <p class="footer-rights" id="ft-rights">Медова пасіка / всі права захищені</p>
-        <div class="footer-bottom-mark">
-            <span class="footer-circle-s" aria-hidden="true">©</span>
-            <span>2026</span>
-        </div>
-    </div>
-</footer>
-
 <script>
     const PRODUCT_CODE = 'MR11';
     const PAGE_SKU = PRODUCT_CODE;
@@ -575,7 +655,7 @@
             artTitle: "🍯 Чим цінна натуральна бджолина перга?",
             artP1: "Пергу часто називають «хлібом бджіл»: бджоли утрамбовують квітковий пилок у стільники, заливають медом і запечатують. У результаті природного бродіння утворюється поживний продукт із м'яким, трохи кислуватим смаком і вираженим квітковим ароматом.",
             artP2: "Завдяки ферментації перга добре засвоюється організмом та містить природний комплекс амінокислот, вітамінів і мікроелементів. Її цінують у міжсезоння та в періоди підвищеного навантаження як частину збалансованого раціону.",
-            ftRights: "Медова пасіка / всі права захищені",
+            ftRights: "© 2026 Медова Пасіка. Всі права захищені.",
             mTitle: "Ваш Кошик", mTot: "Загальна сума:", mTotStep2: "До сплати за товари:",
             mLName: "ПІБ *", mLPhone: "Номер телефону *",
             mLDelivery: "Спосіб доставки *", mDelOptDefault: "Оберіть спосіб доставки",
@@ -610,7 +690,7 @@
             artTitle: "🍯 Чем ценна натуральная пчелиная перга?",
             artP1: "Пергу часто называют «хлебом пчел»: пчелы утрамбовывают цветочную пыльцу в соты, заливают медом и запечатывают. В результате естественного брожения получается питательный продукт с мягким, слегка кисловатым вкусом и выраженным цветочным ароматом.",
             artP2: "Благодаря ферментации перга хорошо усваивается и содержит природный комплекс аминокислот, витаминов и микроэлементов. Ее ценят в межсезонье и в периоды повышенной нагрузки как часть сбалансированного рациона.",
-            ftRights: "Медова пасіка / все права захищені",
+            ftRights: "© 2026 Медова Пасіка. Всі права захищені.",
             mTitle: "Ваш Кошик", mTot: "Общая сумма:", mTotStep2: "К оплате за товары:",
             mLName: "ФИО *", mLPhone: "Номер телефона *",
             mLDelivery: "Способ доставки *", mDelOptDefault: "Выберите способ доставки",
@@ -935,6 +1015,12 @@
     }
     function closeModal(id) {
         document.getElementById(id).classList.remove('active');
+    }
+    function openPrivacyModal() {
+        document.getElementById('privacyModal').classList.add('active');
+    }
+    function closePrivacyModal() {
+        document.getElementById('privacyModal').classList.remove('active');
     }
 
     function onDeliveryMethodChange() {
@@ -1321,8 +1407,14 @@
     document.getElementById('orderModal').addEventListener('click', e => {
         if (e.target.id === 'orderModal') closeModal('orderModal');
     });
+    document.getElementById('privacyModal').addEventListener('click', e => {
+        if (e.target.id === 'privacyModal') closePrivacyModal();
+    });
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeModal('orderModal');
+        if (e.key === 'Escape') {
+            closeModal('orderModal');
+            closePrivacyModal();
+        }
     });
 
     document.addEventListener('DOMContentLoaded', async () => {
