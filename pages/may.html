@@ -383,6 +383,40 @@
             margin-bottom: 4px;
         }
 
+        .footer-qr-box {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .footer-qr-frame {
+            background: #FFFFFF;
+            padding: 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease;
+        }
+
+        .footer-qr-frame:hover {
+            transform: translateY(-2px);
+        }
+
+        .footer-qr-img {
+            width: 108px;
+            height: 108px;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+
+        .footer-qr-caption {
+            font-size: 12px;
+            color: #B8A894;
+            line-height: 1.4;
+        }
+
         .footer-bottom-bar {
             display: flex;
             align-items: center;
@@ -651,6 +685,12 @@
                     с. Захарівка, Роздільнянський р-н, Одеська обл.
                     <strong style="margin-top:10px;">🚚 Відправка</strong>
                     Нова Пошта, Укрпошта та самовивіз за домовленістю.
+                </div>
+                <div class="footer-qr-box">
+                    <a href="https://medova-paseka.top" target="_blank" rel="noopener noreferrer" class="footer-qr-frame" aria-label="QR-код сайту Медова Пасіка">
+                        <img src="/images/qr-code.png" alt="QR-код сайту Медова Пасіка" class="footer-qr-img" onerror="this.closest('.footer-qr-box').style.display='none'">
+                    </a>
+                    <span class="footer-qr-caption">Відкрити сайт на смартфоні</span>
                 </div>
             </div>
         </div>
