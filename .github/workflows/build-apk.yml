@@ -10,6 +10,10 @@ jobs:
   build-apk:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -24,9 +28,6 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
 
       - name: Prepare web directory
         run: |
@@ -43,7 +44,7 @@ jobs:
           npx cap init "Медова Пасіка" "top.medovapaseka.app" --web-dir www
           npx cap add android
 
-      - name: Configure WebView & Cleartext/HTTPS access
+      - name: Configure WebView & HTTPS access
         run: |
           cat << 'EOF' > capacitor.config.json
           {
